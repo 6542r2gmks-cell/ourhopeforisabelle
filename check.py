@@ -20,5 +20,13 @@ for f in root.glob('*.html'):
         if dest.is_dir():dest=dest/'index.html'
         assert dest.is_file(),dest
         if u.fragment:assert f'id="{u.fragment}"' in dest.read_text()
-assert not urls and len(titles)==11
-print('11 unique pages, links, fragments, structured data and sitemap checked')
+assert not urls and len(titles)==25
+print('25 unique pages, links, fragments, structured data and sitemap checked')
+js=(root/'tools.js').read_text()
+assert not re.search(r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage',js)
+assert '<form' not in (root/'worksheet.html').read_text()
+assert (root/'worksheet.html').read_text().count('<textarea')==8
+assert (root/'resources.html').read_text().count('class="entry"')==23
+assert 'first-days.html' not in (root/'trisomy-18.html').read_text()
+assert (root/'cover.jpg').read_bytes()[:2]==bytes.fromhex("ffd8")
+assert (root/'CNAME').read_text().strip()=='ourhopeforisabelle.com'
