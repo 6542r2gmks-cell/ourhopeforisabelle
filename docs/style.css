@@ -46,3 +46,8 @@ label{display:block;font-weight:600}input,textarea{display:block;border:1px soli
 @media(max-width:600px){.grid{grid-template-columns:1fr;gap:10px}nav{gap:17px;font-size:14px}header{padding:15px 0}.brand{font-size:23px}.btn{padding:13px 15px}.tile{padding:15px 18px}.tile b{font-size:22px;margin:0 0 3px}h2{font-size:29px}.band{padding:30px 0}.tag{letter-spacing:.08em}.hello{display:block}.hello h1{font-size:clamp(29px,7.8vw,42px)}.hello .tag{font-size:10px}.hello .intro{margin:0 0 16px}.booklink{display:none}.hello{padding:30px 0}.browse{font-size:15px}.actions{gap:12px}.trail{margin-bottom:18px}}
 @media print{nav,.tools,.band,.actions,.booklink,.screen,.trail,.search,.worksheet textarea,.worksheet .fine,.cover,.skip{display:none}article,header,footer{width:100%;margin:0;padding:6px 0}body,article .intro{font-size:11pt;background:white}article h1{font-size:23pt}article h2{font-size:16pt;margin:13px 0 5px}blockquote{font-size:13pt;padding:6px;margin:10px 0}h2{break-after:avoid}blockquote,li{break-inside:avoid}a{color:inherit}.paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:34px;border-bottom:1px solid #bbb;font-weight:400;margin:0 0 9px}body:has(.worksheet) footer{display:none}.worksheet label{break-inside:avoid}}
 .mobilecover{display:none}@media screen and (max-width:600px){.mobilecover{display:block}}
+.volume{padding:25px 0;border-top:1px solid var(--line);break-inside:avoid}
+.volume h2{margin:0 0 5px}.volume .tag{margin:0 0 8px}.byline{margin:0;color:#435e6a}
+.retail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 21px;font-size:15px}
+@media(max-width:400px){nav{font-size:13px;gap:12px}.hello .actions{gap:12px;font-size:15px}}
+@media print{.retail{display:none}}

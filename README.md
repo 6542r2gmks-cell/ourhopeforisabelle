@@ -8,7 +8,7 @@ GitHub Pages serves main, /docs. The primary address is https://ourhopeforisabel
 
 ## Maintaining the guides
 
-Edit build.py or companion.py and run python3 build.py followed by python3 check.py. Commit the source and regenerated docs directory together. No package dependencies. The pages work without scripts. The optional script copies example messages and opens the print dialog.
+Edit build.py, companion.py or ministry.py and run python3 build.py followed by python3 check.py. Commit the source and regenerated docs directory together. No package dependencies. The pages work without scripts. The optional script copies example messages and opens the print dialog.
 
 Review external resources quarterly, especially group eligibility, contact routes and hospital services. Keep medical questions with the care team. Check any new direct quotes against the published book. Do not add behavioral advertising or visitor forms.
 

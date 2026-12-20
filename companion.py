@@ -132,11 +132,6 @@ def expand(pages,guide):
 <p><a href="https://nicuhelpinghands.org/programs/angel-gown-program/urgent-angel-gown-requests/">NICU Helping Hands’ Angel Gown request</a> is for families seeking a burial garment. If timing is urgent, ask your nurse or social worker to help check availability.</p>
 <p><a href="https://thecomfortcub.org/product/comfort-cub-single/">The Comfort Cub</a> is a weighted bear sold as a comfort item for adults. The book also mentions The Cooper Project’s necklaces. We could not verify a current request page for that program.</p>
 ''','grief faith reading')
-    guide('reading','From the bookshelf','Christian books for parents grieving a baby','These are the five books Elizabeth and Taylor listed on page 97. Choose what fits your questions, or ask a friend to read alongside you.','''
-<h2>After miscarriage</h2><p><cite>Held</cite> by Abbey Wedgeworth offers short biblical reflections. <cite>Ours</cite> by Eric Schumacher addresses men grieving miscarriage.</p>
-<h2>Faith and loss</h2><p><cite>Holding On to Hope</cite> by Nancy Guthrie and <cite>Bright Hope</cite> by Erin Cushman are two more selections from the family’s shelf. <cite>Safe in the Arms of God</cite> by John MacArthur considers the question of what happens when a child dies from a Christian perspective.</p>
-<p>For something to listen to, try <a href="https://www.themorning.com/podcast">The Joyful Mourning Podcast</a>.</p>
-''','faith couples book')
     extend('book','''
 <h2>Published reviews of Our Hope for Isabelle</h2>
 <p>These reviews discuss the family’s experience of infant loss. They reflect the reviewers’ opinions about the book.</p>
