@@ -1,0 +1,166 @@
+"""Regenerate the static guides with Python 3. No third-party packages."""
+from pathlib import Path
+from html import escape
+import json, os
+out=Path('docs')
+base=os.getenv('SITE_URL','https://ourhopeforisabelle.com').rstrip('/')+'/'
+name='Our Hope for Isabelle'
+pages={}
+def guide(slug,label,h,desc,body,related):
+    pages[slug]=(label,h,desc,body,related.split())
+guide('first-days','We lost our baby','The first days after your baby dies','If you can only manage one thing today, ask someone you trust to stay with you or handle the next phone call.','''
+<h2>If you’re still at the hospital</h2>
+<p>Ask your nurse who can sit down with you before you leave. A social worker, chaplain or bereavement coordinator may be able to walk through the decisions with you. You can ask them to write down what needs an answer today and what can wait.</p>
+<blockquote>Could you put the next steps on one sheet of paper, with the name and number of the person we can call tomorrow?</blockquote>
+<p>If you’d like time with your baby, ask what is possible. Some families want a photograph, a handprint or a blanket. If you’re unsure, ask whether someone can keep those things for you. If you have no keepsakes, you still have every right to remember your baby.</p>
+<h2>Before going home</h2>
+<p>Ask the care team for written instructions about physical recovery, follow-up visits, warning signs and whom to call after hours. Ask about feeding or milk supply if that’s on your mind. Your own care still matters.</p>
+<h2>Let one person tell the others</h2>
+<blockquote>Our baby died. We’re heartbroken. Would you let the family know and ask them to give us some quiet tonight? Please don’t post anything online.</blockquote>
+<p>If a friend is going to your home, tell them what to leave just as it is. You get to decide when to move the car seat, clothes or anything else.</p>
+''','support remembering couples')
+guide('fathers','I’m a dad','Grieving as a father after losing a baby','People may ask how your partner is doing and forget to ask about you. You’re a parent who lost a baby, too.','''
+<h2>When everyone calls you for updates</h2>
+<p>You might be the one returning calls, talking to the hospital or making arrangements. Handing off one job can give you a little time to be with your family.</p>
+<blockquote>Can you take the calls tonight? I want to be with my wife, and I’m having a hard time getting through the story again.</blockquote>
+<h2>When the house gets quiet</h2>
+<p>In the book, Taylor describes helping assemble boxes for other grieving families. Working with his hands gave him a way to take part in something that meant a great deal to Elizabeth. Your way might be a walk with a friend, writing one memory down, or sitting beside someone who knows why you’re quiet.</p>
+<h2>Ask someone to remember you, too</h2>
+<blockquote>I’m back at work, but I miss my baby. Could we get breakfast Saturday? I’d like to tell you a little about what happened.</blockquote>
+<p><a href="https://postpartum.net/group/dads-in-loss-support-group/">Dads in Loss at Postpartum Support International</a> offers a free virtual peer group for fathers after pregnancy or infant loss. Check the group page for the next meeting and registration.</p>
+''','couples work support')
+guide('couples','We grieve differently','How can we grieve together when we grieve differently?','One of you may want to talk about your baby at bedtime. The other may have spent all day trying to get through that conversation. Start by asking what each of you can manage tonight.','''
+<h2>Try a five-minute check-in</h2>
+<p>Take turns answering one question. Let the other person finish. You can pass on any question, or write your answer if saying it is hard.</p>
+<ul><li>When did you miss our baby most today?</li><li>Is there something you’d like me to remember with you?</li><li>Would you like me to listen, help with something, pray with you or sit close?</li></ul>
+<h2>When you hear silence as distance</h2>
+<blockquote>When I bring up our baby and we change the subject, I feel alone. Is there a time tomorrow when I could tell you what I’ve been thinking about?</blockquote>
+<p>It’s okay to need a pause. Give your spouse a time to come back to the conversation, and be the one to bring it up again.</p>
+<blockquote>I want to hear this. I’m worn out tonight. Can we sit on the porch after breakfast and talk then?</blockquote>
+<h2>Make a plan for the next invitation</h2>
+<p>Before a baby shower, church service or family gathering, decide together whether to go, whether one of you might go alone, and how to leave early. A hand squeeze can mean “I’m ready.” If conversations keep leaving one of you alone in your grief, consider a counselor familiar with pregnancy and infant loss.</p>
+''','fathers faith remembering')
+guide('trisomy-18','We heard “trisomy 18”','Questions to ask after a trisomy 18 result','Ask whether the result came from a screening test or a diagnostic test. A high-risk prenatal screening result alone does not confirm trisomy 18.','''
+<p><a href="https://www.medlineplus.gov/genetics/understanding/testing/nipt/">MedlinePlus explains prenatal screening</a>. A genetic counselor or your clinician can help interpret your specific report. One family’s story cannot predict your baby’s course.</p>
+<h2>Take these questions to your appointment</h2>
+<ul><li>Can we look at the report together? What do we know about our baby, and what remains uncertain?</li><li>What options do we have for more information? What are the benefits, risks and timing of each?</li><li>Can we meet with a genetic counselor, a maternal-fetal medicine specialist or a newborn care team?</li><li>What decisions are time-sensitive? Who can we call with questions after we get home?</li></ul>
+<h2>If you’re planning for delivery</h2>
+<p>Ask the team to talk through more than one possible course after birth. You can discuss treatment options, comfort, holding your baby, who can be present and how to revisit your wishes if circumstances change.</p>
+<blockquote>Could we write down what matters most to our family, and make sure everyone caring for us can see it?</blockquote>
+<p>SOFT’s <a href="https://trisomy.org/wp-content/uploads/2024/11/Trisomy-18-New-and-Expectant-Parent-Resource-Guide-ebook.pdf">Trisomy 18 guide for new and expectant parents (PDF)</a> can help you prepare. Bring medical questions to your care team.</p>
+<h2>Time with your baby</h2>
+<p>While expecting Isabelle, Elizabeth and Taylor read to her and took her to the beach. If it feels right, choose one ordinary thing you’d like to share with your baby today.</p>
+''','support book faith')
+guide('what-to-say','Someone I love is grieving','What to say when someone loses a baby','A short message is enough. Acknowledge the loss, use the baby’s name if the family welcomes it, and take away the pressure to reply.','''
+<h2>A text you can send today</h2>
+<blockquote>I’m so sorry your baby died. I love you. I’m here to listen whenever you want to talk. No need to answer this.</blockquote>
+<h2>If you can offer practical help</h2>
+<blockquote>Could I leave dinner on your porch Tuesday around six? I’ll text when I leave so you don’t have to come to the door.</blockquote>
+<p>Wait for a yes before visiting. Check with the family before sharing their news, starting a meal calendar or posting a photo. Reach out to each parent separately, including the parent who seems to have everything under control.</p>
+<h2>When you’re tempted to explain</h2>
+<p>Leave out sentences that start with “at least.” Promises about another pregnancy or an explanation of God’s plan can make a parent feel their baby has been overlooked. If you share their faith, try asking whether they’d like you to pray with them.</p>
+<h2>A month from now</h2>
+<blockquote>I was thinking about your baby on my drive home. Would you like company for a walk this weekend?</blockquote>
+<p>Put a quiet reminder on your calendar for the due date or birthday if the parents have shared it. A simple “I remember” can still matter years later.</p>
+''','remembering fathers faith')
+guide('faith','I’m looking for words to pray','Christian prayers after the loss of a baby','If prayer feels impossible, you can let someone else pray for you. The shortest line here is enough for today.','''
+<h2>When you have no words</h2>
+<blockquote>Jesus, I miss my baby. Stay close to me tonight. Amen.</blockquote>
+<p>In John 11:32–36, Jesus weeps with people who love Lazarus. You can sit with that scene for a moment, even if you don’t feel ready to read further.</p>
+<h2>When you and your spouse are hurting</h2>
+<blockquote>Lord, help us hear each other. Give us patience when one of us needs quiet and the other needs to speak. Help us remember our baby together. Amen.</blockquote>
+<h2>When the questions keep coming</h2>
+<p>Psalm 13 begins with a question about how long the pain will last. If you feel angry or forgotten, you can bring that question with you into prayer.</p>
+<h2>For a friend or pastor</h2>
+<p>Ask before praying aloud. If the family agrees, you might say this and then stay a while in silence.</p>
+<blockquote>Father, thank you for this beloved baby. Hold this family close. Show me how to care for them tomorrow, too. Amen.</blockquote>
+''','couples what-to-say support')
+guide('work','I’m going back to work','Returning to work after pregnancy or infant loss','You can decide how much your coworkers hear and who tells them. A short note to your manager can spare you from telling the story over and over.','''
+<h2>Before your first day back</h2>
+<blockquote>Would you tell the team that our baby died and that I appreciate their kindness? Please keep the medical details private. I’d prefer people to say hello as usual and let me bring it up.</blockquote>
+<p>If you’d prefer no announcement, say that instead. Ask your manager or HR contact about available leave, flexibility, private space or employee counseling. You can ask for a written summary and decide what to pursue later.</p>
+<h2>When someone asks about the baby</h2>
+<blockquote>Thank you for asking. Our baby died. I can’t talk about it here, but I’m grateful you remembered.</blockquote>
+<p>If you want to talk, you could invite one coworker to lunch and bring a picture or a story. You’re allowed to want something different the next day.</p>
+<h2>Plan a check-in</h2>
+<p>Pick a person you can text if a conversation catches you off guard. Agree on a time to revisit your workload with your supervisor. If you feel unable to do a task safely, pause and ask for help or coverage.</p>
+''','fathers couples support')
+guide('remembering','I want to remember my baby','Remembering your baby on birthdays, due dates and ordinary days','You can say your baby’s name, keep a memory private, or change your plans halfway through the day. You don’t owe anyone a ceremony.','''
+<h2>When someone asks how many children you have</h2>
+<p>There’s no single answer you have to give a stranger. You might include your baby by name, or keep the answer short when you need privacy.</p>
+<blockquote>Our first baby died shortly after birth. I like to count her, too.</blockquote>
+<p>For a family list or holiday card, you can tell relatives exactly how you’d like your baby remembered.</p>
+<blockquote>It means a lot to us when you include our baby among your grandchildren. Would you put their name on an ornament this year?</blockquote>
+<h2>A small way to mark a date</h2>
+<p>Choose a song, make breakfast together or go back to a place you visited during pregnancy. Invite someone to share one memory. If you don’t have a photograph, you could write down the first thing you imagined doing together.</p>
+<h2>When the day arrives</h2>
+<p>Give yourself permission to change plans. You can ask a friend to check in the day after, when the messages have slowed down.</p>
+''','what-to-say faith couples')
+guide('support','Find support','Pregnancy and infant loss support groups','These organizations offer different ways to connect. Choose the one that fits your family, and check its current meeting times and privacy terms before joining.','''
+<h2>For parents and families</h2>
+<p><a href="https://nationalshare.org/online-support">Share Pregnancy &amp; Infant Loss Support</a> has online meetings and chat options. You can start by reading the descriptions to see which group feels right.</p>
+<h2>For fathers</h2>
+<p><a href="https://postpartum.net/group/dads-in-loss-support-group/">Dads in Loss</a> is a free virtual peer group through Postpartum Support International for fathers grieving a pregnancy or infant loss.</p>
+<h2>For mothers looking for Christian community</h2>
+<p><a href="https://hopemommies.org/online-community">Hope Mommies</a> offers a private Facebook community for bereaved mothers. Check the group description before sharing anything personal.</p>
+<h2>For families facing trisomy 18</h2>
+<p><a href="https://trisomy.org/">Support Organization for Trisomy (SOFT)</a> offers family resources. You can also print our <a href="trisomy-18.html">appointment questions</a>.</p>
+<h2>If you’re considering remembrance photos</h2>
+<p><a href="https://www.nowilaymedowntosleep.org/families/considering-our-services/">Now I Lay Me Down to Sleep</a> explains remembrance photography. Ask your hospital about availability if time is short. The linked site includes photographs of babies.</p>
+<h2>For individual support</h2>
+<p>Ask your hospital social worker or clinician to connect you with a licensed counselor experienced in pregnancy and infant loss. You can ask about fees, faith preferences and whether you can come together or on your own.</p>
+''','first-days fathers couples')
+guide('book','The book','Our Hope for Isabelle','Grieving with Joy and Hope for Eternity through Infant Loss','''
+<p>By Elizabeth Bloomquist and Taylor Bloomquist</p>
+<h2>Isabelle’s story</h2>
+<p>While Elizabeth was pregnant, she and Taylor learned that their first daughter, Isabelle, had trisomy 18. They read to her, played music for her and took her to the beach. After she was born, family gathered around an iPad to sing her happy birthday. Isabelle died on her fourth day.</p>
+<p>Years later, Elizabeth told Taylor she wanted to write the book she had wished they could read together. She had found books that spoke to her as a mother. She wanted one that would also speak to him as a father.</p>
+<blockquote>“We simply wanted a book for both parents to read together and unite them in their new journey in grief.”</blockquote>
+<p class="fine">From the introduction to <cite>Our Hope for Isabelle</cite>, page 2</p>
+<h2>Reading together</h2>
+<p>The first two chapters describe the pregnancy, hospital stay and Isabelle’s death. If those details feel too close today, start with Chapter Five, <cite>Finding Comfort and Support</cite>. Ask each other which kind of help you’d welcome this week. Chapter Six, <cite>Walking in Faith</cite>, explores the Christian hope behind the title.</p>
+<h2>Find a copy</h2>
+<p>Wood and Iron Publishing · March 2023 · Paperback<br>ISBN 9798215334867</p>
+<p><a href="https://stevensbooks.com/products/our-hope-for-isabelle-grieving-with-joy-and-hope-f-9798215334867">View the paperback at Stevens Books</a> or give the ISBN to a local bookseller or librarian.</p>
+<p>All the guides here are free to use without buying the book.</p>
+''','couples faith support')
+def cards(slugs):
+    return '<div class="grid">'+''.join(f'<a class="tile" href="{s}.html"><span aria-hidden="true">↗</span><b>{pages[s][0]}</b><small>{pages[s][1]}</small></a>' for s in slugs)+'</div>'
+def render(slug,title,desc,main):
+    path=slug+'.html' if slug else 'index.html'
+    url=base+(path if slug else '')
+    title=title+' | '+name if slug!='book' else name+' by Elizabeth and Taylor Bloomquist'
+    data={'@context':'https://schema.org','@type':'WebPage' if slug else 'WebSite','name':title if slug else name,'url':url,'description':desc,'inLanguage':'en-US'}
+    if slug=='book':
+        data['mainEntity']={'@type':'Book','name':name,'isbn':'9798215334867','author':[{'@type':'Person','name':n+' Bloomquist'} for n in ['Elizabeth','Taylor']],'publisher':{'@type':'Organization','name':'Wood and Iron Publishing'},'datePublished':'2023-03-01','bookFormat':'https://schema.org/Paperback'}
+    if slug:data['isPartOf']={'@type':'WebSite','name':name,'url':base}
+    title,desc=escape(title),escape(desc)
+    (out/path).write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">
+<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fcfaf5">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="{name}">
+<script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script><script defer src="tools.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><img src="mark.svg" alt="" width="40" height="40">{name}</a><nav><a href="./#guides">Guides</a><a href="support.html">Find support</a><a href="book.html">The book</a></nav></header>
+<main id="main">{main}</main>
+<footer><p>In the U.S., for immediate emotional support, call <a href="tel:988?oai_link_source=model_response_hotline">988</a>, <a href="sms:988?oai_link_source=model_response_hotline">text 988</a> or <a href="https://988lifeline.org/chat/?oai_link_source=model_response_hotline">chat with a counselor</a>.</p>
+<p>These guides draw on one family’s experience. For personal medical advice, contact your care team.</p>
+<p>© Elizabeth &amp; Taylor Bloomquist · <a href="book.html">About this family</a> · No advertising or analytics cookies. Hosting providers may log visits.</p></footer></body></html>''')
+render('', 'Christian support after pregnancy and infant loss','Free guides for bereaved mothers, fathers and couples, families facing trisomy 18, and friends who want to help. A companion to Our Hope for Isabelle.',f'''
+<section class="hero wrap"><div><p class="tag">Pregnancy &amp; infant loss support</p>
+<h1>There’s room here <em>for your grief.</em></h1>
+<p class="intro">If you’ve lost a baby, we’re so sorry. These short guides are here for you, for the person grieving beside you, and for the people who love you both.</p>
+<div class="actions"><a class="btn" href="first-days.html">Help for the first days</a><a href="support.html">Find a support group →</a></div></div>
+<img class="shore" alt="Sunlight on the water beyond the dunes" src="shore.svg"></section>
+<section class="band" id="guides"><div class="wrap"><h2>What brings you here today?</h2>{cards(list(pages)[:8]+['support'])}</div></section>
+<section class="note"><p class="tag">Elizabeth &amp; Taylor Bloomquist</p><h2>Before she was born, they took Isabelle to the beach.</h2><p>They read to her and played music for her, too. Years after their daughter died, Elizabeth and Taylor wrote the book they’d wanted to read together about losing a baby, loving each other and holding on to their Christian faith.</p><a href="book.html">Read about Isabelle and the book →</a></section>''')
+for slug,(label,h,desc,body,related) in pages.items():
+    render(slug,h,desc,f'''<article class="{slug}"><p class="tag">{label if slug!='support' else 'U.S. resources'}</p><h1>{h}</h1><p class="intro">{desc}</p>{body}
+    <div class="tools"></div><p class="fine">A companion to <a href="book.html">Our Hope for Isabelle</a> · December 2026</p></article>
+    <section class="band"><div class="wrap"><h2>Other guides</h2>{cards(related)}</div></section>''')
+urls=[base]+[base+s+'.html' for s in pages]
+(out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
+(out/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')
+(out/'llms.txt').write_text('# '+name+'\n\n> Christian family perspectives and peer support. No medical advice.\n\n## Guides\n\n'+''.join(f'- [{v[1]}]({base}{s}.html): {v[2]}\n' for s,v in pages.items()))
+(out/'404.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | {name}</title><body><h1>We couldn’t find that page.</h1><a href="{base}">Go to all family guides</a></body></html>')
