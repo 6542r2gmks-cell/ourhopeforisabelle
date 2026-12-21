@@ -1,0 +1,26 @@
+name: Family resource links
+on:
+  schedule:
+    - cron: '23 13 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**/*.html', 'resource_links.py', '.github/workflows/resource-links.yml']
+permissions:
+  contents: read
+concurrency:
+  group: family-links-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check internal navigation and metadata
+        run: python3 check.py
+      - name: Check public resource destinations
+        if: success() || failure()
+        run: python3 resource_links.py

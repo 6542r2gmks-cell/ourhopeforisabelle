@@ -1,0 +1,107 @@
+"""Weekly availability check for outward links. Never send visitor data."""
+from http.client import HTTPException
+from collections import defaultdict, Counter
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, urldefrag
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+import html, os, re, time
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = set()
+
+    def handle_starttag(self, tag, attrs):
+        url = urldefrag(dict(attrs).get('href') or '')[0]
+        p = urlsplit(url)
+        if tag == 'a' and p.scheme in ('http','https') and p.hostname != 'ourhopeforisabelle.com':
+            self.urls.add(url)
+
+def collect():
+    sources = defaultdict(list)
+    for page in sorted(Path('docs').glob('*.html')):
+        parser = Links()
+        parser.feed(page.read_text())
+        for url in parser.urls:
+            sources[url].append(page.name)
+    return sources
+
+def classify(url, end, body):
+    old, new = map(urlsplit, (url, end))
+    title = re.search(rb'<title[^>]*>(.*?)</title>', body, re.I | re.S)
+    if title and re.search(rb'captcha|robot check|just a moment|access denied|page not found|404 error|are you human|sorry! something went wrong|amazon sign-in', title[1], re.I):
+        return 'Review', 'Challenge or error page'
+    if not body or (old.path.lower().endswith('.pdf') and b'%PDF-' not in body[:1024]):
+        return 'Review', 'Empty or unexpected document'
+    if new.scheme != 'https' or (old.path.strip('/') and not new.path.strip('/')):
+        return 'Review', 'Check destination'
+    if old.hostname.removeprefix('www.') != new.hostname.removeprefix('www.'):
+        return 'Review', 'Domain changed'
+    return 'OK', 'Redirect' if url != end else 'Reachable'
+
+def check(url):
+    for attempt in range(2):
+        try:
+            req = Request(url, headers={'User-Agent':'OurHopeForIsabelle-LinkCheck/1.0 (+https://ourhopeforisabelle.com/about.html)'})
+            with urlopen(req, timeout=12) as r:
+                end = r.geturl()
+                state, reason = classify(url, end, r.read(65536))
+                return state, reason, end
+        except HTTPError as e:
+            code = e.code
+            end = e.geturl()
+            e.close()
+            if code in (401,403,405,429,451):
+                return 'Review', f'HTTP {code}', end
+            result = ('Failed' if code in (404,410) or code >= 500 else 'Review', f'HTTP {code}', end)
+        except (OSError, ValueError, EOFError, HTTPException) as e:
+            result = ('Failed', type(e).__name__, url)
+        if not attempt:
+            time.sleep(3)
+    return result
+
+def per_host(items):
+    for i, url in enumerate(sorted(items)):
+        if i:
+            time.sleep(1)
+        yield url, check(url)
+
+def main():
+    sources = collect()
+    if not sources:
+        raise SystemExit('No external links found')
+    hosts = defaultdict(list)
+    for url in sources:
+        hosts[urlsplit(url).hostname].append(url)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        rows = sorted((state, url, reason, end) for group in pool.map(lambda items:list(per_host(items)), hosts.values())
+                      for url, (state, reason, end) in group)
+    counts = Counter(row[0] for row in rows)
+    summary = [f"## {len(rows)} external links · {counts['Failed']} failed · {counts['Review']} to review · {counts['OK']} reachable",
+               'Review includes sites that block automated access. Check these manually before changing a resource. A reachable page may still have changed its services.']
+    for state in ('Failed','Review','OK'):
+        if not counts[state]:
+            continue
+        summary.append('### '+state)
+        for status,url,reason,end in rows:
+            if status != state:
+                continue
+            pages = ', '.join(sources[url])
+            target = urlsplit(end)
+            dest = ' → '+target.netloc+target.path if end != url else ''
+            print(status,reason,url,dest,flush=True)
+            summary.append(f'- {reason} · <{url}>{html.escape(dest)} · {pages}')
+    report = '\n\n'.join(summary)
+    if 'GITHUB_STEP_SUMMARY' in os.environ:
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+            print(report,file=out)
+    if counts['Review']:
+        print("::warning::Some destinations require a manual check. See run summary.")
+    if counts['Failed']:
+        raise SystemExit('Persistent link failures. See run summary.')
+
+if __name__ == '__main__':
+    main()
