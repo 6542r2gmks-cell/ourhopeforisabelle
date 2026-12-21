@@ -65,6 +65,8 @@ def page(url):
             read(root+asset)
         for name in re.findall(r'(?:srcset|src)="(family\.(?:jpg|webp))"',html):
             read(root+name)
+            if name.endswith('.webp'):
+                read(root+name)
 
 def discovery():
     if 'Sitemap: '+root+'sitemap.xml' not in read(root+'robots.txt').decode():
@@ -86,6 +88,7 @@ for domain in [host,'www.'+host]:
         check(url,lambda:page(url))
 check('Privacy',lambda:page(root+'worksheet.html'))
 check('Discovery',discovery)
+check('Family resources',lambda:page(root+'carrying-to-term.html'))
 if 'GITHUB_STEP_SUMMARY' in os.environ:
     Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n\n'.join(report))
 if errors:
