@@ -11,6 +11,7 @@ for path in sorted(docs.glob('*.html')):
     if path.stem == '404':
         continue
     body = re.sub(r'<script[^>]*>.*?</script>', '', path.read_text(), flags=re.S)
+    body = re.sub('<meta http-equiv="Content-Security-Policy"[^>]*>', '', body)  # CSS is inlined for the offline srcdoc test
     body = re.sub('<link rel="stylesheet"[^>]*>', lambda _: '<style>'+ (docs/'style.css').read_text()+'</style>', body)
     for width in [320,390,1280]:
         frames.append(f'<iframe title="{path.stem}-{width}" width="{width}" height="860" srcdoc="{escape(body)}"></iframe>')
@@ -32,7 +33,7 @@ onload = () => {
 };
 </script>'''
 with tempfile.TemporaryDirectory() as tmp:
-    for asset in ['family.jpg','cover.jpg','mark.svg']:
+    for asset in ['family.jpg','cover.jpg','family.webp','cover.webp','mark.svg']:
         shutil.copy(docs/asset, tmp)
     page = Path(tmp)/'test.html'
     page.write_text(test)

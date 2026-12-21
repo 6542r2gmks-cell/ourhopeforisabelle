@@ -48,7 +48,7 @@ def read(url):
 def page(url):
     html=read(url).decode()
     expected=0 if url.endswith('/worksheet.html') else 1
-    if html.count('static.cloudflareinsights.com/beacon.min.js')!=expected:
+    if len(re.findall(r"""<script[^>]* src=["']https://static\.cloudflareinsights\.com/beacon\.min\.js""",html))!=expected:
         raise ValueError('Check analytics injection or challenge page')
     if '<h1>' not in html:
         raise ValueError('Missing heading')

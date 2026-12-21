@@ -11,7 +11,7 @@ for f in root.glob('*.html'):
     assert t.count('<h1>')==1
     assert 'href="about.html"' in t
     expected = int(f.stem != 'worksheet' and 'rel="canonical" href="https://ourhopeforisabelle.com/' in t)
-    assert t.count('data-cf-beacon=') == t.count('static.cloudflareinsights.com/beacon.min.js') == expected, f
+    assert t.count('data-cf-beacon=') == len(re.findall(r"""<script[^>]* src=["']https://static\.cloudflareinsights\.com/beacon\.min\.js""",t)) == expected, f
     if expected:
         assert json.loads(re.search(r"data-cf-beacon='([^']+)'",t)[1])['token']=='e23c1d9b580842d2818a5fb3c46d9584'
     assert ('data-print=' in t) == (f.stem in {'appointment','worksheet'})
@@ -58,3 +58,19 @@ for slug in ('trisomy-18','carrying-to-term','expecting-together','birth-plan','
     page=(root/(slug+'.html')).read_text()
     assert 'href="grief.html"' not in page and 'cover.jpg' not in page
 assert 'href="mothers.html"' in (root/'grief.html').read_text()
+
+# Delivery configuration is independent of Cloudflare proxy status.
+for path in root.glob('*.html'):
+    if path.stem=='404':
+        continue
+    markup=path.read_text()
+    assert 'http-equiv="Content-Security-Policy"' in markup
+    if path.stem=='worksheet':
+        assert "connect-src 'none'" in markup and 'cloudflareinsights' not in markup
+    if path.stem in {'resources','appointment','worksheet','what-to-say','work','alongside'}:
+        assert 'tools.js?v=' in markup
+    for asset in re.findall(r'srcset="([^"]+)"',markup):
+        webp=root/asset
+        assert webp.read_bytes()[8:12]==b'WEBP'
+        assert webp.stat().st_size < webp.with_suffix('.jpg').stat().st_size
+print('Verified local assets, browser policy and worksheet isolation')

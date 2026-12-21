@@ -1,7 +1,7 @@
 """Regenerate the static guides with Python 3. No third-party packages."""
 from pathlib import Path
 from html import escape
-import json, os
+import json, os, hashlib
 out=Path('docs')
 base=os.getenv('SITE_URL','https://ourhopeforisabelle.com').rstrip('/')+'/'
 name='Our Hope for Isabelle'
@@ -160,8 +160,22 @@ guide('about','About this site','A note from Isabelle’s parents','We’re Eliz
 printable={'appointment':'Print appointment questions','worksheet':'Print or save birth worksheet as PDF'}
 clinical={'carrying-to-term','appointment','trisomy-18','research','hospital','home-care','birth-plan'}
 BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e23c1d9b580842d2818a5fb3c46d9584"}'></script><!-- End Cloudflare Web Analytics -->"""
+def versioned(path):
+    return path+'?v='+hashlib.sha256((out/path).read_bytes()).hexdigest()[:12]
+
 def render(slug,title,desc,main):
     analytics = BEACON if base=='https://ourhopeforisabelle.com/' and slug!='worksheet' else ''
+    scripts = "'self'" + (' https://static.cloudflareinsights.com/beacon.min.js' if analytics else '')
+    connect = "'self' https://cloudflareinsights.com" if analytics else "'none'"
+    policy = f"default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'self'; script-src {scripts}; connect-src {connect}"
+    tools = f'<script defer src="{versioned("tools.js")}"></script>' if slug in {*printable,'resources','what-to-say','work','alongside'} else ''
+    for asset in ('family','cover'):
+        start=f'<img src="{asset}.jpg"' if asset=='family' else '<img class="cover" src="cover.jpg"'
+        if start in main:
+            i=main.index(start)
+            j=main.index('>',i)+1
+            img=main[i:j].replace('<img ', '<img fetchpriority="high" ')
+            main=main[:i]+f'<picture><source type="image/webp" srcset="{asset}.webp">{img}</picture>'+main[j:]
     path=slug+'.html' if slug else 'index.html'
     url=base+(path if slug else '')
     title=title+' | '+name if slug!='book' else name+' by Elizabeth and Taylor Bloomquist'
@@ -187,11 +201,11 @@ def render(slug,title,desc,main):
     title,desc=escape(title),escape(desc)
     (out/path).write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
+<meta http-equiv="Content-Security-Policy" content="{policy}">\n<title>{title}</title><meta name="description" content="{desc}">
+<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="{versioned('style.css')}">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eff8fb">
 {social}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="{name}">
-<script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script><script defer src="tools.js?v=3"></script></head>
+<script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>{tools}</head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><img src="mark.svg" alt="" width="40" height="40">{name}</a><nav><a href="./#guides">Start here</a><a href="isabelle.html">Isabelle</a><a href="hope.html">Our faith</a><a href="resources.html">Resources</a><a href="book.html">The book</a></nav></header>
 <main id="main">{main}</main>
 <footer>{urgent}
