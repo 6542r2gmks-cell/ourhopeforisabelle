@@ -24,7 +24,7 @@ def changed(old, current, paths):
 
 def published(url, expected):
     try:
-        with urlopen(Request(url, headers={'Cache-Control':'no-cache'}), timeout=12) as response:
+        with urlopen(Request(url, headers={'Cache-Control':'no-cache','User-Agent':'Isabelle-Publication-Check/1.0 (+https://ourhopeforisabelle.com/about.html)'}), timeout=12) as response:
             if expected is None:
                 return response.url != url
             return response.url == url and response.status == 200 and response.read() == expected

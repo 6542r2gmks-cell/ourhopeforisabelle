@@ -1,5 +1,6 @@
 """Read public website responses with normal certificate validation. No account access."""
 import os, subprocess, re, gzip, ssl, socket, time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from pathlib import Path
@@ -34,7 +35,15 @@ def certificate(domain,origin=False):
                 raise ValueError('Certificate renewal due')
 
 def read(url):
-    with urlopen(Request(url, headers={'Accept-Encoding':'gzip'}),timeout=12) as res:
+    try:
+        response=urlopen(Request(url, headers={'Accept-Encoding':'gzip','User-Agent':'Isabelle-Delivery-Check/1.0 (+https://ourhopeforisabelle.com/about.html)'}),timeout=12)
+    except HTTPError as e:
+        with e:
+            body=e.read(30000).decode(errors='ignore')
+            title=re.search('<title>([^<]+)',body,re.I)
+            record(f"HTTP {e.code} · {e.headers.get('cf-ray')} · {e.headers.get('cf-mitigated')} · {title[1][:110] if title else '-'}")
+        raise
+    with response as res:
         if res.status!=200 or res.url != root+url.split('/',3)[3]:
             raise ValueError(f'{res.status} {res.url}')
         data=res.read()
@@ -80,6 +89,9 @@ record('## Public delivery and Cloudflare checks')
 for label,name,kind in [('DNS',host,'NS'),('Root',host,'A'),('www','www.'+host,'CNAME')]:
     response=subprocess.run(['dig','+time=3','+tries=1','+short',name,kind],capture_output=True,text=True)
     record(label+' · '+(' '.join(response.stdout.split()) or 'No public answer'))
+for endpoint in [host,"www."+host]:
+    out=subprocess.run(["curl","-sSI","--max-time","10","https://"+endpoint+"/"],capture_output=True,text=True)
+    record(endpoint+" initial response "+str([line for line in out.stdout.splitlines() if line.lower().startswith(("http/","cf-ray:","location:"))]))
 for domain in [host,'www.'+host]:
     check(domain,lambda:certificate(domain))
     check(domain+" origin",lambda:certificate(domain,True))
