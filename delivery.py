@@ -53,7 +53,7 @@ def read(url):
         if url==root:
             record('Server '+h.get('Server','unknown')+' · CF-Ray '+str(bool(h.get('CF-Ray'))))
             record('Response headers present — '+', '.join(k for k in ['Cache-Control','Strict-Transport-Security','Content-Security-Policy','X-Content-Type-Options','Referrer-Policy','X-Frame-Options','Permissions-Policy'] if k in h))
-        if h.get('CF-Ray') and url in (root, root+'worksheet.html'):
+        if h.get('CF-Ray') and url in (root, root+'worksheet.html',root+'es/', root+'es/worksheet.html'):
             required={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'SAMEORIGIN'}
             for key,value in required.items():
                 if h.get(key)!=value:
@@ -114,6 +114,8 @@ for domain in [host,'www.'+host]:
         url=scheme+'://'+domain+'/'
         check(url,lambda:page(url))
 check('Privacy',lambda:page(root+'worksheet.html'))
+check('Spanish home',lambda:page(root+'es/'))
+check('Spanish worksheet',lambda:page(root+'es/worksheet.html'))
 check('Discovery',discovery)
 check('Worker',guides)
 check('Family resources',lambda:page(root+'carrying-to-term.html'))

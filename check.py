@@ -30,6 +30,7 @@ for f in root.glob('*.html'):
 assert len(titles)==31
 for path in (root/'es').glob('*.html'):
     html=path.read_text()
+    assert '](' not in html, path
     en=(root/path.name).read_text()
     suffix='' if path.stem=='index' else path.name
     url='https://ourhopeforisabelle.com/es/'+suffix
