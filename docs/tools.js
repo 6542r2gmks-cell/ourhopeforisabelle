@@ -1,5 +1,5 @@
-const tools = document.querySelector('.tools');
-if (tools) {
+const tools = document.querySelector('[data-print]');
+{
   const status = document.createElement('span');
   status.setAttribute('role','status');
   function button(label, action, target) {
@@ -8,13 +8,12 @@ if (tools) {
     b.onclick = action;
     target.append(b);
   }
-  button('Print or save PDF', () => window.print(), tools);
-  tools.append(status);
-  for (const quote of document.querySelectorAll('article:not(.book) > blockquote')) {
+  if (tools) button(tools.dataset.print, () => window.print(), tools);
+  for (const quote of document.querySelectorAll(':is(.what-to-say,.work,.alongside) > blockquote')) {
     const row = document.createElement('div');
     row.className = 'tools copy';
     const feedback = status.cloneNode();
-    button('Copy text', async () => {
+    button('Copy message', async () => {
       try {
         await navigator.clipboard.writeText(quote.innerText);
         feedback.textContent = 'Copied';

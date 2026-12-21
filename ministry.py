@@ -16,7 +16,8 @@ def amazon(index):
     link=identifier if identifier.startswith('https://') else 'https://www.amazon.com/dp/'+identifier
     search='https://www.amazon.com/s?k='+quote_plus(title+' '+('Bloomquist' if index==0 else author))
     label='Amazon Kindle via Books2Read' if index==0 else 'View on Amazon'
-    return f'<div class="retail"><a class="btn" href="{escape(link)}" aria-label="{label} for {title}">{label}</a><a href="{search}" aria-label="Search Amazon for {title} by {author}">Search Amazon by title</a></div>'
+    disclosure='<p class="fine">We wrote this book and may receive royalties from purchases.</p>' if index==0 else ''
+    return disclosure+f'<div class="retail"><a class="btn" href="{escape(link)}" aria-label="{label} for {title}">{label}</a><a href="{search}" aria-label="Search Amazon for {title} by {author}">Search Amazon by title</a></div>'
 
 def add_ministry(pages,guide):
     def add(key,body):

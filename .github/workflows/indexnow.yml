@@ -1,0 +1,26 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/indexnow.yml']
+  workflow_dispatch:
+    inputs:
+      previous:
+        description: 'Earlier commit SHA to compare with main (blank for this commit’s parent)'
+        required: false
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify publication and notify IndexNow
+        env:
+          BEFORE: ${{ github.event.before || inputs.previous }}
+        run: python3 indexnow.py

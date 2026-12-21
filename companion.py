@@ -14,15 +14,15 @@ def expand(pages,guide):
 <p>On <a href="https://trisomy.org/expectant-parent/">SOFT’s expectant parent page</a>, choose “Connect with SOFT” and ask to speak with a parent. You can also download the free guide in English or Spanish. The guide includes a birth plan workbook.</p>
 <blockquote>We’re expecting a baby and just heard the words trisomy 18. Could you introduce us to a parent who remembers waiting for answers?</blockquote>
 ''','appointment celebrating parent-support')
-    guide('celebrating','Loving our baby today','Can we still celebrate our baby?','Yes. You can pick a name, talk to your baby, have a shower, or keep these days just for your family. You get to decide what feels right.','''
-<h2>What we wanted our friends to know</h2>
-<p>We believe God made and loved Isabelle. Nothing a test could tell us would change her worth. When friends wanted to celebrate her with us, it meant a great deal to be able to talk about our little girl.</p>
-<h2>An ordinary afternoon counts</h2>
-<p>We read to Isabelle, took her to the beach and played music for her. Our dachshund, Hank, would snuggle up against Elizabeth’s belly on the couch. Those evenings with the three of us and Hank are some of the things we remember most fondly.</p><p>If you’d like, play your baby a favorite song on the way home or tell them who’s in the car with you.</p>
-<h2>Our Gathering of Hope</h2>
-<p>Our friends threw Isabelle a baby shower. We called it a Gathering of Hope. We asked for donations to organizations that had helped us, and our friends gave us time to talk about our daughter. You can decide what kind of gathering, if any, feels right for you.</p>
-<blockquote>We’d love to celebrate our baby with you. Bring a favorite children’s book or a note we can read aloud. We’re keeping the medical details private today.</blockquote>
-<p>If a gathering feels like too much, you can ask one friend to come over. If making plans feels impossible, you haven’t missed a chance to be a loving parent.</p>
+    guide('celebrating','During pregnancy','Celebrating your baby','When we think about expecting Isabelle, we often picture our little dachshund, Hank, on the couch with us.','''
+<p>Hank would curl up against Elizabeth’s belly, right where she could feel Isabelle kick. We read to her, played music for her and took her to the beach. We still love telling people about those evenings with Hank.</p>
+<p>We believe God knew and loved our daughter long before we knew her name. Hearing the words “trisomy 18” didn’t change that. If you’ve been wondering whether it’s okay to feel excited about your baby while you’re still waiting for answers, it is.</p>
+<h2>Isabelle’s baby shower</h2>
+<p>Our friends gave us a shower we called a Gathering of Hope. We asked for donations to organizations that had helped us. One of the gifts our friends gave us that day was time to talk about our little girl.</p>
+<h2>What would you enjoy sharing?</h2>
+<p>Maybe there’s someone you’ve been wanting to tell about the first kick, or the name you keep coming back to. You can share that part of the day and leave the appointment for another conversation.</p>
+<p>If you’d like to gather, a friend can take care of the invitations and let people know what would feel good to you. If you’d rather keep this time between you and your baby, we hope you enjoy picking out a song or reading a favorite book together.</p>
+<p><a href="isabelle.html">Meet Isabelle and hear about her birthday</a></p>
 ''','alongside expecting-together prayer')
     guide('appointment','Preparing for a visit','Questions for a trisomy 18 appointment','If there’s time for only one question, try “What do we know about our baby specifically, and what will you help us decide next?”','''
 <h2>Before you go</h2>

@@ -93,7 +93,7 @@ guide('support','Find support','Pregnancy and infant loss support groups','These
 <h2>For mothers looking for Christian community</h2>
 <p><a href="https://hopemommies.org/online-community">Hope Mommies</a> offers a private Facebook community for bereaved mothers. Check the group description before sharing anything personal.</p>
 <h2>For families facing trisomy 18</h2>
-<p><a href="https://trisomy.org/">Support Organization for Trisomy (SOFT)</a> offers family resources. You can also print our <a href="trisomy-18.html">appointment questions</a>.</p>
+<p><a href="https://trisomy.org/">Support Organization for Trisomy (SOFT)</a> offers family resources. You can also print our <a href="appointment.html">appointment questions</a>.</p>
 <h2>If you’re considering remembrance photos</h2>
 <p><a href="https://www.nowilaymedowntosleep.org/families/considering-our-services/">Now I Lay Me Down to Sleep</a> explains remembrance photography. Ask your hospital about availability if time is short. The linked site includes photographs of babies.</p>
 <h2>For individual support</h2>
@@ -144,11 +144,23 @@ def directory():
 guide('resources','All resources','Find a guide or organization','Start with the question on your mind. We’ve gathered Christian ministries, medical resources and parent groups here. You can go straight to an organization or read a guide first. Outside organizations set their own eligibility, prices and privacy practices.',directory(),'parent-support birth-plan grief')
 for key in ('hospital','home-care','appointment','birth-plan','trisomy-18','research','celebrating','expecting-together','prayer','parent-support','alongside'):
     assert not set(pages[key][4]).intersection(groups[4][1].split())
+guide('about','About this site','A note from Isabelle’s parents','We’re Elizabeth and Taylor Bloomquist. We share our family’s experience and our Christian faith to offer companionship as you care for your child.','''
+<h2>How to use these guides</h2>
+<p>We write as parents. We don’t claim medical, genetic counseling, mental health or other professional credentials here. These pages offer general information, personal reflections and questions you might bring to a visit. They don’t provide individualized advice, diagnosis, treatment or therapy. Reading them doesn’t create a professional relationship with us.</p>
+<p>Our experience can’t predict your child’s future. Please discuss your child’s care with qualified clinicians who know your family. A worksheet can help start that conversation. It doesn’t replace a care plan, consent or medical orders. In an emergency, contact local emergency services.</p>
+<h2>Sources and outside support</h2>
+<p>We link to research, ministries and parent groups so you can explore them directly. A link doesn’t imply a partnership, certification or endorsement of this site. Programs and eligibility can change. Check with each organization before relying on a service or sharing personal information.</p>
+<h2>Our book and your privacy</h2>
+<p>We wrote <cite>Our Hope for Isabelle</cite> and may receive royalties from sales. All our guides are free. The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. Our host may log visits. Other sites have their own privacy practices.</p>
+''','isabelle resources hope')
+printable={'appointment':'Print appointment questions','worksheet':'Print or save birth worksheet as PDF'}
+clinical={'appointment','trisomy-18','research','hospital','home-care','birth-plan'}
 def render(slug,title,desc,main):
     path=slug+'.html' if slug else 'index.html'
     url=base+(path if slug else '')
     title=title+' | '+name if slug!='book' else name+' by Elizabeth and Taylor Bloomquist'
     data={'@context':'https://schema.org','@type':'WebPage' if slug else 'WebSite','name':title if slug else name,'url':url,'description':desc,'inLanguage':'en-US'}
+    data['author']=[{'@type':'Person','name':n+' Bloomquist','url':base+'isabelle.html'} for n in ('Elizabeth','Taylor')]
     if slug in ('','isabelle'):
         data['about']=[{'@type':'Thing','name':n} for n in ['Trisomy 18','Christian family support','Pregnancy and infant loss']]
     if slug=='isabelle':
@@ -167,14 +179,14 @@ def render(slug,title,desc,main):
     (out/path).write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eff8fb">
 {social}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="{name}">
-<script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script><script defer src="tools.js"></script></head>
+<script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script><script defer src="tools.js?v=2"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><img src="mark.svg" alt="" width="40" height="40">{name}</a><nav><a href="./#guides">Start here</a><a href="isabelle.html">Isabelle</a><a href="hope.html">Our faith</a><a href="resources.html">Resources</a><a href="book.html">The book</a></nav></header>
 <main id="main">{main}</main>
 <footer><p>In the U.S., for immediate emotional support, call <a href="tel:988?oai_link_source=model_response_hotline">988</a>, <a href="sms:988?oai_link_source=model_response_hotline">text 988</a> or <a href="https://988lifeline.org/chat/?oai_link_source=model_response_hotline">chat with a counselor</a>.</p>
-<p>A Christian resource for families, rooted in <a href="hope.html">hope in Jesus Christ</a>. <a href="reading.html">Recommended books</a>. For personal medical advice, contact your care team.</p>
+<p>A Christian resource for families, rooted in <a href="hope.html">hope in Jesus Christ</a>. <a href="reading.html">Recommended books</a>. We write as Isabelle’s parents. <a href="about.html">About these guides &amp; their limits</a>.</p>
 <p>© Elizabeth &amp; Taylor Bloomquist · <a href="isabelle.html">Meet our family</a> · No advertising or analytics cookies. Hosting providers may log visits.</p></footer></body></html>''')
 render('', 'Christian support for trisomy 18, birth planning and grief','Find Christian encouragement after a trisomy 18 result, practical birth planning tools, parent connections and support after pregnancy or infant loss.',f'''
 <section class="welcome wrap"><div class="hello"><div><p class="tag">Christian support for families facing trisomy 18</p>
@@ -187,8 +199,10 @@ render('', 'Christian support for trisomy 18, birth planning and grief','Find Ch
 <div class="actions"><a href="celebrating.html">Celebrating your baby</a><a href="parent-support.html">Talk to another parent</a><a href="prayer.html">A prayer while you wait</a></div></div></section>
 <section class="note"><a class="mobilecover" href="book.html"><img class="cover" src="cover.jpg" loading="lazy" alt="Our Hope for Isabelle by Elizabeth and Taylor Bloomquist" width="882" height="1406"></a><h2>For the people beside you</h2><p>Share a page with someone who wants to help. A partner may need <a href="expecting-together.html">a way to talk about the next call</a>. A friend may need <a href="alongside.html">words to welcome your baby</a> or <a href="what-to-say.html">a message after a loss</a>.</p><a href="book.html">About the book and its reviews →</a><p><a href="reading.html">Christian books for parents</a> · <a href="pregnancy-after-loss.html">Pregnancy after loss</a></p></section>''')
 for slug,(label,h,desc,body,related) in pages.items():
-    render(slug,h,desc,f'''<article class="{slug}"><p class="trail"><a href="./">Home</a> / <a href="resources.html">Resources</a></p><p class="tag">{label if slug!='support' else 'After loss · U.S. resources'}</p><h1>{h}</h1><p class="intro">{desc}</p>{body}
-    <div class="tools"></div><p class="fine"><a href="isabelle.html">Meet Isabelle’s parents</a> · <a href="hope.html">Our Christian faith</a></p></article>
+    action=f'<div class="tools" data-print="{printable[slug]}"></div>' if slug in printable else ''
+    note='<p class="fine scope">From Isabelle’s parents · <a href="about.html">About these guides</a>. For advice about your child, ask your care team.</p>' if slug in clinical else ''
+    render(slug,h,desc,f'''<article class="{slug}"><p class="trail"><a href="./">Home</a> / <a href="resources.html">Resources</a></p><p class="tag">{label if slug!='support' else 'After loss · U.S. resources'}</p><h1>{h}</h1><p class="intro">{desc}</p>{note}{body}
+    {action}<p class="fine screen"><a href="isabelle.html">Meet Isabelle’s parents</a> · <a href="hope.html">Our Christian faith</a></p></article>
     <section class="band"><div class="wrap"><h2>You might also want</h2>{cards(related)}</div></section>''')
 urls=[base]+[base+s+'.html' for s in pages]
 (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')

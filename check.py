@@ -9,6 +9,9 @@ for f in root.glob('*.html'):
     if f.name=='404.html':continue
     t=f.read_text()
     assert t.count('<h1>')==1
+    assert 'href="about.html"' in t
+    assert ('data-print=' in t) == (f.stem in {'appointment','worksheet'})
+    if f.stem=='celebrating': assert '<blockquote' not in t
     data=json.loads(re.search(r'application/ld\+json">(.*?)</script>',t)[1])
     urls.remove(data['url'])
     assert 'rel="canonical" href="'+data['url']+'"' in t
@@ -20,8 +23,8 @@ for f in root.glob('*.html'):
         if dest.is_dir():dest=dest/'index.html'
         assert dest.is_file(),dest
         if u.fragment:assert f'id="{u.fragment}"' in dest.read_text()
-assert not urls and len(titles)==28
-print('28 unique pages, links, fragments, structured data and sitemap checked')
+assert not urls and len(titles)==29
+print('29 unique pages, links, fragments, structured data and sitemap checked')
 js=(root/'tools.js').read_text()
 assert not re.search(r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage',js)
 assert '<form' not in (root/'worksheet.html').read_text()
