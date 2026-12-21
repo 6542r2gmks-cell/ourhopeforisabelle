@@ -75,7 +75,7 @@ def expand(pages,guide):
 <h2>For ongoing support during pregnancy</h2>
 <p><a href="https://abelspeaks.org/our-services/">Abel Speaks</a> offers mentorship and spiritual support for families continuing a pregnancy after a life-limiting diagnosis. Ask what they can offer in your area, including connections to other parents.</p>
 <h2>For community and practical help</h2>
-<p><a href="https://www.hopefortrisomy13and18.org/home">Hope for Trisomy</a> supports families and research. If you’re hoping for a care package, ask about current availability before sharing personal information.</p>
+<p>We included Hope for Trisomy in our resource list. We can’t currently verify its request page or the availability of care packages. If you’d like to reach another parent today, <a href="https://trisomy.org/expectant-parent/">start with SOFT</a>.</p>
 <p>For local help, ask a hospital social worker, your insurer’s case manager or a trusted church contact for one specific introduction. A parent can share experiences. Take decisions about treatment to your child’s clinicians.</p>
 ''','celebrating appointment home-care')
     guide('expecting-together','For dads and partners','How do we support each other while we wait?','You can be excited to become a parent and scared about the next call. A partner who wants to read every study and one who needs a quiet evening can still be on the same team.','''

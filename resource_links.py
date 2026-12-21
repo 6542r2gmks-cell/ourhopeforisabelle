@@ -61,6 +61,8 @@ def check(url):
             result = ('Failed', type(e).__name__, url)
         if not attempt:
             time.sleep(3)
+    if result[1] == 'HTTP 503' and urlsplit(url).hostname == 'www.amazon.com' and urlsplit(url).path == '/s':
+        return 'Review', 'HTTP 503 on alternate Amazon search', result[2]
     return result
 
 def per_host(items):
@@ -69,10 +71,18 @@ def per_host(items):
             time.sleep(1)
         yield url, check(url)
 
+WATCH = 'https://www.hopefortrisomy13and18.org/home'
+
 def main():
     sources = collect()
     if not sources:
         raise SystemExit('No external links found')
+    watch = None
+    if WATCH not in sources:
+        watch, reason, _ = check(WATCH)
+        print('Paused link:', WATCH, watch, reason)
+        if watch == 'OK':
+            print('::warning::Hope for Trisomy is reachable again. Verify services before restoring the link.')
     hosts = defaultdict(list)
     for url in sources:
         hosts[urlsplit(url).hostname].append(url)
@@ -82,6 +92,8 @@ def main():
     counts = Counter(row[0] for row in rows)
     summary = [f"## {len(rows)} external links · {counts['Failed']} failed · {counts['Review']} to review · {counts['OK']} reachable",
                'Review includes sites that block automated access. Check these manually before changing a resource. A reachable page may still have changed its services.']
+    if watch:
+        summary.append('Paused referral (excluded from counts) · Hope for Trisomy · '+watch+' · '+reason)
     for state in ('Failed','Review','OK'):
         if not counts[state]:
             continue
