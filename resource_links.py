@@ -22,7 +22,7 @@ class Links(HTMLParser):
 
 def collect():
     sources = defaultdict(list)
-    for page in sorted(Path('docs').glob('*.html')):
+    for page in sorted(Path('docs').rglob('*.html')):
         parser = Links()
         parser.feed(page.read_text())
         for url in parser.urls:

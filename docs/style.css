@@ -76,3 +76,7 @@ article:not(.book) blockquote{font:400 18px/1.55 system-ui;letter-spacing:0}
 .hello .actions{margin-top:16px}
 }
 @media print{.portrait{display:none}article:not(.book) blockquote{font-size:11pt}}
+header nav .language{display:inline-flex;align-items:center;min-height:36px;padding:5px 13px;border:1px solid #86afc1;border-radius:24px;background:#ffffffad;font-size:14px}
+header nav .language:hover{background:var(--mist)}
+html[lang="es"] .tile b{font-size:23px}
+@media(max-width:600px){header nav{gap:3px 12px}header nav .language{font-size:13px;padding:4px 11px}}

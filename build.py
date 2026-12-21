@@ -232,7 +232,7 @@ for slug,(label,h,desc,body,related) in pages.items():
     render(slug,h,desc,f'''<article class="{slug}"><p class="trail"><a href="./">Home</a> / <a href="resources.html">Resources</a></p><p class="tag">{label if slug!='support' else 'After loss · U.S. resources'}</p><h1>{h}</h1><p class="intro">{desc}</p>{note}{body}
     {action}<p class="fine screen"><a href="isabelle.html">Meet Isabelle’s parents</a> · <a href="hope.html">Our Christian faith</a></p></article>
     <section class="band"><div class="wrap"><h2>You might also want</h2>{cards(related)}</div></section>''')
-urls=[base]+[base+s+'.html' for s in pages]
+urls=[base+prefix+path for prefix in ('','es/') for path in ['',*[s+'.html' for s in pages]]]
 (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 (out/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')
 (out/'llms.txt').write_text('# '+name+'\n\n> Created by Isabelle’s parents, Elizabeth and Taylor Bloomquist. Christian family support rooted in Jesus Christ for trisomy 18, birth planning, parenting, grief and pregnancy after loss. No medical advice.\n\n## Directory\n\n- [All public guides in JSON]('+base+'ai/guides)\n- [About these resources]('+base+'about.html)\n- [API catalog]('+base+'.well-known/api-catalog)\n\n## Guides\n\n'+''.join(f'- [{v[1]}]({base}{s}.html): {v[2]}\n' for s in ['resources','isabelle']+[k for _,keys in groups for k in keys.split() if k!='isabelle'] for v in [pages[s]]))
@@ -240,3 +240,6 @@ urls=[base]+[base+s+'.html' for s in pages]
 
 from discovery import export
 export(out,base,pages,groups)
+
+from spanish import publish
+publish(out,base,pages,groups,clinical,versioned)

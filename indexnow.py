@@ -13,9 +13,9 @@ def urls(xml):
     found = {}
     for node in ET.fromstring(xml).findall('.//{*}loc'):
         url = node.text
-        if not url.startswith(ROOT) or not re.fullmatch(r'(?:[a-z0-9-]+\.html)?', url[len(ROOT):]):
+        if not url.startswith(ROOT) or not re.fullmatch(r'(?:es/)?(?:[a-z0-9-]+\.html)?', url[len(ROOT):]):
             raise ValueError('Unexpected sitemap URL')
-        found[url] = url[len(ROOT):] or 'index.html'
+        found[url] = url[len(ROOT):] + ('index.html' if url.endswith('/') else '')
     return found
 
 def changed(old, current, paths):

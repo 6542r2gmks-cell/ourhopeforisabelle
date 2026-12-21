@@ -7,7 +7,7 @@ urls=[el.text for el in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
 titles=set()
 for f in root.glob('*.html'):
     if f.name=='404.html':continue
-    t=f.read_text()
+    t=f.read_text().split('<template')[0]
     assert t.count('<h1>')==1
     assert 'href="about.html"' in t
     expected = int(f.stem != 'worksheet' and 'rel="canonical" href="https://ourhopeforisabelle.com/' in t)
@@ -27,8 +27,30 @@ for f in root.glob('*.html'):
         if dest.is_dir():dest=dest/'index.html'
         assert dest.is_file(),dest
         if u.fragment:assert f'id="{u.fragment}"' in dest.read_text()
-assert not urls and len(titles)==31
-print('31 unique pages, links, fragments, structured data and sitemap checked')
+assert len(titles)==31
+for path in (root/'es').glob('*.html'):
+    html=path.read_text()
+    en=(root/path.name).read_text()
+    suffix='' if path.stem=='index' else path.name
+    url='https://ourhopeforisabelle.com/es/'+suffix
+    urls.remove(url)
+    assert '<html lang="es">' in html and html.split('<template')[0].count('<h1>')==1
+    assert 'href="es/'+suffix+'">Español' in en
+    assert 'href="../'+suffix+'" hreflang="en"' in html
+    assert 'rel="canonical" href="'+url+'"' in html
+    for document in (en,html):
+        assert 'rel="alternate" hreflang="es" href="'+url+'"' in document
+    for link in re.findall('(?:href|src)="([^"]+)"',html.split('<template')[0]):
+        u=urlsplit(link)
+        if u.scheme:continue
+        dest=path.parent/(u.path or path.name)
+        if dest.is_dir():dest=dest/'index.html'
+        assert dest.is_file(),dest
+        if u.fragment:assert f'id="{u.fragment}"' in dest.read_text()
+    if path.stem=='worksheet':
+        assert html.count('<textarea')==8 and 'cloudflareinsights' not in html and "connect-src 'none'" in html
+assert not urls
+print('62 unique pages, links, fragments, structured data and sitemap checked')
 js=(root/'tools.js').read_text()
 assert not re.search(r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage',js)
 assert '<form' not in (root/'worksheet.html').read_text()
@@ -76,7 +98,7 @@ for path in root.glob('*.html'):
 print('Verified local assets, browser policy and worksheet isolation')
 folder=root/'guide-data'
 entries=json.loads((folder/'catalog.json').read_text())['guides']
-assert sorted(e['url'] for e in entries)==sorted(el.text for el in ET.parse(root/'sitemap.xml').findall('.//{*}loc'))
+assert sorted(e['url'] for e in entries)==sorted(el.text for el in ET.parse(root/'sitemap.xml').findall('.//{*}loc') if '/es/' not in el.text)
 assert sorted(e['id'] for e in entries)==sorted(f.stem for f in folder.glob('*.txt'))
 for e in entries:
     body=(folder/(e['id']+'.txt')).read_text()

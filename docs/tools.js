@@ -13,14 +13,14 @@ const tools = document.querySelector('[data-print]');
     const row = document.createElement('div');
     row.className = 'tools copy';
     const feedback = status.cloneNode();
-    button('Copy message', async () => {
+    button(document.documentElement.lang==='es'?'Copiar mensaje':'Copy message', async () => {
       try {
         await navigator.clipboard.writeText(quote.lastChild.textContent.trim());
-        feedback.textContent = 'Copied';
+        feedback.textContent = document.documentElement.lang==='es'?'Copiado':'Copied';
       } catch {
         const selection = window.getSelection();
         selection.selectAllChildren(quote.lastChild);
-        feedback.textContent = 'Text selected. Choose Copy.';
+        feedback.textContent = document.documentElement.lang==='es'?'Texto seleccionado. Elige Copiar.':'Text selected. Choose Copy.';
       }
     }, row);
     row.append(feedback);
@@ -54,3 +54,43 @@ for (const area of document.querySelectorAll('.sheet textarea')) {
   window.addEventListener('beforeprint',update);
   update();
 }
+
+// The worksheet never sends or stores entries, even during a language switch.
+const alternate = document.querySelector('#other-language');
+if (alternate) document.addEventListener('click', event => {
+  const link = event.target.closest('a[hreflang],.worksheet a[lang]');
+  if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const root = document.documentElement;
+  const next = alternate.content;
+  const slots = next.querySelectorAll('[data-slot]');
+  const fields = document.querySelectorAll('.sheet textarea');
+  if (fields.length !== slots.length) return;
+  history.replaceState(null,'',link.href);
+  root.lang = link.lang;
+  const oldTitle = document.title;
+  document.title = alternate.dataset.title;
+  alternate.dataset.title = oldTitle;
+  document.querySelector('link[rel=canonical]').href = location.href;
+  const previous = document.createDocumentFragment();
+  alternate.remove();
+  while (document.body.firstChild) previous.append(document.body.firstChild);
+  fields.forEach((area,i) => {
+    const blank = document.createElement('span');
+    blank.dataset.slot = '';
+    area.replaceWith(blank);
+    slots[i].replaceWith(area);
+    area.dispatchEvent(new Event('input'));
+    blank.nextElementSibling.textContent = '';
+  });
+  document.body.append(next,alternate);
+  next.append(previous);
+  const row = document.querySelector('[data-print]');
+  if (!row.firstElementChild) {
+    const button = document.createElement('button');
+    button.textContent = row.dataset.print;
+    button.onclick = () => window.print();
+    row.append(button);
+  }
+  document.querySelector('.language').focus({preventScroll:true});
+});
