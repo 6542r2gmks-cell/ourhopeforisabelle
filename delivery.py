@@ -1,5 +1,5 @@
 """Read public website responses with normal certificate validation. No account access."""
-import os, subprocess, re, gzip, ssl, socket, time
+import json, os, subprocess, re, gzip, ssl, socket, time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
@@ -85,6 +85,21 @@ def discovery():
     if root not in urls or not all(u.startswith(root) for u in urls):
         raise ValueError('Unexpected sitemap host')
 
+def guides():
+    catalog=json.loads(read(root+'.well-known/api-catalog'))
+    assert catalog['linkset'][0]['service-desc'][0]['href']==root+'ai/openapi.json'
+    assert '/ai/guides/{id}' in json.loads(read(root+'ai/openapi.json'))['paths']
+    folder=Path('docs/guide-data')
+    data=json.loads(read(root+'ai/guides'))
+    assert data==json.loads((folder/'catalog.json').read_text()), 'Stale directory'
+    for entry in data['guides']:
+        slug=entry['id']
+        assert entry['markdown']==root+'ai/guides/'+slug and re.fullmatch('[a-z0-9-]+',slug)
+        body=read(entry['markdown'])
+        assert body==(folder/(slug+'.txt')).read_bytes(), 'Unexpected guide '+slug
+        assert '[Original guide]('+entry['url']+')' in body.decode()
+    record(f"AI guides · {len(data['guides'])} published copies and source links verified")
+
 record('## Public delivery and Cloudflare checks')
 for label,name,kind in [('DNS',host,'NS'),('Root',host,'A'),('www','www.'+host,'CNAME')]:
     response=subprocess.run(['dig','+time=3','+tries=1','+short',name,kind],capture_output=True,text=True)
@@ -100,6 +115,7 @@ for domain in [host,'www.'+host]:
         check(url,lambda:page(url))
 check('Privacy',lambda:page(root+'worksheet.html'))
 check('Discovery',discovery)
+check('Worker',guides)
 check('Family resources',lambda:page(root+'carrying-to-term.html'))
 if 'GITHUB_STEP_SUMMARY' in os.environ:
     Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n\n'.join(report))
