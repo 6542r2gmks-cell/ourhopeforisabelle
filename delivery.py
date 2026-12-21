@@ -23,12 +23,13 @@ def check(label, task):
             else:
                 time.sleep(4)
 
-def certificate(domain):
-    with socket.create_connection((domain,443),timeout=10) as raw:
+def certificate(domain,origin=False):
+    endpoint='6542r2gmks-cell.github.io' if origin else domain
+    with socket.create_connection((endpoint,443),timeout=10) as raw:
         with ssl.create_default_context().wrap_socket(raw, server_hostname=domain) as conn:
             cert=conn.getpeercert()
             days=int((ssl.cert_time_to_seconds(cert['notAfter'])-time.time())/86400)
-            record(f'{domain} · {conn.version()} · {days} days left · {cert["issuer"][-1][0][1]}')
+            record(('GitHub origin ' if origin else 'Public ')+f'{domain} · {conn.version()} · {days} days left · {cert["issuer"][-1][0][1]}')
             if days<14:
                 raise ValueError('Certificate renewal due')
 
@@ -42,7 +43,14 @@ def read(url):
         record(f'{url} · {res.status} · {len(data)} bytes · {enc} · {h.get("Cache-Control","-")} · {h.get("CF-Cache-Status","no CF cache header")}')
         if url==root:
             record('Server '+h.get('Server','unknown')+' · CF-Ray '+str(bool(h.get('CF-Ray'))))
-            record('Response headers present — '+', '.join(k for k in ['Strict-Transport-Security','Content-Security-Policy','X-Content-Type-Options','Referrer-Policy','X-Frame-Options'] if k in h))
+            record('Response headers present — '+', '.join(k for k in ['Strict-Transport-Security','Content-Security-Policy','X-Content-Type-Options','Referrer-Policy','X-Frame-Options','Permissions-Policy'] if k in h))
+        if h.get('CF-Ray') and url in (root, root+'worksheet.html'):
+            required={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'SAMEORIGIN'}
+            for key,value in required.items():
+                if h.get(key)!=value:
+                    raise ValueError('Unexpected header '+key)
+            if "frame-ancestors 'self'" not in h.get('Content-Security-Policy','') or 'camera=()' not in h.get('Permissions-Policy',''):
+                raise ValueError('Missing Cloudflare browser policies')
         return gzip.decompress(data) if enc=='gzip' else data
 
 def page(url):
@@ -72,6 +80,7 @@ for label,name,kind in [('DNS',host,'NS'),('Root',host,'A'),('www','www.'+host,'
     record(label+' · '+(' '.join(response.stdout.split()) or 'No public answer'))
 for domain in [host,'www.'+host]:
     check(domain,lambda:certificate(domain))
+    check(domain+" origin",lambda:certificate(domain,True))
     for scheme in ['https','http']:
         url=scheme+'://'+domain+'/'
         check(url,lambda:page(url))
