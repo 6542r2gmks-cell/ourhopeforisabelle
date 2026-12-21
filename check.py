@@ -9,7 +9,7 @@ for f in root.glob('*.html'):
     if f.name=='404.html':continue
     t=f.read_text().split('<template')[0]
     assert t.count('<h1>')==1
-    assert 'href="about.html"' in t
+    assert f.stem=='about' or 'href="about.html"' in t
     expected = int(f.stem != 'worksheet' and 'rel="canonical" href="https://ourhopeforisabelle.com/' in t)
     assert t.count('data-cf-beacon=') == len(re.findall(r"""<script[^>]* src=["']https://static\.cloudflareinsights\.com/beacon\.min\.js""",t)) == expected, f
     if expected:
@@ -66,7 +66,7 @@ assert shelf.count('href="https://www.amazon.com/dp/')==5 and 'store=amazon&amp;
 assert 'store=amazon&amp;format=EBOOK' in (root/'book.html').read_text()
 for page in root.glob('*.html'):
     if page.name!='404.html':
-        assert 'href="hope.html"' in page.read_text()
+        assert page.stem=='hope' or 'href="hope.html"' in page.read_text()
 print('Six book destinations, six fallback searches and Christian navigation checked')
 for page in root.glob('*.html'):
     if page.name not in ('404.html','book.html'):
@@ -107,3 +107,21 @@ for e in entries:
     assert not re.search(r'<(script|textarea|input|form)\b',body,re.I)
     assert e['markdown'] in (root/(e['id']+'.html')).read_text()
 print('Verified guide exports and source links')
+
+# Compare resolved links, excluding the inactive alternate worksheet template.
+# Allow jumps to sections and the persistent header's shortcuts to the directory.
+from urllib.parse import urljoin
+from collections import Counter
+def anchors(markup,current):
+    return [urljoin(current,href).replace('/index.html','/') for href in re.findall(r'<a\b[^>]*\bhref="([^"]*)"',markup)]
+for f in root.rglob('*.html'):
+    if f.stem=='404':continue
+    current='https://ourhopeforisabelle.com/'+str(f.relative_to(root)).replace('index.html','')
+    html=f.read_text().split('<template')[0]
+    assert current not in anchors(html,current), f
+    for start,end in [('header','header'),('main','footer')]:
+        region=html.split('<'+start,1)[1].split('</'+end+'>',1)[0]
+        duplicates=[u for u,n in Counter(anchors(region,current)).items() if n>1]
+        assert not duplicates,(f,duplicates)
+    assert '<spanaria-' not in html and '<spanclass' not in html
+print('Both languages checked for self-links and repeated navigation or content destinations')

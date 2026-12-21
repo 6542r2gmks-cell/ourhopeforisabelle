@@ -26,7 +26,7 @@ def add_ministry(pages,guide):
     shelf=''.join(f'<section class="volume"><p class="tag">{need}</p><h2>{title}</h2><p class="byline">by {author}</p><p>{why}</p>{amazon(i)}</section>' for i,(title,author,_,need,why) in enumerate(books))
     guide('reading','Books for families','Christian books for parents after pregnancy or infant loss','These are books we recommend to families, including the one we wrote together. Choose the question closest to yours today.',"""
 <p>All the guides on this site are free. The links below go to books for sale. If you’d prefer to borrow one, ask a librarian for the title and author.</p>
-<p><a href="faith.html">A short prayer for today</a> · <a href="support.html">Find a group or counselor</a></p>
+<p><a href="faith.html">Prayers for grieving parents</a> · <a href="support.html">Find a group or counselor</a></p>
 """+shelf+'<p>Prefer to listen? Try <a href="https://www.themorning.com/podcast">The Joyful Mourning Podcast</a>.</p>','faith couples book')
     add('book','''<h2>Our testimony</h2>
 <p>In <a href="https://theredeemed.com/grieving-with-joy-and-hope-for-eternity-through-infant-loss/">our testimony at The Redeemed</a>, we share how our faith in Jesus Christ led us to help other families who choose to carry to term.</p>
@@ -38,7 +38,8 @@ def add_ministry(pages,guide):
 <p><a href="celebrating.html">Ways to welcome your baby</a> · <a href="appointment.html">Questions to take to your care team</a></p>
 <h2>What if I’m afraid to hope?</h2>
 <p>You can ask God for the outcome you long for. You can also ask the doctor what might change and make a plan for your child. Planning for uncertainty is an act of care. A difficult outcome tells you nothing about how much faith a parent had.</p>
-<blockquote>Jesus, you know our baby. You know how afraid I am. Please give us wisdom for the next decision and someone to walk with us today. Amen.</blockquote>
+<p>When we were praying for Isabelle, the mustard seed Jesus talked about in Matthew 17:20 mattered to us. Sometimes the faith we could muster felt that small. You can bring that much to Jesus today.</p>
+<p><a href="prayer.html">Pray with us while you wait</a></p>
 <h2>When you feel distant from God</h2>
 <p>Psalm 13 gives words to someone asking how long God will seem far away. In John 11:32–36, Jesus weeps beside a family he loves. You can bring your questions to him without first finding a way to feel better.</p>
 <p>Two passages we hold close are Romans 5:1–5 and John 16:22. If reading feels hard, ask a friend to read a few lines aloud and stay with you afterward.</p>
@@ -76,7 +77,7 @@ def add_ministry(pages,guide):
     add('home-care','''<h2>A way your church can help</h2><p>Choose a task someone can repeat. A friend might bring dinner after therapy on Thursdays or sit with you while you make calls. Ask one person to coordinate so you don’t have to explain your child’s care to a whole group.</p>''')
     add('hospital','''<h2>A quiet visit at the bedside</h2><p>Just before Isabelle’s delivery, Elizabeth’s nurse asked if she could pray for her. We still remember that kindness. If you would welcome that kind of support, ask your nurse how to reach a chaplain. You can also ask a friend to record a favorite hymn for you.</p>''')
     guide('isabelle','Our family','Meet Isabelle','We’re Elizabeth and Taylor Bloomquist. Isabelle is our firstborn daughter. We’d love to tell you a little about her.','''
-<h2>Sprinkles on her birthday</h2>
+<h2 id="birthday">Sprinkles on her birthday</h2>
 <p>On the day Isabelle was born, Elizabeth sent her sister out for cupcakes. She came back with sprinkles. We had a birthday to celebrate.</p>
 <p>Isabelle was in the NICU and Elizabeth was still in recovery. The nurses set up an iPad beside each of them. Our family crowded around the screen and sang “Happy Birthday.” Later that night, when Elizabeth got to hold her for the first time, she sang it again.</p>
 <h2>Some of our favorite memories</h2>
@@ -89,6 +90,6 @@ def add_ministry(pages,guide):
 <h2>Why we’re here</h2>
 <p>When we first heard “trisomy 18,” we wanted to know who would help us care for our daughter. We needed people who would learn her name, take our questions seriously and be glad with us that she was here.</p>
 <p>We believe Jesus Christ knows and loves your child. We can tell you what happened in our family. Your child will have experiences of their own.</p>
-<p>If you’re waiting for answers, you can <a href="parent-support.html">ask to talk to another parent</a> or <a href="appointment.html">take a few questions to your next visit</a>. We also wrote <a href="book.html">Our Hope for Isabelle</a> for parents who want to read together.</p>
+<p>If you’re waiting for answers, you can <a href="parent-support.html">ask to talk to another parent</a> or <a href="appointment.html">take a few questions to your next visit</a>. We also wrote <cite>Our Hope for Isabelle</cite> for parents who want to read together.</p>
 <p class="signature">Elizabeth &amp; Taylor<br><small>Isabelle’s mom and dad</small></p>
-''','celebrating parent-support hope')
+''','celebrating hospital prayer')

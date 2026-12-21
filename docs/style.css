@@ -80,3 +80,6 @@ header nav .language{display:inline-flex;align-items:center;min-height:36px;padd
 header nav .language:hover{background:var(--mist)}
 html[lang="es"] .tile b{font-size:23px}
 @media(max-width:600px){header nav{gap:3px 12px}header nav .language{font-size:13px;padding:4px 11px}}
+header nav [aria-current="page"]{color:var(--ink);font-weight:700}
+header span.brand{display:flex}
+blockquote.from-us+blockquote.from-us,.faith blockquote+blockquote{margin-top:-1em;padding-top:0}

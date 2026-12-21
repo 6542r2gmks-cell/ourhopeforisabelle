@@ -30,6 +30,8 @@ guide('fathers','I’m a dad','Grieving as a father after losing a baby','People
 <p><a href="https://postpartum.net/group/dads-in-loss-support-group/">Dads in Loss at Postpartum Support International</a> offers a free virtual peer group for fathers after pregnancy or infant loss. Check the group page for the next meeting and registration.</p>
 ''','couples work support')
 guide('couples','We grieve differently','How can we grieve together when we grieve differently?','One of you may want to talk about your baby at bedtime. The other may have spent all day trying to get through that conversation. Start by asking what each of you can manage tonight.','''
+<h2>What helped us understand each other</h2>
+<p>When Elizabeth came home from volunteering at a pregnancy resource center, Taylor tried to listen first. Some days she wanted to tell him how she had seen God use Isabelle’s life. Other days the work had been hard and she needed comfort. The same question could open either conversation. “What was it like for you today?”</p>
 <h2>Try a five-minute check-in</h2>
 <p>Take turns answering one question. Let the other person finish. You can pass on any question, or write your answer if saying it is hard.</p>
 <ul><li>When did you miss our baby most today?</li><li>Is there something you’d like me to remember with you?</li><li>Would you like me to listen, help with something, pray with you or sit close?</li></ul>
@@ -52,19 +54,24 @@ guide('what-to-say','Someone I love is grieving','What to say when someone loses
 <blockquote>I was thinking about your baby on my drive home. Would you like company for a walk this weekend?</blockquote>
 <p>Put a quiet reminder on your calendar for the due date or birthday if the parents have shared it. A simple “I remember” can still matter years later.</p>
 ''','remembering fathers faith')
-guide('faith','I’m looking for words to pray','Christian prayers after the loss of a baby','If prayer feels impossible, you can let someone else pray for you. The shortest line here is enough for today.','''
-<h2>When you have no words</h2>
-<blockquote>Jesus, I miss my baby. Stay close to me tonight. Amen.</blockquote>
-<p>In John 11:32–36, Jesus weeps with people who love Lazarus. You can sit with that scene for a moment, even if you don’t feel ready to read further.</p>
-<h2>When you and your spouse are hurting</h2>
-<blockquote>Lord, help us hear each other. Give us patience when one of us needs quiet and the other needs to speak. Help us remember our baby together. Amen.</blockquote>
-<h2>When the questions keep coming</h2>
-<p>Psalm 13 begins with a question about how long the pain will last. If you feel angry or forgotten, you can bring that question with you into prayer.</p>
-<h2>For a friend or pastor</h2>
-<p>Ask before praying aloud. If the family agrees, you might say this and then stay a while in silence.</p>
-<blockquote>Father, thank you for this beloved baby. Hold this family close. Show me how to care for them tomorrow, too. Amen.</blockquote>
+guide('faith','I’m looking for words to pray','Christian prayers after the loss of a baby','If you can’t get through a prayer today, let us pray for you. You can stop after the first few lines or ask someone you love to read them aloud.','''
+<h2>A prayer of praise and lament</h2>
+<blockquote class="from-us">Father, you have children who have lost one of their own, a creation masterfully crafted by You, and they are hurting. We know you know our hearts. We know you hold every tear and every thought. Lord, we ask for help. We ask for refuge for these grieving souls.</blockquote>
+<blockquote class="from-us">We know you have prepared a wonderful place for their babies, who are happy and whole with You. We thank you for providing a way for our babies to spend eternity with you. We are forever grateful for your redemption in Christ Jesus. We are thankful for the atoning work on the cross for our sins. You are so gracious. Thank you for the work of salvation.</blockquote>
+<blockquote class="from-us">God, we ask for your peace that surpasses all understanding to guard their hearts and encourage them as they walk this path of grief. We invite you to give them guidance and wisdom. We ask you speak to their hearts and stir within them a desire to be near you and desire you, in Jesus' name.</blockquote>
+<p class="fine"><cite>Our Hope for Isabelle</cite>, “New Lives,” p. 18</p>
+<h2>When you miss the little things</h2>
+<p>We remember Isabelle’s long legs and the tiny nails on her fingers. What do you wish someone would ask you about your baby? If you’d like, tell someone that one thing today.</p>
+<blockquote class="from-us">My prayer for you is to find peace with your journey. I pray you acknowledge the heartache and the hardship of loss and look for the light of the Lord and his footsteps carrying you. I pray when you reflect on your journey, the joy of their lives well up inside you, and the bitterness of their loss remains at bay. I pray you can feel the beauty of a soul you love in the arms of the Father, whole and wonderfully alive.</blockquote>
+<p class="fine"><cite>Our Hope for Isabelle</cite>, “In the Valley,” p. 41, excerpt</p>
+<h2>When the only words you have are questions</h2>
+<p>In Psalm 6, David asks how long and describes a bed soaked with tears. By the end of that same prayer he is sure the Lord has heard his weeping. If all you can say today is “How long?” you can start there.</p>
+<p>If you’re sitting with a grieving parent, ask before reading aloud. Use their baby’s name if they’d like you to. Stay with them when the prayer ends.</p>
 ''','couples what-to-say support')
 guide('work','I’m going back to work','Returning to work after pregnancy or infant loss','You can decide how much your coworkers hear and who tells them. A short note to your manager can spare you from telling the story over and over.','''
+<h2>The drive home</h2>
+<p>Some of Taylor’s hardest moments came in the car between home and work. Sometimes he listened to the Bible. Sometimes he prayed out loud, angry. Other days there were tears or very loud rock music. Often he just wanted a coworker to understand where he was that day.</p>
+<p>If the drive home is when it all catches up with you, you might ask a friend to call once you’re home. It can help to have someone who already knows your baby’s name.</p>
 <h2>Before your first day back</h2>
 <blockquote>Would you tell the team that our baby died and that I appreciate their kindness? Please keep the medical details private. I’d prefer people to say hello as usual and let me bring it up.</blockquote>
 <p>If you’d prefer no announcement, say that instead. Ask your manager or HR contact about available leave, flexibility, private space or employee counseling. You can ask for a written summary and decide what to pursue later.</p>
@@ -133,13 +140,17 @@ import re
 def directory():
     chunks=['<div class="search" hidden><label for="q">Search guides and organizations</label><input type="search" id="q" placeholder="Try SOFT, birth plan or dads" autocomplete="off"><p role="status" id="results"></p></div>']
     chunks.append('<nav aria-label="Resource topics" class="topics">'+''.join(f'<a href="#topic-{keys.split()[0]}">{title}</a>' for title,keys in groups)+'</nav>')
+    listed=set()
     for title,keys in groups:
         chunks.append(f'<section class="group" id="topic-{keys.split()[0]}"><h2>{title}</h2>')
         for key in keys.split():
             label,h,d,b,_=pages[key]
-            links=''.join(f'<li><a href="{url}">{txt}</a></li>' for url,txt in re.findall(r'<a href="(https://[^"]+)">([^<]+)</a>',b))
-            if key in ('book','reading'):
-                links=''
+            links=''
+            if key not in ('book','reading'):
+                for url,txt in re.findall(r'<a href="(https://[^"]+)">([^<]+)</a>',b):
+                    if url not in listed:
+                        links+=f'<li><a href="{url}">{txt}</a></li>'
+                        listed.add(url)
             chunks.append(f'<div class="entry" data-terms="{escape(label+" "+aliases.get(key,""))}"><h3><a href="{key}.html">{h}</a></h3><p>{d}</p>'+('<ul>'+links+'</ul>' if links else '')+'</div>')
         chunks.append('</section>')
     return ''.join(chunks)
@@ -212,8 +223,8 @@ def render(slug,title,desc,main):
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><img src="mark.svg" alt="" width="40" height="40">{name}</a><nav><a href="./#guides">Start here</a><a href="isabelle.html">Isabelle</a><a href="hope.html">Our faith</a><a href="resources.html">Resources</a><a href="book.html">The book</a></nav></header>
 <main id="main">{main}</main>
 <footer>{urgent}
-<p>A Christian resource for families, rooted in <a href="hope.html">hope in Jesus Christ</a>. <a href="reading.html">Recommended books</a>. We write as Isabelle’s parents. <a href="about.html">About these guides &amp; their limits</a>.</p>
-<p>© Elizabeth &amp; Taylor Bloomquist · <a href="isabelle.html">Meet our family</a> · <a href="about.html#privacy">Privacy &amp; analytics</a></p></footer>{analytics}</body></html>''')
+<p>A Christian resource for families, rooted in hope in Jesus Christ. <a href="reading.html">Recommended books</a>. We write as Isabelle’s parents. <a href="about.html">About these guides &amp; their limits</a>.</p>
+<p>© Elizabeth &amp; Taylor Bloomquist · <a href="about.html#privacy">Privacy &amp; analytics</a></p></footer>{analytics}</body></html>''')
 render('', 'Christian support for families facing trisomy 18','Your child is loved. Find Christian encouragement, birth planning tools and another parent to talk to after a trisomy 18 result.',f'''
 <section class="welcome wrap"><div class="hello"><div><p class="tag">Christian support for families facing trisomy 18</p>
 <h1>Your child is loved.<br><em>You’re welcome here.</em></h1>
@@ -221,17 +232,19 @@ render('', 'Christian support for families facing trisomy 18','Your child is lov
 {cards('trisomy-18 birth-plan hospital home-care alongside grief'.split())}
 <p class="browse"><a href="carrying-to-term.html">Our decision to carry Isabelle</a> · <a href="expecting-together.html">For expectant dads</a> · <a href="parent-support.html">Talk to another parent</a> · <a href="appointment.html">Prepare for an appointment</a></p></section>
 <section class="band"><div class="wrap"><h2>The day we found out we were having a girl</h2>
-<p>We had chosen an early blood test because we were excited to find out if we were having a boy or a girl. We hadn’t expected the phone call Elizabeth got at work. On the report, Taylor kept looking at a little pink symbol in the corner. In the front yard of Elizabeth’s parents’ house, he asked Elizabeth if she still wanted to know. She did. We had two things to tell our family. Our baby might have trisomy 18. And we were having a daughter.</p><p>If you’re trying to figure out what to tell your family, it’s okay to start with the part you’re excited about.</p><p><a href="isabelle.html">Meet Isabelle and our family →</a></p>
-<div class="actions"><a href="celebrating.html">Celebrating your baby</a><a href="parent-support.html">Talk to another parent</a><a href="prayer.html">A prayer while you wait</a></div></div></section>
-<section class="note"><h2>For the people beside you</h2><p>Share a page with someone who wants to help. A partner may need <a href="expecting-together.html">a way to talk about the next call</a>. A friend may need <a href="alongside.html">words to welcome your baby</a> or <a href="what-to-say.html">a message after a loss</a>.</p><a href="book.html">About the book and its reviews →</a><p><a href="reading.html">Christian books for parents</a> · <a href="pregnancy-after-loss.html">Pregnancy after loss</a></p></section>''')
+<p>We had chosen an early blood test because we were excited to find out if we were having a boy or a girl. We hadn’t expected the phone call Elizabeth got at work. On the report, Taylor kept looking at a little pink symbol in the corner. In the front yard of Elizabeth’s parents’ house, he asked Elizabeth if she still wanted to know. She did. We had two things to tell our family. Our baby might have trisomy 18. And we were having a daughter.</p><p>If you’re trying to figure out what to tell your family, it’s okay to start with the part you’re excited about.</p>
+<div class="actions"><a href="celebrating.html">Celebrating your baby</a><a href="prayer.html">A prayer while you wait</a></div></div></section>
+<section class="note"><h2>For the people beside you</h2><p>If a friend is grieving and you’re looking for words, here are <a href="what-to-say.html">messages you can adapt after a loss</a>.</p><a href="book.html#reviews">Read the book reviews →</a><p><a href="reading.html">Christian books for parents</a> · <a href="pregnancy-after-loss.html">Pregnancy after loss</a></p></section>''')
 for slug,(label,h,desc,body,related) in pages.items():
     if slug!='book':
         body=re.sub(r'<blockquote>(.*?)</blockquote>',lambda m: '<blockquote><span class="prompt">'+('A prayer for today' if m[1].endswith('Amen.') else 'Words you could use')+'</span>'+m[1]+'</blockquote>',body,flags=re.S)
     action=f'<div class="tools" data-print="{printable[slug]}"></div>' if slug in printable else ''
     note='<p class="fine scope">From Isabelle’s parents · <a href="about.html">About these guides</a>. For advice about your child, ask your care team.</p>' if slug in clinical else ''
-    render(slug,h,desc,f'''<article class="{slug}"><p class="trail"><a href="./">Home</a> / <a href="resources.html">Resources</a></p><p class="tag">{label if slug!='support' else 'After loss · U.S. resources'}</p><h1>{h}</h1><p class="intro">{desc}</p>{note}{body}
-    {action}<p class="fine screen"><a href="isabelle.html">Meet Isabelle’s parents</a> · <a href="hope.html">Our Christian faith</a></p></article>
-    <section class="band"><div class="wrap"><h2>You might also want</h2>{cards(related)}</div></section>''')
+    related=[k for k in related if k not in (slug,'hope','isabelle','book','resources') and f'href="{k}.html"' not in body]
+    suggestions='<section class="band"><div class="wrap"><h2>You might also want</h2>'+cards(related)+'</div></section>' if related else ''
+    render(slug,h,desc,f'''<article class="{slug}"><p class="tag">{label if slug!='support' else 'After loss · U.S. resources'}</p><h1>{h}</h1><p class="intro">{desc}</p>{note}{body}
+    {action}</article>
+    {suggestions}''')
 urls=[base+prefix+path for prefix in ('','es/') for path in ['',*[s+'.html' for s in pages]]]
 (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 (out/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')

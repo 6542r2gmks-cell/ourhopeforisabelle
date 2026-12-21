@@ -23,7 +23,7 @@ def expand(pages,guide):
 <h2>What would you enjoy sharing?</h2>
 <p>Maybe there’s someone you’ve been wanting to tell about the first kick, or the name you keep coming back to. You can share that part of the day and leave the appointment for another conversation.</p>
 <p>If you’d like to gather, a friend can take care of the invitations and let people know what would feel good to you. If you’d rather keep this time between you and your baby, we hope you enjoy picking out a song or reading a favorite book together.</p>
-<p><a href="isabelle.html">Meet Isabelle and hear about her birthday</a></p>
+<p><a href="isabelle.html#birthday">Meet Isabelle and hear about her birthday</a></p>
 ''','alongside expecting-together prayer')
     guide('appointment','Preparing for a visit','Questions for a trisomy 18 appointment','If there’s time for only one question, try “What do we know about our baby specifically, and what will you help us decide next?”','''
 <h2>Before you go</h2>
@@ -56,6 +56,11 @@ def expand(pages,guide):
 <h2>What can I do as a parent today?</h2>
 <blockquote>Can you show me what my baby likes and how I can tell when they need a break? Is there a care time I could be here for?</blockquote>
 <p>Ask about holding, speaking softly, reading a book or participating in care when safe. If you can’t be there, ask how to call for updates and when the team makes rounds. When Elizabeth was recovering from surgery, the nurses set up an iPad beside her bed and another by Isabelle. We sang happy birthday to her that way. Ask whether your unit can help you see or talk to your baby while you’re apart.</p>
+<h2>Let your baby hear your voice</h2>
+<p>We spent so much time preparing questions for the people caring for Isabelle. There were things we wanted to say to her, too.</p>
+<blockquote class="from-us">Pray together with your new family, let your child hear your voice, look deeply into their eyes, tell them you love them and embrace the emotions as they come.</blockquote>
+<p class="fine"><cite>Our Hope for Isabelle</cite>, “In the Valley,” p. 36</p>
+<p>If you can’t be beside your baby yet, ask whether someone can help you call or play a recording. A few words in your own voice are enough.</p>
 <h2>At rounds</h2>
 <ul><li>What went well overnight? What are we watching today?</li><li>What decisions are coming up? Which specialist knows this issue best?</li><li>How will we know if a treatment is helping? When will we review it together?</li><li>Could we have a family meeting if different teams have given us different answers?</li></ul>
 <h2>For the parent away from the bedside</h2>
@@ -68,7 +73,7 @@ def expand(pages,guide):
 <h2>A page for the people who help</h2>
 <ul><li>How our child communicates comfort, tiredness and distress.</li><li>What an ordinary day looks like, including favorite songs or games.</li><li>Where to find the team’s current care instructions and emergency plan.</li><li>Who coordinates appointments, equipment, prescriptions and refills.</li></ul>
 <h2>Families with older children</h2>
-<p><a href="https://trisomy.org/resources/parenting-a-child/">SOFT’s care book</a> is another place to look for practical ideas. Ask your child’s care coordinator about early intervention, respite care, school supports or help finding other parents at a similar stage.</p>
+<p>Ask your child’s care coordinator about early intervention, respite care, school supports or help finding other parents at a similar stage.</p>
 <blockquote>Could you connect us with a family who knows what it’s like to coordinate care and still make time for ordinary family life?</blockquote>
 ''','parent-support alongside research')
     guide('parent-support','Talk to another parent','Finding another family after a trisomy 18 diagnosis','You can ask to talk to someone whose family is in a similar place. Tell the organization what you’d like to discuss, and what you aren’t ready to hear.','''
@@ -78,13 +83,14 @@ def expand(pages,guide):
 <h2>For ongoing support during pregnancy</h2>
 <p><a href="https://abelspeaks.org/our-services/">Abel Speaks</a> offers mentorship and spiritual support for families continuing a pregnancy after a life-limiting diagnosis. Ask what they can offer in your area, including connections to other parents.</p>
 <h2>For community and practical help</h2>
-<p>We included Hope for Trisomy in our resource list. We can’t currently verify its request page or the availability of care packages. If you’d like to reach another parent today, <a href="https://trisomy.org/expectant-parent/">start with SOFT</a>.</p>
+<p>We included Hope for Trisomy in our resource list. We can’t currently verify its request page or the availability of care packages.</p>
 <p>For local help, ask a hospital social worker, your insurer’s case manager or a trusted church contact for one specific introduction. A parent can share experiences. Take decisions about treatment to your child’s clinicians.</p>
 ''','celebrating appointment home-care')
     guide('expecting-together','For dads and partners','How do we support each other while we wait?','You can be excited to become a parent and scared about the next call. A partner who wants to read every study and one who needs a quiet evening can still be on the same team.','''
 <h2>What Taylor remembers</h2>
 <p>Elizabeth was at work when the nurse called. Taylor didn’t understand what trisomy 18 meant yet. He knew he wanted to get to Elizabeth, so he left work to meet her.</p>
 <p>Later, on a page full of test results, Taylor kept looking at a tiny pink symbol in the corner. He had just learned he was going to be a little girl’s dad.</p>
+<p>Once we got home, Taylor’s engineering mind went straight to work. He wanted every study he could find about the test. His advice to another dad is to give yourself time to sit with your spouse first. The papers would still be there in a few hours.</p>
 <h2>For the dad who wants to do something</h2>
 <p>It can be easier to start making calls than to say you’re scared. Before you pick up the phone, ask what would help right now. It might be sitting together. Later, you could take notes at a visit, <a href="carrying-to-term.html">help arrange a consultation</a> or ask a friend to pray with you.</p>
 <h2>Decide together how to hear news</h2>
@@ -104,12 +110,14 @@ def expand(pages,guide):
 <p>Offer one point person for rides, meals, pet care or parking costs. Ask if they would like a visit, quiet company or prayer. A shower like <a href="celebrating.html">Isabelle’s Gathering of Hope</a> is one possibility. Let the parents choose whether to hold it.</p>
 ''','celebrating prayer expecting-together')
     guide('prayer','Christian encouragement','A prayer while waiting for news about your baby','When you don’t know what to ask for, you can begin with your baby’s name.','''
-<h2>Before the next appointment</h2>
-<blockquote>Lord, you know our child. Help us hear what we need to hear and ask what we need to ask. Give us someone to sit beside us today. Amen.</blockquote>
-<p>Read Psalm 139:13–16 slowly. We took comfort in knowing that God knew Isabelle long before we got to hold her.</p>
-<h2>When one of you has run out of words</h2>
-<blockquote>Jesus, give us patience with one another. Help us receive the joy in this day, even when we’re afraid of what tomorrow might bring. Amen.</blockquote>
-<p>If you’re praying with a friend, ask permission and use the name the parents give you. Leave room for silence afterward.</p>
+<h2>What Elizabeth remembers before delivery</h2>
+<p>Our pediatric cardiologist came to our room and prayed for us. Later, the nurse who would be with Elizabeth during delivery asked whether she could pray for her. Elizabeth can’t recall all the words of that prayer. She remembers being afraid she would miss the chance to meet Isabelle. She remembers the nurse hugging her and whispering, “Jesus is here, Jesus is near.”</p>
+<p class="fine">From our account of Isabelle’s birth in <cite>Our Hope for Isabelle</cite>, p. 27</p>
+<h2>A prayer for the wait</h2>
+<p>These are words you can borrow, drawn from that day and from Psalm 139. You can say your baby’s name wherever you see “our baby.”</p>
+<blockquote>Father, you knew our baby before we knew we were going to be parents. You know the little face we’re longing to see. I want to ask you for healing, and I’m afraid of what we’ll hear when the phone rings. Please give our baby strength. Give the people caring for us wisdom and the patience to explain what they see. Help me hear the person beside me, even if we’re asking you for different things today. When I run out of questions and I’m still afraid, remind me that Jesus is near. In his name, Amen.</blockquote>
+<h2>When someone asks how to pray</h2>
+<p>You can tell them the very thing you’re hoping for. Ask them to stay after they pray, or to call again after the appointment. If you’re the friend, ask permission first and use the name the parents give you.</p>
 ''','expecting-together alongside celebrating')
     guide('research','Evidence & family experience','What can trisomy 18 research tell us about our child?','A study can describe a group of children. Your child’s doctors can help you understand how closely that group resembles your baby.','''
 <h2>Start with the report</h2>
@@ -141,7 +149,7 @@ def expand(pages,guide):
 <p><a href="https://thecomfortcub.org/product/comfort-cub-single/">The Comfort Cub</a> is a weighted bear sold as a comfort item for adults. We haven’t been able to confirm whether The Cooper Project is currently taking requests for remembrance necklaces.</p>
 ''','grief faith reading')
     extend('book','''
-<h2>Published reviews of Our Hope for Isabelle</h2>
+<h2 id="reviews">Published reviews of Our Hope for Isabelle</h2>
 <p>These reviews discuss our experience of infant loss. They reflect the reviewers’ opinions about the book.</p>
 <ul><li><a href="https://readersfavorite.com/book-review/our-hope-for-isabelle">Readers’ Favorite · Christine Nguyen</a> considers why both parents wanted to write, especially for fathers.</li>
 <li><a href="https://www.shelfreflection.com/blog/our-hope-for-isabelle">Shelf Reflection · Brittany Shields</a> describes reading the book while someone close to her faced a similar diagnosis.</li>

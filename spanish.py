@@ -11,6 +11,21 @@ def block(line):
     txt=escape(line if tag=='p' else line[1:])
     return f'<{tag}>'+re.sub(r'\[([^]]+)\]\(([^)]+)\)',r'<a href="\2">\1</a>',txt)+f'</{tag}>'
 
+def current_page(html,path):
+    """Keep the current label visible without making it a link to itself."""
+    def label(match):
+        if match[2]!=(path or './'):
+            return match[0]
+        return f'<span {match[1]}aria-current="page"{match[3]}>{match[4]}</span>'
+    # Keep the menu stable. Footer shortcuts only fill gaps in the article.
+    top,footer=html.split('<footer>',1)
+    if 'href="reading.html"' in top:
+        footer=footer.replace('<a href="reading.html">Recommended books</a>. ','').replace(' · <a href="reading.html">Libros</a>','')
+    if 'href="about.html"' in top:
+        footer=footer.replace(' <a href="about.html">About these guides &amp; their limits</a>.','')
+    html=top+'<footer>'+footer
+    return re.sub(r'<a ([^>]*?)href="([^"]+)"([^>]*)>(.*?)</a>',label,html,flags=re.S)
+
 def publish(out,base,pages,groups,clinical,versioned):
     es=out/'es'
     es.mkdir(exist_ok=True)
@@ -32,7 +47,7 @@ def publish(out,base,pages,groups,clinical,versioned):
         original=(out/file).read_text()
         alt=''.join(f'<link rel="alternate" hreflang="{lang}" href="{href}">' for lang,href in [('en',en),('es',url),('x-default',en)])
         english=original.replace('</head>',alt+'</head>').replace('</nav></header>',f'<a class="language" lang="es" hreflang="es" href="es/{path}">Español</a></nav></header>')
-        (out/file).write_text(english)
+        (out/file).write_text(current_page(english,path))
         head=original.split('<title>')[0].replace('lang="en"','lang="es"')
         desc=lines[0]
         label=escape(title+' | Our Hope for Isabelle')
@@ -42,7 +57,7 @@ def publish(out,base,pages,groups,clinical,versioned):
         body=''.join(map(block,lines[1:]))
         body=re.sub(r'(?:<li>[^<]*</li>)+',r'<ul>\g<0></ul>',body)
         if key=='index':
-            main=f'''<section class="welcome wrap"><div class="hello"><div><p class="tag">{title}</p><h1>Dios ama a tu bebé.<br><em>Aquí hay un lugar para ti.</em></h1><p class="intro">{desc}</p><div class="actions"><a class="btn" href="resources.html">Ver las guías</a><a href="hope.html">Nuestra esperanza</a></div></div><a class="portrait" href="isabelle.html"><img fetchpriority="high" src="../family.webp" width="882" height="980" alt="Elizabeth y Taylor con Isabelle en brazos"></a></div><h2 id="guides">¿Qué necesitas hoy?</h2>{tiles('trisomy-18 birth-plan hospital home-care alongside grief'.split())}<p class="browse">{links(['carrying-to-term','expecting-together','parent-support','appointment'])}</p></section><section class="band"><div class="wrap">{body}<p>{links(['isabelle','celebrating','prayer'])}</p></div></section>'''
+            main=f'''<section class="welcome wrap"><div class="hello"><div><p class="tag">{title}</p><h1>Dios ama a tu bebé.<br><em>Aquí hay un lugar para ti.</em></h1><p class="intro">{desc}</p><div class="actions"><a class="btn" href="resources.html">Ver las guías</a><a href="hope.html">Nuestra esperanza</a></div></div><a class="portrait" href="isabelle.html"><img fetchpriority="high" src="../family.webp" width="882" height="980" alt="Elizabeth y Taylor con Isabelle en brazos"></a></div><h2 id="guides">¿Qué necesitas hoy?</h2>{tiles('trisomy-18 birth-plan hospital home-care alongside grief'.split())}<p class="browse">{links(['carrying-to-term','expecting-together','parent-support','appointment'])}</p></section><section class="band"><div class="wrap">{body}<p>{links(['celebrating','prayer'])}</p></div></section>'''
         else:
             if key=='resources':
                 body+=''.join('<section class="group"><h2>'+t+'</h2><ul>'+''.join('<li>'+links([k])+'</li>' for k in keys.split())+'</ul></section>' for t,(_,keys) in zip(groups_es,groups))
@@ -58,17 +73,19 @@ def publish(out,base,pages,groups,clinical,versioned):
                 action='Imprimir o guardar en PDF' if key=='worksheet' else 'Imprimir preguntas'
                 body+=f'<div class="tools" data-print="{action}"></div>'
             scope='<p class="fine scope">Escribimos como padres. Consulta al equipo médico sobre la atención de tu bebé.</p>' if key in clinical else ''
-            main=f'''<article class="{key}"><p class="trail"><a href="./">Inicio</a> / <a href="resources.html">Recursos</a></p><h1>{title}</h1><p class="intro">{desc}</p>{scope}{body}<p class="fine screen">Versión breve en español · <a lang="en" href="../{path}">Full guide in English</a></p></article>'''
-            if key!='resources':
-                main+='<section class="band"><div class="wrap"><h2>También te puede servir</h2>'+tiles(pages[key][4])+'</div></section>'
-        (es/file).write_text(head+f'''<title>{label}</title><meta name="description" content="{escape(desc)}">
+            main=f'''<article class="{key}"><h1>{title}</h1><p class="intro">{desc}</p>{scope}{body}<p class="fine screen">Versión en español de la guía familiar</p></article>'''
+            other=[k for k in pages[key][4] if k not in (key,'hope','isabelle','book','resources') and f'href="{k}.html"' not in main]
+            if key!='resources' and other:
+                main+='<section class="band"><div class="wrap"><h2>También te puede servir</h2>'+tiles(other)+'</div></section>'
+        translation=head+f'''<title>{label}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{url}">{alt}<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../{versioned('style.css')}">
 <meta name="referrer" content="no-referrer"><meta property="og:title" content="{label}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}{'cover' if key=='book' else 'family'}.jpg">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{tools}</head>
 <body><a class="skip" href="#main">Ir al contenido</a><header><a class="brand" href="./" lang="en"><img src="../mark.svg" alt="" width="40" height="40">Our Hope for Isabelle</a><nav><a href="./#guides">Inicio</a><a href="isabelle.html">Isabelle</a><a href="hope.html">Nuestra fe</a><a href="resources.html">Recursos</a><a href="book.html">El libro</a><a class="language" href="../{path}" hreflang="en" lang="en">English</a></nav></header>
 <main id="main">{main}</main>
 <footer><p id="immediate-help">Apoyo emocional en EE. UU. en español. Llama al <a href="tel:988">988</a> y marca 2, envía AYUDA al <a href="sms:988">988</a> o usa el <a href="https://988lifeline.org/es/servicios-de-traduccion/servicios-en-espanol/">chat en español</a>.</p>
-<p>Compartimos nuestra <a href="hope.html">esperanza en Jesucristo</a> como papás de Isabelle. <a href="about.html">Acerca de las guías y la privacidad</a> · <a href="reading.html">Libros</a></p><p>© Elizabeth y Taylor Bloomquist</p></footer>'''+analytics)
+<p>Compartimos nuestra esperanza en Jesucristo como papás de Isabelle. <a href="about.html">Acerca de las guías y la privacidad</a> · <a href="reading.html">Libros</a></p><p>© Elizabeth y Taylor Bloomquist</p></footer>'''+analytics
+        (es/file).write_text(current_page(translation,path))
     with (out/'llms.txt').open('a') as f:
         f.write('\n## Guías en español\n\n- [Inicio]('+base+'es/)\n- [Todas las guías]('+base+'es/resources.html)\n')
     # Carry existing textarea nodes across a language change, entirely on device.
