@@ -150,12 +150,16 @@ guide('about','About this site','A note from Isabelle’s parents','We’re Eliz
 <p>Our experience can’t predict your child’s future. Please discuss your child’s care with qualified clinicians who know your family. A worksheet can help start that conversation. It doesn’t replace a care plan, consent or medical orders. In an emergency, contact local emergency services.</p>
 <h2>Sources and outside support</h2>
 <p>We link to research, ministries and parent groups so you can explore them directly. A link doesn’t imply a partnership, certification or endorsement of this site. Programs and eligibility can change. Check with each organization before relying on a service or sharing personal information.</p>
-<h2>Our book and your privacy</h2>
-<p>We wrote <cite>Our Hope for Isabelle</cite> and may receive royalties from sales. All our guides are free. The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. Our host may log visits. Other sites have their own privacy practices.</p>
+<h2 id="privacy">Our book and your privacy</h2>
+<p>We wrote <cite>Our Hope for Isabelle</cite> and may receive royalties from sales. All our guides are free.</p>
+<p>We use <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">Cloudflare Web Analytics</a> to see which guides people visit and how quickly pages load. It works without analytics cookies. We leave analytics off the birth worksheet.</p>
+<p>The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. Our host may log visits. Other sites have their own privacy practices.</p>
 ''','isabelle resources hope')
 printable={'appointment':'Print appointment questions','worksheet':'Print or save birth worksheet as PDF'}
 clinical={'appointment','trisomy-18','research','hospital','home-care','birth-plan'}
+BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e23c1d9b580842d2818a5fb3c46d9584"}'></script><!-- End Cloudflare Web Analytics -->"""
 def render(slug,title,desc,main):
+    analytics = BEACON if base=='https://ourhopeforisabelle.com/' and slug!='worksheet' else ''
     path=slug+'.html' if slug else 'index.html'
     url=base+(path if slug else '')
     title=title+' | '+name if slug!='book' else name+' by Elizabeth and Taylor Bloomquist'
@@ -187,7 +191,7 @@ def render(slug,title,desc,main):
 <main id="main">{main}</main>
 <footer><p>In the U.S., for immediate emotional support, call <a href="tel:988?oai_link_source=model_response_hotline">988</a>, <a href="sms:988?oai_link_source=model_response_hotline">text 988</a> or <a href="https://988lifeline.org/chat/?oai_link_source=model_response_hotline">chat with a counselor</a>.</p>
 <p>A Christian resource for families, rooted in <a href="hope.html">hope in Jesus Christ</a>. <a href="reading.html">Recommended books</a>. We write as Isabelle’s parents. <a href="about.html">About these guides &amp; their limits</a>.</p>
-<p>© Elizabeth &amp; Taylor Bloomquist · <a href="isabelle.html">Meet our family</a> · No advertising or analytics cookies. Hosting providers may log visits.</p></footer></body></html>''')
+<p>© Elizabeth &amp; Taylor Bloomquist · <a href="isabelle.html">Meet our family</a> · <a href="about.html#privacy">Privacy &amp; analytics</a></p></footer>{analytics}</body></html>''')
 render('', 'Christian support for trisomy 18, birth planning and grief','Find Christian encouragement after a trisomy 18 result, practical birth planning tools, parent connections and support after pregnancy or infant loss.',f'''
 <section class="welcome wrap"><div class="hello"><div><p class="tag">Christian support for families facing trisomy 18</p>
 <h1>Your child is loved.<br><em>You’re welcome here.</em></h1>

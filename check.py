@@ -10,6 +10,10 @@ for f in root.glob('*.html'):
     t=f.read_text()
     assert t.count('<h1>')==1
     assert 'href="about.html"' in t
+    expected = int(f.stem != 'worksheet' and 'rel="canonical" href="https://ourhopeforisabelle.com/' in t)
+    assert t.count('data-cf-beacon=') == t.count('static.cloudflareinsights.com/beacon.min.js') == expected, f
+    if expected:
+        assert json.loads(re.search(r"data-cf-beacon='([^']+)'",t)[1])['token']=='e23c1d9b580842d2818a5fb3c46d9584'
     assert ('data-print=' in t) == (f.stem in {'appointment','worksheet'})
     if f.stem=='celebrating': assert '<blockquote' not in t
     data=json.loads(re.search(r'application/ld\+json">(.*?)</script>',t)[1])
