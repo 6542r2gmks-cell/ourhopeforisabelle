@@ -52,7 +52,7 @@ def read(url):
         record(f'{url} · {res.status} · {len(data)} bytes · {enc} · {h.get("Cache-Control","-")} · {h.get("CF-Cache-Status","no CF cache header")}')
         if url==root:
             record('Server '+h.get('Server','unknown')+' · CF-Ray '+str(bool(h.get('CF-Ray'))))
-            record('Response headers present — '+', '.join(k for k in ['Strict-Transport-Security','Content-Security-Policy','X-Content-Type-Options','Referrer-Policy','X-Frame-Options','Permissions-Policy'] if k in h))
+            record('Response headers present — '+', '.join(k for k in ['Cache-Control','Strict-Transport-Security','Content-Security-Policy','X-Content-Type-Options','Referrer-Policy','X-Frame-Options','Permissions-Policy'] if k in h))
         if h.get('CF-Ray') and url in (root, root+'worksheet.html'):
             required={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'SAMEORIGIN'}
             for key,value in required.items():
