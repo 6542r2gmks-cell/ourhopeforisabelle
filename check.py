@@ -74,3 +74,13 @@ for path in root.glob('*.html'):
         assert webp.read_bytes()[8:12]==b'WEBP'
         assert webp.stat().st_size < webp.with_suffix('.jpg').stat().st_size
 print('Verified local assets, browser policy and worksheet isolation')
+folder=root/'guide-data'
+entries=json.loads((folder/'catalog.json').read_text())['guides']
+assert sorted(e['url'] for e in entries)==sorted(el.text for el in ET.parse(root/'sitemap.xml').findall('.//{*}loc'))
+assert sorted(e['id'] for e in entries)==sorted(f.stem for f in folder.glob('*.txt'))
+for e in entries:
+    body=(folder/(e['id']+'.txt')).read_text()
+    assert '[Original guide]('+e['url']+')' in body and '# ' in body
+    assert not re.search(r'<(script|textarea|input|form)\b',body,re.I)
+    assert e['markdown'] in (root/(e['id']+'.html')).read_text()
+print('Verified guide exports and source links')

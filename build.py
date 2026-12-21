@@ -202,7 +202,10 @@ def render(slug,title,desc,main):
     (out/path).write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{policy}">\n<title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="{versioned('style.css')}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" type="text/markdown" href="{base}ai/guides/{slug or 'index'}">
+<link rel="api-catalog" type="application/linkset+json" href="{base}.well-known/api-catalog">
+<link rel="describedby" type="application/json" href="{base}ai/guides"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="{versioned('style.css')}">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eff8fb">
 {social}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="{name}">
 <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>{tools}</head>
@@ -232,5 +235,8 @@ for slug,(label,h,desc,body,related) in pages.items():
 urls=[base]+[base+s+'.html' for s in pages]
 (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 (out/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+base+'sitemap.xml\n')
-(out/'llms.txt').write_text('# '+name+'\n\n> Created by Isabelle’s parents, Elizabeth and Taylor Bloomquist. Christian family support rooted in Jesus Christ for trisomy 18, birth planning, parenting, grief and pregnancy after loss. No medical advice.\n\n## Guides\n\n'+''.join(f'- [{v[1]}]({base}{s}.html): {v[2]}\n' for s in ['resources','isabelle']+[k for _,keys in groups for k in keys.split() if k!='isabelle'] for v in [pages[s]]))
+(out/'llms.txt').write_text('# '+name+'\n\n> Created by Isabelle’s parents, Elizabeth and Taylor Bloomquist. Christian family support rooted in Jesus Christ for trisomy 18, birth planning, parenting, grief and pregnancy after loss. No medical advice.\n\n## Directory\n\n- [All public guides in JSON]('+base+'ai/guides)\n- [About these resources]('+base+'about.html)\n- [API catalog]('+base+'.well-known/api-catalog)\n\n## Guides\n\n'+''.join(f'- [{v[1]}]({base}{s}.html): {v[2]}\n' for s in ['resources','isabelle']+[k for _,keys in groups for k in keys.split() if k!='isabelle'] for v in [pages[s]]))
 (out/'404.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | {name}</title><body><h1>We couldn’t find that page.</h1><a href="{base}">Go to all family guides</a></body></html>')
+
+from discovery import export
+export(out,base,pages,groups)

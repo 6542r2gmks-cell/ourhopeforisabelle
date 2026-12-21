@@ -2,6 +2,12 @@
 
 > Created by Isabelle’s parents, Elizabeth and Taylor Bloomquist. Christian family support rooted in Jesus Christ for trisomy 18, birth planning, parenting, grief and pregnancy after loss. No medical advice.
 
+## Directory
+
+- [All public guides in JSON](https://ourhopeforisabelle.com/ai/guides)
+- [About these resources](https://ourhopeforisabelle.com/about.html)
+- [API catalog](https://ourhopeforisabelle.com/.well-known/api-catalog)
+
 ## Guides
 
 - [Find a guide or organization](https://ourhopeforisabelle.com/resources.html): Start with the question on your mind. We’ve gathered Christian ministries, medical resources and parent groups here. You can go straight to an organization or read a guide first. Outside organizations set their own eligibility, prices and privacy practices.

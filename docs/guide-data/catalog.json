@@ -1,0 +1,254 @@
+{
+  "site": "Our Hope for Isabelle",
+  "scope": "Christian support from Isabelle’s parents. General information only.",
+  "guides": [
+    {
+      "id": "index",
+      "title": "Christian support for families facing trisomy 18",
+      "summary": "Start with your family’s questions.",
+      "topic": "Start here",
+      "url": "https://ourhopeforisabelle.com/",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/index"
+    },
+    {
+      "id": "first-days",
+      "title": "The first days after your baby dies",
+      "summary": "If you can only manage one thing today, ask someone you trust to stay with you or handle the next phone call.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/first-days.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/first-days"
+    },
+    {
+      "id": "fathers",
+      "title": "Grieving as a father after losing a baby",
+      "summary": "People may ask how your partner is doing and forget to ask about you. You’re a parent who lost a baby, too.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/fathers.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/fathers"
+    },
+    {
+      "id": "couples",
+      "title": "How can we grieve together when we grieve differently?",
+      "summary": "One of you may want to talk about your baby at bedtime. The other may have spent all day trying to get through that conversation. Start by asking what each of you can manage tonight.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/couples.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/couples"
+    },
+    {
+      "id": "what-to-say",
+      "title": "What to say when someone loses a baby",
+      "summary": "A short message is enough. Acknowledge the loss, use the baby’s name if the family welcomes it, and take away the pressure to reply.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/what-to-say.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/what-to-say"
+    },
+    {
+      "id": "faith",
+      "title": "Christian prayers after the loss of a baby",
+      "summary": "If prayer feels impossible, you can let someone else pray for you. The shortest line here is enough for today.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/faith.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/faith"
+    },
+    {
+      "id": "work",
+      "title": "Returning to work after pregnancy or infant loss",
+      "summary": "You can decide how much your coworkers hear and who tells them. A short note to your manager can spare you from telling the story over and over.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/work.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/work"
+    },
+    {
+      "id": "remembering",
+      "title": "Remembering your baby on birthdays, due dates and ordinary days",
+      "summary": "You can say your baby’s name, keep a memory private, or change your plans halfway through the day. You don’t owe anyone a ceremony.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/remembering.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/remembering"
+    },
+    {
+      "id": "support",
+      "title": "Pregnancy and infant loss support groups",
+      "summary": "These organizations offer different ways to connect. Choose the one that fits your family, and check its current meeting times and privacy terms before joining.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/support.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/support"
+    },
+    {
+      "id": "book",
+      "title": "Our Hope for Isabelle",
+      "summary": "Grieving with Joy and Hope for Eternity through Infant Loss",
+      "topic": "Our family",
+      "url": "https://ourhopeforisabelle.com/book.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/book"
+    },
+    {
+      "id": "trisomy-18",
+      "title": "We heard “trisomy 18.” What do we do first?",
+      "summary": "You can still tell someone you’re having a baby. You can ask them to celebrate with you and sit with you while you wait for answers. Both things can be true today.",
+      "topic": "Hearing the news",
+      "url": "https://ourhopeforisabelle.com/trisomy-18.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/trisomy-18"
+    },
+    {
+      "id": "celebrating",
+      "title": "Celebrating your baby",
+      "summary": "When we think about expecting Isabelle, we often picture our little dachshund, Hank, on the couch with us.",
+      "topic": "During pregnancy",
+      "url": "https://ourhopeforisabelle.com/celebrating.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/celebrating"
+    },
+    {
+      "id": "appointment",
+      "title": "Questions for a trisomy 18 appointment",
+      "summary": "If there’s time for only one question, try “What do we know about our baby specifically, and what will you help us decide next?”",
+      "topic": "Hearing the news",
+      "url": "https://ourhopeforisabelle.com/appointment.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/appointment"
+    },
+    {
+      "id": "birth-plan",
+      "title": "How do we write a birth plan for a baby with trisomy 18?",
+      "summary": "Start with what you want the team to know about your baby. Then ask your clinicians to help describe what might happen during labor, after delivery and if the plan changes.",
+      "topic": "During pregnancy",
+      "url": "https://ourhopeforisabelle.com/birth-plan.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/birth-plan"
+    },
+    {
+      "id": "worksheet",
+      "title": "Our birth conversation sheet",
+      "summary": "Bring this page to your care team. This is a space for questions and preferences. It cannot replace medical orders or consent.",
+      "topic": "During pregnancy",
+      "url": "https://ourhopeforisabelle.com/worksheet.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/worksheet"
+    },
+    {
+      "id": "hospital",
+      "title": "Being with your baby in the NICU",
+      "summary": "Ask your nurse to introduce you to your baby’s day. Even with monitors and a busy room, there may be a familiar voice, a diaper change or a quiet moment that belongs to you.",
+      "topic": "With your child",
+      "url": "https://ourhopeforisabelle.com/hospital.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/hospital"
+    },
+    {
+      "id": "home-care",
+      "title": "Life at home with a child who has trisomy 18",
+      "summary": "We gathered these questions for families preparing to bring a child home. They draw on parent resources from SOFT and are meant for discussion with your discharge team.",
+      "topic": "With your child",
+      "url": "https://ourhopeforisabelle.com/home-care.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/home-care"
+    },
+    {
+      "id": "parent-support",
+      "title": "Finding another family after a trisomy 18 diagnosis",
+      "summary": "You can ask to talk to someone whose family is in a similar place. Tell the organization what you’d like to discuss, and what you aren’t ready to hear.",
+      "topic": "With your child",
+      "url": "https://ourhopeforisabelle.com/parent-support.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/parent-support"
+    },
+    {
+      "id": "expecting-together",
+      "title": "How do we support each other while we wait?",
+      "summary": "You can be excited to become a parent and scared about the next call. A partner who wants to read every study and one who needs a quiet evening can still be on the same team.",
+      "topic": "Christian faith and community",
+      "url": "https://ourhopeforisabelle.com/expecting-together.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/expecting-together"
+    },
+    {
+      "id": "alongside",
+      "title": "What do I say when a friend’s baby has trisomy 18?",
+      "summary": "Start by welcoming their baby. Ask what they’d like to share before offering stories, advice or links.",
+      "topic": "Christian faith and community",
+      "url": "https://ourhopeforisabelle.com/alongside.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/alongside"
+    },
+    {
+      "id": "prayer",
+      "title": "A prayer while waiting for news about your baby",
+      "summary": "When you don’t know what to ask for, you can begin with your baby’s name.",
+      "topic": "Christian faith and community",
+      "url": "https://ourhopeforisabelle.com/prayer.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/prayer"
+    },
+    {
+      "id": "research",
+      "title": "What can trisomy 18 research tell us about our child?",
+      "summary": "A study can describe a group of children. Your child’s doctors can help you understand how closely that group resembles your baby.",
+      "topic": "Hearing the news",
+      "url": "https://ourhopeforisabelle.com/research.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/research"
+    },
+    {
+      "id": "grief",
+      "title": "When your baby has died",
+      "summary": "We’re so sorry. You can start with what needs attention today, talk with another parent or simply read a few words that fit how you feel.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/grief.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/grief"
+    },
+    {
+      "id": "carrying-to-term",
+      "title": "Carrying a baby with trisomy 18",
+      "summary": "We had decided to carry Isabelle. What we needed next was someone to help us plan for our daughter’s care.",
+      "topic": "During pregnancy",
+      "url": "https://ourhopeforisabelle.com/carrying-to-term.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/carrying-to-term"
+    },
+    {
+      "id": "mothers",
+      "title": "Recovering from birth and missing your baby",
+      "summary": "You may still be healing from delivery while people around you have gone back to their routines. You deserve care, too.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/mothers.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/mothers"
+    },
+    {
+      "id": "reading",
+      "title": "Christian books for parents after pregnancy or infant loss",
+      "summary": "These are books we recommend to families, including the one we wrote together. Choose the question closest to yours today.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/reading.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/reading"
+    },
+    {
+      "id": "hope",
+      "title": "What do we mean by hope?",
+      "summary": "We believe Jesus Christ died and rose again. Our hope rests in his love for us and his promise of eternal life. That hope can live alongside an unanswered question, a medical decision or a tearful prayer.",
+      "topic": "Christian faith and community",
+      "url": "https://ourhopeforisabelle.com/hope.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/hope"
+    },
+    {
+      "id": "pregnancy-after-loss",
+      "title": "Thinking about pregnancy after losing a baby",
+      "summary": "You can miss one child and hope for another. You can also be unsure whether you want to try again. No one else gets to set that timetable for you.",
+      "topic": "After a loss",
+      "url": "https://ourhopeforisabelle.com/pregnancy-after-loss.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/pregnancy-after-loss"
+    },
+    {
+      "id": "isabelle",
+      "title": "Meet Isabelle",
+      "summary": "We’re Elizabeth and Taylor Bloomquist. Isabelle is our firstborn daughter. We’d love to tell you a little about her.",
+      "topic": "Our family",
+      "url": "https://ourhopeforisabelle.com/isabelle.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/isabelle"
+    },
+    {
+      "id": "resources",
+      "title": "Find a guide or organization",
+      "summary": "Start with the question on your mind. We’ve gathered Christian ministries, medical resources and parent groups here. You can go straight to an organization or read a guide first. Outside organizations set their own eligibility, prices and privacy practices.",
+      "topic": "Start here",
+      "url": "https://ourhopeforisabelle.com/resources.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/resources"
+    },
+    {
+      "id": "about",
+      "title": "A note from Isabelle’s parents",
+      "summary": "We’re Elizabeth and Taylor Bloomquist. We share our family’s experience and our Christian faith to offer companionship as you care for your child.",
+      "topic": "Start here",
+      "url": "https://ourhopeforisabelle.com/about.html",
+      "markdown": "https://ourhopeforisabelle.com/ai/guides/about"
+    }
+  ]
+}
