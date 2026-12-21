@@ -8,6 +8,7 @@ def expand(pages,guide):
 <p>Look for the test name on the report. A high-risk result on a cell-free DNA screen (NIPT) is a reason to talk with your clinician. It does not confirm a diagnosis. If you already have a diagnostic result, ask a genetic counselor to explain the wording and what it means for your child.</p>
 <blockquote>Could we read this report together? Which parts are certain, what might we learn next, and does anything need a decision today?</blockquote>
 <p>Trisomy 18, also called Edwards syndrome, means there is extra genetic material from chromosome 18. It can affect growth, development and several organs. It can be life-limiting. Some children live for years. Ask which findings apply to your baby. <a href="https://medlineplus.gov/genetics/understanding/testing/nipt/">MedlinePlus on prenatal screening</a> · <a href="research.html">Understanding the evidence</a></p>
+<p><a href="carrying-to-term.html">We want to continue the pregnancy. How do we find support?</a></p>
 <h2>Telling our family</h2>
 <p>We went to Elizabeth’s parents’ house after the appointment. Before we walked in, Taylor asked if Elizabeth still wanted to know whether we were having a boy or a girl. She did. We were having a daughter. Even with so much we didn’t know, we could tell our family how much we loved her.</p>
 <h2>If you need another parent today</h2>
@@ -15,7 +16,7 @@ def expand(pages,guide):
 <blockquote>We’re expecting a baby and just heard the words trisomy 18. Could you introduce us to a parent who remembers waiting for answers?</blockquote>
 ''','appointment celebrating parent-support')
     guide('celebrating','During pregnancy','Celebrating your baby','When we think about expecting Isabelle, we often picture our little dachshund, Hank, on the couch with us.','''
-<p>Hank would curl up against Elizabeth’s belly, right where she could feel Isabelle kick. We read to her, played music for her and took her to the beach. We still love telling people about those evenings with Hank.</p>
+<p>Hank would curl up against Elizabeth’s belly. She still remembers those kicks and cuddles. We read to her, played music for her and took her to the beach. We still love telling people about those evenings with Hank.</p>
 <p>We believe God knew and loved our daughter long before we knew her name. Hearing the words “trisomy 18” didn’t change that. If you’ve been wondering whether it’s okay to feel excited about your baby while you’re still waiting for answers, it is.</p>
 <h2>Isabelle’s baby shower</h2>
 <p>Our friends gave us a shower we called a Gathering of Hope. We asked for donations to organizations that had helped us. One of the gifts our friends gave us that day was time to talk about our little girl.</p>
@@ -28,6 +29,7 @@ def expand(pages,guide):
 <h2>Before you go</h2>
 <p>Bring your report, a pen and, if you’d like, someone to take notes. Choose two or three questions. Ask whether a genetic counselor, maternal-fetal medicine specialist or newborn specialist can join you.</p>
 <ul><li>Was this a screening or a diagnostic test? What would another test tell us, and what are its risks and timing?</li><li>What does the ultrasound tell you about our child’s heart, growth and other organs? What can’t it tell you?</li><li>What options do we have now, and which decisions can wait?</li><li>Who will coordinate the next visit and send the records? What symptoms should prompt a call, and to whom?</li></ul>
+<p>If you’re feeling pressured to revisit a decision, <a href="carrying-to-term.html#heard">here are words you can use</a>.</p>
 <h2>When a recommendation feels too broad</h2>
 <blockquote>Can you help us understand how our child’s findings, the risks of the procedure and this hospital’s experience each shaped your recommendation?</blockquote>
 <p>A nurse at our insurance company encouraged us to reach out to specialists. Isabelle’s pediatric cardiologist helped us get a surgical consultation. If you’d like another opinion, ask who can review your child’s records and how quickly.</p>
@@ -59,13 +61,14 @@ def expand(pages,guide):
 <h2>For the parent away from the bedside</h2>
 <p>Agree on one update time and one person to handle messages. Ask a social worker about a place to stay, meals, transportation or help getting paperwork to an employer. You also get to rest.</p>
 ''','home-care parent-support expecting-together')
-    guide('home-care','Parenting at home','Life at home with a child who has trisomy 18','Your child has favorite people, routines and ways of letting you know what feels right. Tell each new caregiver about those things alongside the medical information.','''
+    guide('home-care','Parenting at home','Life at home with a child who has trisomy 18','We gathered these questions for families preparing to bring a child home. They draw on parent resources from SOFT and are meant for discussion with your discharge team.','''
+<p>Start with <a href="https://trisomy.org/resources/parenting-a-child/">SOFT’s resources for parents raising a child with trisomy</a>. Along with your child’s care needs, tell each new caregiver about the people, routines and songs your child loves.</p>
 <h2>Before leaving the hospital</h2>
 <p>Ask for a written plan specific to your child. Have the team watch you practice any skills or equipment you’ll need at home. Ask who to call after hours, which changes need urgent help, and what to do if supplies or power become unavailable.</p>
 <h2>A page for the people who help</h2>
 <ul><li>How our child communicates comfort, tiredness and distress.</li><li>What an ordinary day looks like, including favorite songs or games.</li><li>Where to find the team’s current care instructions and emergency plan.</li><li>Who coordinates appointments, equipment, prescriptions and refills.</li></ul>
 <h2>Families with older children</h2>
-<p><a href="https://trisomy.org/resources/parenting-a-child/">SOFT’s parenting resources and care book</a> are for families raising children with trisomy. Ask your child’s care coordinator about early intervention, respite care, school supports or help finding other parents at a similar stage.</p>
+<p><a href="https://trisomy.org/resources/parenting-a-child/">SOFT’s care book</a> is another place to look for practical ideas. Ask your child’s care coordinator about early intervention, respite care, school supports or help finding other parents at a similar stage.</p>
 <blockquote>Could you connect us with a family who knows what it’s like to coordinate care and still make time for ordinary family life?</blockquote>
 ''','parent-support alongside research')
     guide('parent-support','Talk to another parent','Finding another family after a trisomy 18 diagnosis','You can ask to talk to someone whose family is in a similar place. Tell the organization what you’d like to discuss, and what you aren’t ready to hear.','''
@@ -79,6 +82,11 @@ def expand(pages,guide):
 <p>For local help, ask a hospital social worker, your insurer’s case manager or a trusted church contact for one specific introduction. A parent can share experiences. Take decisions about treatment to your child’s clinicians.</p>
 ''','celebrating appointment home-care')
     guide('expecting-together','For dads and partners','How do we support each other while we wait?','You can be excited to become a parent and scared about the next call. A partner who wants to read every study and one who needs a quiet evening can still be on the same team.','''
+<h2>What Taylor remembers</h2>
+<p>Elizabeth was at work when the nurse called. Taylor didn’t understand what trisomy 18 meant yet. He knew he wanted to get to Elizabeth, so he left work to meet her.</p>
+<p>Later, on a page full of test results, Taylor kept looking at a tiny pink symbol in the corner. He had just learned he was going to be a little girl’s dad.</p>
+<h2>For the dad who wants to do something</h2>
+<p>It can be easier to start making calls than to say you’re scared. Before you pick up the phone, ask what would help right now. It might be sitting together. Later, you could take notes at a visit, <a href="carrying-to-term.html">help arrange a consultation</a> or ask a friend to pray with you.</p>
 <h2>Decide together how to hear news</h2>
 <p>We didn’t always get the news together. Before a call, ask each other who wants to answer, whether to use speakerphone and what to do if one person is at work.</p>
 <blockquote>Do you want me to tell you as soon as I hear, or should I ask the office to call us when we can be together?</blockquote>
@@ -119,7 +127,7 @@ def expand(pages,guide):
     guide('grief','After a loss','When your baby has died','We’re so sorry. You can start with what needs attention today, talk with another parent or simply read a few words that fit how you feel.','''
 <p><a class="btn" href="first-days.html">Help for the first days</a></p>
 <h2>Which part feels hardest today?</h2>
-<ul><li><a href="fathers.html">I’m a father and people keep asking how everyone else is.</a></li><li><a href="couples.html">My spouse and I are grieving differently.</a></li><li><a href="support.html">I want a group, counselor or remembrance service.</a></li><li><a href="work.html">I have to go back to work.</a></li><li><a href="remembering.html">A birthday or due date is coming.</a></li><li><a href="faith.html">I don’t know how to pray right now.</a></li><li><a href="what-to-say.html">I want to help a grieving friend.</a></li></ul>
+<ul><li><a href="mothers.html">I’m a mother recovering from birth and missing my baby.</a></li><li><a href="fathers.html">I’m a father and people keep asking how everyone else is.</a></li><li><a href="couples.html">My spouse and I are grieving differently.</a></li><li><a href="support.html">I want a group, counselor or remembrance service.</a></li><li><a href="work.html">I have to go back to work.</a></li><li><a href="remembering.html">A birthday or due date is coming.</a></li><li><a href="faith.html">I don’t know how to pray right now.</a></li><li><a href="what-to-say.html">I want to help a grieving friend.</a></li></ul>
 <h2>Do I have to pack away my baby’s things?</h2>
 <p>You can leave them where they are, choose one thing to keep close, or ask a friend to help when you’re ready. You can also tell people who have offered to help that you want them to wait.</p>
 ''','first-days support remembering')
@@ -141,3 +149,35 @@ def expand(pages,guide):
 <li><a href="https://www.onemoreexclamation.com/our-hope-for-isabelle/">One More Exclamation</a> reflects on reading the two parents’ perspectives side by side.</li></ul>
 <p><a href="https://books2read.com/b/OurHopeForIsabelle">Find the book through Books2Read</a> · <a href="https://www.goodreads.com/book/show/123232331-our-hope-for-isabelle">Read community reviews on Goodreads</a></p>
 ''','celebrating resources reading')
+
+    guide('carrying-to-term','Continuing the pregnancy','Carrying a baby with trisomy 18','We had decided to carry Isabelle. What we needed next was someone to help us plan for our daughter’s care.','''
+<h2 id="heard">When we felt unheard</h2>
+<p>At appointment after appointment, we were asked whether we wanted to terminate the pregnancy. We felt pressure to keep revisiting a decision we had already made. We believed God had entrusted Isabelle to us. For us, termination was never an option.</p>
+<p>You may have had a very different conversation with your doctor. If you’re having trouble getting to the questions you came to ask, you can bring someone along to help you say what matters to you.</p>
+<blockquote>We’ve decided to continue this pregnancy. Would you put that in our chart? We’d like to spend today talking about our baby’s care, my health and what we need to plan for next.</blockquote>
+<h2>What changed for us</h2>
+<p>A nurse at our insurance company encouraged us to reach out to a hospital with experience caring for children with chromosome conditions. Then we spoke with someone at <a href="https://carryingtoterm.org/womens-resources/">Carrying To Term</a>. Elizabeth remembers the relief of hearing the difference between “life-limiting” and “incompatible with life.” There was room in that conversation to talk about the time we might have with Isabelle.</p>
+<p>Carrying To Term suggested specialists we could contact and encouraged us to meet with them. We reached out to every provider on the list. A pediatric cardiologist at our local children’s hospital arranged a consultation with a pediatric heart surgeon at Dell Children’s in Austin. We still didn’t know whether surgery would be possible. We had someone who would look at Isabelle’s heart and talk with us about her.</p>
+<h2>What can we find out now?</h2>
+<ul><li><strong>What did the test establish?</strong> A high-risk <a href="https://medlineplus.gov/genetics/understanding/testing/nipt/">NIPT screening result</a> alone cannot confirm trisomy 18. A genetic counselor can explain your report and the timing, risks and limits of diagnostic testing.</li>
+<li><strong>What is specific to our baby?</strong> Trisomy 18 can be life-limiting. Some children live for years. The diagnosis alone cannot predict your child’s lifespan. Ask which findings are known and which may only become clear after birth. <a href="research.html">Read about the evidence</a>.</li>
+<li><strong>Who can talk through the options?</strong> The <a href="https://doi.org/10.1542/peds.2025-072719">American Academy of Pediatrics’ clinical report</a> supports individualized decisions. The diagnosis alone should not rule out potentially life-prolonging treatment. Comfort-focused care is also an option. Ask about benefits, risks and comfort for your child with each approach.</li></ul>
+<h2>One call to make</h2>
+<p>Ask the office coordinating your pregnancy care to arrange a meeting with maternal-fetal medicine and the newborn team. If there’s a specific concern, ask which pediatric specialist can review the findings. If you’d like a second opinion, ask who can send the scans and when you can expect a reply.</p>
+<blockquote>What can this hospital offer at delivery? If we need another center, can you help us make that connection? Is there anything about my health or our baby’s health that needs a decision today?</blockquote>
+<h2>People and tools you can turn to</h2>
+<p>We used <a href="https://carryingtoterm.org/your-birth-plan/">Carrying To Term’s birth plan</a>. You can save or print it and bring it to the meeting. If all you have today is a few questions, our <a href="worksheet.html">conversation sheet</a> has space for those.</p>
+<p><a href="https://trisomy.org/expectant-parent/">SOFT</a> offers parent connections and guides for expectant families. <a href="https://abelspeaks.org/our-services/">Abel Speaks</a> offers mentorship and Christian support. You can ask to talk to a parent who remembers this part of pregnancy.</p>
+<p>One of the things our friends did for us was throw Isabelle a baby shower. <a href="celebrating.html">We called it a Gathering of Hope.</a></p>
+''','appointment birth-plan expecting-together')
+    guide('mothers','I’m a mom','Recovering from birth and missing your baby','You may still be healing from delivery while people around you have gone back to their routines. You deserve care, too.','''
+<h2>What Elizabeth remembers</h2>
+<p>While Elizabeth was recovering from surgery, Isabelle’s night nurse brought supplies and helped her learn to pump. That same nurse called us in for Isabelle’s first bath. Elizabeth was grateful for the chance to do ordinary things for her daughter.</p>
+<p>After Isabelle died, a childhood friend who had lost a baby came over with a Hope Box. Elizabeth remembers the comfort of a Bible, a handwritten note and a friend who understood how lonely it could be to come home without your baby.</p>
+<h2>When someone asks what you need</h2>
+<p>It’s okay to ask for company, help making a call or time alone. You can change your mind when the day comes.</p>
+<blockquote>Would you come with me to my follow-up appointment? I’d like someone to sit with me while I wait and help me remember what I wanted to ask.</blockquote>
+<p>Ask your maternity team about recovery, milk production, symptoms that need immediate care and who to call after hours. You can ask the office to explain your loss to the staff before you arrive so you don’t have to repeat it at the desk.</p>
+<h2>When you want to say your baby’s name</h2>
+<p><a href="https://hopemommies.org/online-community">Hope Mommies</a> offers Christian community for mothers after loss. If a group feels like too much today, you might ask one friend to listen to a memory or <a href="faith.html">pray with you</a>.</p>
+''','support faith remembering')

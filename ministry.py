@@ -41,7 +41,8 @@ def add_ministry(pages,guide):
 <blockquote>Jesus, you know our baby. You know how afraid I am. Please give us wisdom for the next decision and someone to walk with us today. Amen.</blockquote>
 <h2>When you feel distant from God</h2>
 <p>Psalm 13 gives words to someone asking how long God will seem far away. In John 11:32–36, Jesus weeps beside a family he loves. You can bring your questions to him without first finding a way to feel better.</p>
-<p>Two passages we hold close are 1 Peter 1:3–5 and John 16:22. If reading feels hard, ask a friend to read a few lines aloud and stay with you afterward.</p>
+<p>Two passages we hold close are Romans 5:1–5 and John 16:22. If reading feels hard, ask a friend to read a few lines aloud and stay with you afterward.</p>
+<details><summary>Our hope of seeing Isabelle again</summary><p>We believe Jesus died for our sins and rose again. Through him we have forgiveness and the promise of eternal life. When we speak of eternity, we’re thinking of someone we love. We believe Isabelle is with Jesus and that one day we will see our daughter again.</p><p>We miss her. We can say that and still trust the promise of joy in John 16:22.</p></details>
 <h2>Someone to sit with you</h2>
 <p>If you’re continuing a pregnancy after a serious diagnosis, <a href="https://abelspeaks.org/our-services/">Abel Speaks</a> offers mentorship and spiritual support. You can also ask a pastor or hospital chaplain to meet you before the next appointment. Families of any faith are welcome to use every guide here.</p>
 ''','prayer parent-support alongside')
@@ -68,7 +69,7 @@ def add_ministry(pages,guide):
 <p>Ask before praying aloud. One of you might read Psalm 13 while the other simply listens. If your spouse wants quiet, try holding hands or making breakfast together. You can ask a pastor to pray for you both without sharing details.</p>
 <p><a href="pregnancy-after-loss.html">Talking about another pregnancy after loss</a></p>''')
     add('grief','''<h2>When prayer is hard</h2>
-<p>Jesus wept beside people he loved (John 11:35). Your tears belong here. You can ask someone to pray for you, or choose <a href="reading.html">a short Christian reading</a> when you’re ready.</p>
+<p>We believe Isabelle is with Jesus and that we will see her again. We still miss our daughter. Jesus wept beside people he loved (John 11:35). Your tears belong here. You can ask someone to pray for you, or choose <a href="reading.html">a short Christian reading</a> when you’re ready.</p>
 <p><a href="pregnancy-after-loss.html">If you’re thinking about another pregnancy</a></p>''')
     add('trisomy-18','''<h2>If you want to pray before the next call</h2><p>Psalm 139 describes a child already known by God. You don’t need a confirmed result or a finished plan to pray for your baby. <a href="prayer.html">Here are words to borrow while you wait.</a></p>''')
     add('birth-plan','''<h2>Would you like prayer at the hospital?</h2><p>Ask who can contact your pastor or a hospital chaplain, including at night. You can include a hymn, Scripture passage or quiet time in the plan and name someone who can speak up for those wishes.</p>''')

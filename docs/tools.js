@@ -15,11 +15,11 @@ const tools = document.querySelector('[data-print]');
     const feedback = status.cloneNode();
     button('Copy message', async () => {
       try {
-        await navigator.clipboard.writeText(quote.innerText);
+        await navigator.clipboard.writeText(quote.lastChild.textContent.trim());
         feedback.textContent = 'Copied';
       } catch {
         const selection = window.getSelection();
-        selection.selectAllChildren(quote);
+        selection.selectAllChildren(quote.lastChild);
         feedback.textContent = 'Text selected. Choose Copy.';
       }
     }, row);

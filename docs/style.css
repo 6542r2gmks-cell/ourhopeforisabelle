@@ -60,3 +60,19 @@ nav.topics{gap:8px 15px;margin:18px 0;line-height:1.5}
 @media(max-width:600px){header nav{justify-content:center;gap:4px 15px}header nav a{padding:7px 0}.welcome .hello{padding-top:22px}}
 @media print{nav.topics{display:none}}
 @media print{body:has(.appointment) footer{display:none}.appointment li{margin:4pt 0}.appointment p{margin:6pt 0}.appointment .intro{font-size:11pt}}
+
+.portrait{display:block;max-width:306px;justify-self:center}
+.portrait img{display:block;width:100%;height:auto}
+.prompt{display:block;font:600 14px/1.5 system-ui;letter-spacing:0;color:var(--link);margin-bottom:7px}
+article:not(.book) blockquote{font:400 18px/1.55 system-ui;letter-spacing:0}
+#immediate-help{scroll-margin:24px}
+@media(max-width:600px){
+.hello{display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:0 8px}
+.hello>div:first-child{display:contents}
+.hello .tag,.hello .intro,.hello .actions{grid-column:1/-1}
+.hello h1{font-size:clamp(27px,7.4vw,40px);margin:0;text-wrap:balance}
+.portrait{grid-column:2;grid-row:2}
+.hello .intro{margin:15px 0 0}
+.hello .actions{margin-top:16px}
+}
+@media print{.portrait{display:none}article:not(.book) blockquote{font-size:11pt}}

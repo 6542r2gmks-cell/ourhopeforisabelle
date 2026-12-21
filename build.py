@@ -20,7 +20,7 @@ guide('first-days','We lost our baby','The first days after your baby dies','If 
 <p>If a friend is going to your home, tell them what to leave just as it is. You get to decide when to move the car seat, clothes or anything else.</p>
 ''','support remembering couples')
 guide('fathers','I’m a dad','Grieving as a father after losing a baby','People may ask how your partner is doing and forget to ask about you. You’re a parent who lost a baby, too.','''
-<h2>When everyone calls you for updates</h2>
+<p>Expecting a baby? <a href="expecting-together.html">Read Taylor’s reflections for dads during pregnancy.</a></p><h2>When everyone calls you for updates</h2>
 <p>You might be the one returning calls, talking to the hospital or making arrangements. Handing off one job can give you a little time to be with your family.</p>
 <blockquote>Can you take the calls tonight? I want to be with my wife, and I’m having a hard time getting through the story again.</blockquote>
 <h2>When the house gets quiet</h2>
@@ -121,14 +121,14 @@ label,h,d,b,r=pages['book']
 pages['book']=(label,h,d,b.replace('<h2>Find a copy</h2>', '<h2>Find a copy</h2>'+amazon(0)),r)
 groups=[
 ('Hearing the news','trisomy-18 appointment research'),
-('During pregnancy','celebrating birth-plan worksheet'),
+('During pregnancy','carrying-to-term celebrating birth-plan worksheet'),
 ('With your child','hospital home-care parent-support'),
 ('Christian faith and community','hope prayer alongside expecting-together'),
-('After a loss','grief first-days support fathers couples remembering faith work what-to-say pregnancy-after-loss reading'),
+('After a loss','grief first-days support mothers fathers couples remembering faith work what-to-say pregnancy-after-loss reading'),
 ('Our family','isabelle book')]
 def cards(slugs):
     return '<div class="grid">'+''.join(f'<a class="tile" href="{s}.html"><span aria-hidden="true">→</span><b>{pages[s][0]}</b><small>{pages[s][1]}</small></a>' for s in slugs)+'</div>'
-aliases={'isabelle':'Elizabeth Taylor Bloomquist parents family birthday about us','hospital':'NICU neonatal intensive care nurse holding baby','fathers':'dad dads men father husband support','couples':'marriage wife husband spouse partner','hope':'Christian faith Jesus Scripture gospel afraid God anger eternity Bible','pregnancy-after-loss':'trying again expectant rainbow baby pregnant fear','parent-support':'SOFT Abel Speaks Hope for Trisomy 13 and 18 mentor Texas family Spanish','birth-plan':'Carrying To Term SOFT workbook delivery PDF','support':'Share Hope Mommies MEND M.E.N.D. NICU Helping Hands Angel Gown GriefShare Cooper Project Comfort Cub Joyful Mourning The Morning Now I Lay Me Down to Sleep photography remembrance grief groups PSI Dads in Loss','research':'data studies AAP Pediatrics SOFT surgery registry full partial mosaic outcomes','trisomy-18':'Edwards syndrome chromosome screening NIPT genetic diagnosis prenatal','appointment':'ultrasound doctor consultation second opinion','home-care':'discharge children home school living caregiver','reading':'Holding On to Hope Nancy Guthrie Safe in the Arms of God John MacArthur Ours Eric Schumacher Bright Hope Erin Cushman Held Abbey Wedgeworth books Amazon miscarriage','book':'editorial reviews Elizabeth Taylor Bloomquist'}
+aliases={'carrying-to-term':'pressure terminate termination continuing pregnancy carrying to term advocate second opinion specialists life limiting','mothers':'mother mom mum postpartum recovery birth losing baby Hope Mommies','expecting-together':'dad father husband during pregnancy partner','isabelle':'Elizabeth Taylor Bloomquist parents family birthday about us','hospital':'NICU neonatal intensive care nurse holding baby','fathers':'dad dads men father husband support','couples':'marriage wife husband spouse partner','hope':'Christian faith Jesus Scripture gospel afraid God anger eternity Bible','pregnancy-after-loss':'trying again expectant rainbow baby pregnant fear','parent-support':'SOFT Abel Speaks Hope for Trisomy 13 and 18 mentor Texas family Spanish','birth-plan':'Carrying To Term SOFT workbook delivery PDF','support':'Share Hope Mommies MEND M.E.N.D. NICU Helping Hands Angel Gown GriefShare Cooper Project Comfort Cub Joyful Mourning The Morning Now I Lay Me Down to Sleep photography remembrance grief groups PSI Dads in Loss','research':'data studies AAP Pediatrics SOFT surgery registry full partial mosaic outcomes','trisomy-18':'Edwards syndrome chromosome screening NIPT genetic diagnosis prenatal','appointment':'ultrasound doctor consultation second opinion','home-care':'discharge children home school living caregiver','reading':'Holding On to Hope Nancy Guthrie Safe in the Arms of God John MacArthur Ours Eric Schumacher Bright Hope Erin Cushman Held Abbey Wedgeworth books Amazon miscarriage','book':'editorial reviews Elizabeth Taylor Bloomquist'}
 import re
 def directory():
     chunks=['<div class="search" hidden><label for="q">Search guides and organizations</label><input type="search" id="q" placeholder="Try SOFT, birth plan or dads" autocomplete="off"><p role="status" id="results"></p></div>']
@@ -138,6 +138,8 @@ def directory():
         for key in keys.split():
             label,h,d,b,_=pages[key]
             links=''.join(f'<li><a href="{url}">{txt}</a></li>' for url,txt in re.findall(r'<a href="(https://[^"]+)">([^<]+)</a>',b))
+            if key in ('book','reading'):
+                links=''
             chunks.append(f'<div class="entry" data-terms="{escape(label+" "+aliases.get(key,""))}"><h3><a href="{key}.html">{h}</a></h3><p>{d}</p>'+('<ul>'+links+'</ul>' if links else '')+'</div>')
         chunks.append('</section>')
     return ''.join(chunks)
@@ -156,7 +158,7 @@ guide('about','About this site','A note from Isabelle’s parents','We’re Eliz
 <p>The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. Our host may log visits. Other sites have their own privacy practices.</p>
 ''','isabelle resources hope')
 printable={'appointment':'Print appointment questions','worksheet':'Print or save birth worksheet as PDF'}
-clinical={'appointment','trisomy-18','research','hospital','home-care','birth-plan'}
+clinical={'carrying-to-term','appointment','trisomy-18','research','hospital','home-care','birth-plan'}
 BEACON = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e23c1d9b580842d2818a5fb3c46d9584"}'></script><!-- End Cloudflare Web Analytics -->"""
 def render(slug,title,desc,main):
     analytics = BEACON if base=='https://ourhopeforisabelle.com/' and slug!='worksheet' else ''
@@ -164,7 +166,9 @@ def render(slug,title,desc,main):
     url=base+(path if slug else '')
     title=title+' | '+name if slug!='book' else name+' by Elizabeth and Taylor Bloomquist'
     data={'@context':'https://schema.org','@type':'WebPage' if slug else 'WebSite','name':title if slug else name,'url':url,'description':desc,'inLanguage':'en-US'}
-    data['author']=[{'@type':'Person','name':n+' Bloomquist','url':base+'isabelle.html'} for n in ('Elizabeth','Taylor')]
+    data['publisher']=[{'@type':'Person','name':n+' Bloomquist','url':base+'isabelle.html'} for n in ('Elizabeth','Taylor')]
+    if slug in ('','isabelle','book','celebrating','carrying-to-term','hope'):
+        data['author']=[{'@type':'Person','name':n+' Bloomquist','url':base+'isabelle.html'} for n in ('Elizabeth','Taylor')]
     if slug in ('','isabelle'):
         data['about']=[{'@type':'Thing','name':n} for n in ['Trisomy 18','Christian family support','Pregnancy and infant loss']]
     if slug=='isabelle':
@@ -178,31 +182,34 @@ def render(slug,title,desc,main):
     if slug=='reading':
         data['mainEntity']={'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'item':{'@type':'Book','name':t,'author':[{'@type':'Person','name':n} for n in (['Elizabeth Bloomquist','Taylor Bloomquist'] if i==1 else [a])]}} for i,(t,a,*_) in enumerate(books,1)]}
     if slug:data['isPartOf']={'@type':'WebSite','name':name,'url':base}
-    social = f'<meta property="og:image" content="{base}cover.jpg"><meta property="og:image:alt" content="Our Hope For Isabelle book cover">' if slug in ('book','') else ''
+    social = f'<meta property="og:image" content="{base}cover.jpg"><meta property="og:image:alt" content="Our Hope For Isabelle book cover">' if slug=='book' else f'<meta property="og:image" content="{base}family.jpg"><meta property="og:image:alt" content="Elizabeth and Taylor holding Isabelle">'
+    urgent = '<p id="immediate-help">In the U.S., for immediate emotional support, call <a href="tel:988">988</a>, <a href="sms:988">text 988</a> or <a href="https://988lifeline.org/chat/">chat with a counselor</a>.</p>' if slug in ('grief','support','first-days','mothers','fathers','faith') else '<p><a href="support.html#immediate-help">Immediate emotional support (U.S.)</a></p>'
     title,desc=escape(title),escape(desc)
     (out/path).write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2">
+<link rel="canonical" href="{url}"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eff8fb">
 {social}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="{name}">
-<script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script><script defer src="tools.js?v=2"></script></head>
+<script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script><script defer src="tools.js?v=3"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./"><img src="mark.svg" alt="" width="40" height="40">{name}</a><nav><a href="./#guides">Start here</a><a href="isabelle.html">Isabelle</a><a href="hope.html">Our faith</a><a href="resources.html">Resources</a><a href="book.html">The book</a></nav></header>
 <main id="main">{main}</main>
-<footer><p>In the U.S., for immediate emotional support, call <a href="tel:988?oai_link_source=model_response_hotline">988</a>, <a href="sms:988?oai_link_source=model_response_hotline">text 988</a> or <a href="https://988lifeline.org/chat/?oai_link_source=model_response_hotline">chat with a counselor</a>.</p>
+<footer>{urgent}
 <p>A Christian resource for families, rooted in <a href="hope.html">hope in Jesus Christ</a>. <a href="reading.html">Recommended books</a>. We write as Isabelle’s parents. <a href="about.html">About these guides &amp; their limits</a>.</p>
 <p>© Elizabeth &amp; Taylor Bloomquist · <a href="isabelle.html">Meet our family</a> · <a href="about.html#privacy">Privacy &amp; analytics</a></p></footer>{analytics}</body></html>''')
-render('', 'Christian support for trisomy 18, birth planning and grief','Find Christian encouragement after a trisomy 18 result, practical birth planning tools, parent connections and support after pregnancy or infant loss.',f'''
+render('', 'Christian support for families facing trisomy 18','Your child is loved. Find Christian encouragement, birth planning tools and another parent to talk to after a trisomy 18 result.',f'''
 <section class="welcome wrap"><div class="hello"><div><p class="tag">Christian support for families facing trisomy 18</p>
 <h1>Your child is loved.<br><em>You’re welcome here.</em></h1>
-<p class="intro">We’re Elizabeth and Taylor, Isabelle’s mom and dad. When we first heard the words “trisomy 18,” we had a little girl to love and more questions than we knew how to ask. Our hope is in Jesus Christ. We’re glad you found us.</p><div class="actions"><a class="btn" href="resources.html">Search all resources</a><a href="hope.html">What gives us hope</a></div></div><a class="booklink" href="book.html"><img src="cover.jpg" alt="Our Hope For Isabelle, the book by Elizabeth and Taylor Bloomquist" width="882" height="1406"></a></div><h2 id="guides">What would help today?</h2>
+<p class="intro">We’re Elizabeth and Taylor, Isabelle’s mom and dad. When we first heard the words “trisomy 18,” we had a little girl to love and more questions than we knew how to ask. Our hope is in Jesus Christ. We’re glad you found us.</p><div class="actions"><a class="btn" href="resources.html">Search all resources</a><a href="hope.html">What gives us hope</a></div></div><a class="portrait" href="isabelle.html" aria-label="Meet Isabelle"><img src="family.jpg" width="882" height="980" alt="Elizabeth and Taylor holding Isabelle"></a></div><h2 id="guides">What would help today?</h2>
 {cards('trisomy-18 birth-plan hospital home-care alongside grief'.split())}
-<p class="browse"><a href="parent-support.html">Talk to another parent</a> · <a href="appointment.html">Prepare for an appointment</a></p></section>
+<p class="browse"><a href="carrying-to-term.html">Our decision to carry Isabelle</a> · <a href="expecting-together.html">For expectant dads</a> · <a href="parent-support.html">Talk to another parent</a> · <a href="appointment.html">Prepare for an appointment</a></p></section>
 <section class="band"><div class="wrap"><h2>The day we found out we were having a girl</h2>
-<p>We had chosen an early blood test because we were excited to find out if we were having a boy or a girl. We hadn’t expected the phone call Elizabeth got at work. In the front yard of Elizabeth’s parents’ house, we decided to tell our family both pieces of news. Our baby might have trisomy 18. And we were having a daughter.</p><p>If you’re trying to figure out what to tell your family, it’s okay to start with the part you’re excited about.</p><p><a href="isabelle.html">Meet Isabelle and our family →</a></p>
+<p>We had chosen an early blood test because we were excited to find out if we were having a boy or a girl. We hadn’t expected the phone call Elizabeth got at work. On the report, Taylor kept looking at a little pink symbol in the corner. In the front yard of Elizabeth’s parents’ house, he asked Elizabeth if she still wanted to know. She did. We had two things to tell our family. Our baby might have trisomy 18. And we were having a daughter.</p><p>If you’re trying to figure out what to tell your family, it’s okay to start with the part you’re excited about.</p><p><a href="isabelle.html">Meet Isabelle and our family →</a></p>
 <div class="actions"><a href="celebrating.html">Celebrating your baby</a><a href="parent-support.html">Talk to another parent</a><a href="prayer.html">A prayer while you wait</a></div></div></section>
-<section class="note"><a class="mobilecover" href="book.html"><img class="cover" src="cover.jpg" loading="lazy" alt="Our Hope for Isabelle by Elizabeth and Taylor Bloomquist" width="882" height="1406"></a><h2>For the people beside you</h2><p>Share a page with someone who wants to help. A partner may need <a href="expecting-together.html">a way to talk about the next call</a>. A friend may need <a href="alongside.html">words to welcome your baby</a> or <a href="what-to-say.html">a message after a loss</a>.</p><a href="book.html">About the book and its reviews →</a><p><a href="reading.html">Christian books for parents</a> · <a href="pregnancy-after-loss.html">Pregnancy after loss</a></p></section>''')
+<section class="note"><h2>For the people beside you</h2><p>Share a page with someone who wants to help. A partner may need <a href="expecting-together.html">a way to talk about the next call</a>. A friend may need <a href="alongside.html">words to welcome your baby</a> or <a href="what-to-say.html">a message after a loss</a>.</p><a href="book.html">About the book and its reviews →</a><p><a href="reading.html">Christian books for parents</a> · <a href="pregnancy-after-loss.html">Pregnancy after loss</a></p></section>''')
 for slug,(label,h,desc,body,related) in pages.items():
+    if slug!='book':
+        body=re.sub(r'<blockquote>(.*?)</blockquote>',lambda m: '<blockquote><span class="prompt">'+('A prayer for today' if m[1].endswith('Amen.') else 'Words you could use')+'</span>'+m[1]+'</blockquote>',body,flags=re.S)
     action=f'<div class="tools" data-print="{printable[slug]}"></div>' if slug in printable else ''
     note='<p class="fine scope">From Isabelle’s parents · <a href="about.html">About these guides</a>. For advice about your child, ask your care team.</p>' if slug in clinical else ''
     render(slug,h,desc,f'''<article class="{slug}"><p class="trail"><a href="./">Home</a> / <a href="resources.html">Resources</a></p><p class="tag">{label if slug!='support' else 'After loss · U.S. resources'}</p><h1>{h}</h1><p class="intro">{desc}</p>{note}{body}

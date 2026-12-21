@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['docs/**/*.html', 'resource_links.py', '.github/workflows/resource-links.yml']
+    paths: ['docs/**/*.html', 'resource_links.py', 'layout_check.py', 'docs/style.css', '.github/workflows/resource-links.yml']
 permissions:
   contents: read
 concurrency:
@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
       - name: Check internal navigation and metadata
         run: python3 check.py
+      - name: Check phone and desktop layouts
+        run: python3 layout_check.py
       - name: Check public resource destinations
         if: success() || failure()
         run: python3 resource_links.py
