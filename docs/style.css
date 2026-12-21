@@ -51,3 +51,11 @@ label{display:block;font-weight:600}input,textarea{display:block;border:1px soli
 .retail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 21px;font-size:15px}
 @media(max-width:400px){nav{font-size:13px;gap:12px}.hello .actions{gap:12px;font-size:15px}}
 @media print{.retail{display:none}}
+nav.topics{gap:8px 15px;margin:18px 0;line-height:1.5}
+.topics[hidden]{display:none}
+.topics a{padding:6px 0}
+.group,#guides{scroll-margin-top:20px}
+.signature{font:italic 26px/1.25 Georgia,serif;color:var(--link)}
+.signature small{font:15px system-ui}
+@media(max-width:600px){header nav{justify-content:center;gap:4px 15px}header nav a{padding:7px 0}.welcome .hello{padding-top:22px}}
+@media print{nav.topics{display:none}}

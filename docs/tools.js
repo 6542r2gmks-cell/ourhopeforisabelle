@@ -34,6 +34,7 @@ if (field) {
   const entries = [...document.querySelectorAll('.entry')];
   function filter() {
     const terms = field.value.trim().toLowerCase().replace(/[-–]/g,' ').split(/\s+/);
+    document.querySelector('.topics').hidden = field.value.trim().length > 0;
     let matches = 0;
     for (const item of entries) {
       const haystack = (item.textContent + ' ' + item.dataset.terms).toLowerCase().replace(/[-–]/g,' ');

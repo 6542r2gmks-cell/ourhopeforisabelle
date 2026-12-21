@@ -20,13 +20,13 @@ for f in root.glob('*.html'):
         if dest.is_dir():dest=dest/'index.html'
         assert dest.is_file(),dest
         if u.fragment:assert f'id="{u.fragment}"' in dest.read_text()
-assert not urls and len(titles)==27
-print('27 unique pages, links, fragments, structured data and sitemap checked')
+assert not urls and len(titles)==28
+print('28 unique pages, links, fragments, structured data and sitemap checked')
 js=(root/'tools.js').read_text()
 assert not re.search(r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage',js)
 assert '<form' not in (root/'worksheet.html').read_text()
 assert (root/'worksheet.html').read_text().count('<textarea')==8
-assert (root/'resources.html').read_text().count('class="entry"')==25
+assert (root/'resources.html').read_text().count('class="entry"')==26
 assert 'first-days.html' not in (root/'trisomy-18.html').read_text()
 assert (root/'cover.jpg').read_bytes()[:2]==bytes.fromhex("ffd8")
 assert (root/'CNAME').read_text().strip()=='ourhopeforisabelle.com'
@@ -38,3 +38,7 @@ for page in root.glob('*.html'):
     if page.name!='404.html':
         assert 'href="hope.html"' in page.read_text()
 print('Six book destinations, six fallback searches and Christian navigation checked')
+for page in root.glob('*.html'):
+    if page.name not in ('404.html','book.html'):
+        assert not re.search(r'In Chapter|On pages? [0-9]|class="passage"|In the book,|A moment from the book',page.read_text()), page
+assert (root/'isabelle.html').read_text().count('Happy Birthday')==1

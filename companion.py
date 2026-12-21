@@ -8,19 +8,19 @@ def expand(pages,guide):
 <p>Look for the test name on the report. A high-risk result on a cell-free DNA screen (NIPT) is a reason to talk with your clinician. It does not confirm a diagnosis. If you already have a diagnostic result, ask a genetic counselor to explain the wording and what it means for your child.</p>
 <blockquote>Could we read this report together? Which parts are certain, what might we learn next, and does anything need a decision today?</blockquote>
 <p>Trisomy 18, also called Edwards syndrome, means there is extra genetic material from chromosome 18. It can affect growth, development and several organs. It can be life-limiting. Some children live for years. Ask which findings apply to your baby. <a href="https://medlineplus.gov/genetics/understanding/testing/nipt/">MedlinePlus on prenatal screening</a> · <a href="research.html">Understanding the evidence</a></p>
-<h2>A moment from the book</h2>
-<p>When Taylor learned that a screening test raised concerns about trisomy 18, he also learned he was a girl dad. Outside Elizabeth’s parents’ house, he asked whether she still wanted to know. She did. They got to share the news that they were having a daughter.</p>
+<h2>Telling our family</h2>
+<p>We went to Elizabeth’s parents’ house after the appointment. Before we walked in, Taylor asked if Elizabeth still wanted to know whether we were having a boy or a girl. She did. We were having a daughter. Even with so much we didn’t know, we could tell our family how much we loved her.</p>
 <h2>If you need another parent today</h2>
 <p>On <a href="https://trisomy.org/expectant-parent/">SOFT’s expectant parent page</a>, choose “Connect with SOFT” and ask to speak with a parent. You can also download the free guide in English or Spanish. The guide includes a birth plan workbook.</p>
 <blockquote>We’re expecting a baby and just heard the words trisomy 18. Could you introduce us to a parent who remembers waiting for answers?</blockquote>
 ''','appointment celebrating parent-support')
     guide('celebrating','Loving our baby today','Can we still celebrate our baby?','Yes. You can pick a name, talk to your baby, have a shower, or keep these days just for your family. You get to decide what feels right.','''
-<h2>“The world cannot define your child’s worth.”</h2>
-<p>In Chapter One, Taylor writes about the day he found out he was expecting a daughter. For Elizabeth and Taylor, Isabelle’s worth came from being made and loved by God. Nothing on a test report could change that. You are welcome here whatever you believe.</p>
+<h2>What we wanted our friends to know</h2>
+<p>We believe God made and loved Isabelle. Nothing a test could tell us would change her worth. When friends wanted to celebrate her with us, it meant a great deal to be able to talk about our little girl.</p>
 <h2>An ordinary afternoon counts</h2>
-<p>They took Isabelle to the beach while Elizabeth was pregnant. They played music, read books and spent evenings on the couch with Hank, their little dachshund. If today is an appointment day, you could play the same song on the way home or tell your baby who’s riding in the car.</p>
-<h2>Their Gathering of Hope</h2>
-<p>Friends held a baby shower for Isabelle. They made space for people to say her name, talk with her parents and give to organizations that had helped them. Elizabeth and Taylor chose donations in place of presents. Your gathering can look different.</p>
+<p>We read to Isabelle, took her to the beach and played music for her. Our dachshund, Hank, would snuggle up against Elizabeth’s belly on the couch. Those evenings with the three of us and Hank are some of the things we remember most fondly.</p><p>If you’d like, play your baby a favorite song on the way home or tell them who’s in the car with you.</p>
+<h2>Our Gathering of Hope</h2>
+<p>Our friends threw Isabelle a baby shower. We called it a Gathering of Hope. We asked for donations to organizations that had helped us, and our friends gave us time to talk about our daughter. You can decide what kind of gathering, if any, feels right for you.</p>
 <blockquote>We’d love to celebrate our baby with you. Bring a favorite children’s book or a note we can read aloud. We’re keeping the medical details private today.</blockquote>
 <p>If a gathering feels like too much, you can ask one friend to come over. If making plans feels impossible, you haven’t missed a chance to be a loving parent.</p>
 ''','alongside expecting-together prayer')
@@ -30,13 +30,13 @@ def expand(pages,guide):
 <ul><li>Was this a screening or a diagnostic test? What would another test tell us, and what are its risks and timing?</li><li>What does the ultrasound tell you about our child’s heart, growth and other organs? What can’t it tell you?</li><li>What options do we have now, and which decisions can wait?</li><li>Who will coordinate the next visit and send the records? What symptoms should prompt a call, and to whom?</li></ul>
 <h2>When a recommendation feels too broad</h2>
 <blockquote>Can you help us understand how our child’s findings, the risks of the procedure and this hospital’s experience each shaped your recommendation?</blockquote>
-<p>In Chapter Two, an insurance nurse encouraged the Bloomquists to look for specialists. A local pediatric cardiologist helped arrange a surgical consultation. If you’d like another opinion, ask who can review your child’s records and how quickly.</p>
+<p>A nurse at our insurance company encouraged us to reach out to specialists. Isabelle’s pediatric cardiologist helped us get a surgical consultation. If you’d like another opinion, ask who can review your child’s records and how quickly.</p>
 <p><a href="https://trisomy.org/medical-professionals/">SOFT’s surgery registry</a> lists procedures families have reported. It can give you questions to ask a specialist. It cannot establish what a hospital offers today or compare outcomes between hospitals.</p>
 <h2>Before leaving</h2><p>Read the next steps back to the team. Write down a name, a number and when you should hear back. Ask who can help with travel, insurance or childcare if appointments are far from home.</p>
 ''','birth-plan research parent-support')
     guide('birth-plan','Planning for birth','How do we write a birth plan for a baby with trisomy 18?','Start with what you want the team to know about your baby. Then ask your clinicians to help describe what might happen during labor, after delivery and if the plan changes.','''
 <h2>Two places to start</h2>
-<p><a href="https://carryingtoterm.org/your-birth-plan/">Carrying To Term’s online birth plan</a> is the tool Elizabeth and Taylor used. Fill it out at your pace, then save, download or print it. Some sections discuss difficult possibilities. You can leave questions for your team.</p>
+<p><a href="https://carryingtoterm.org/your-birth-plan/">Carrying To Term’s online birth plan</a> is the tool we used when we were expecting Isabelle. Fill it out at your pace, then save, download or print it. Some sections discuss difficult possibilities. You can leave questions for your team.</p>
 <p>Prefer paper? <a href="https://trisomy.org/wp-content/uploads/2024/11/Soft-Birth-Plan.pdf">Download SOFT’s birth plan (PDF)</a> or use its <a href="https://trisomy.org/expectant-parent/">English or Spanish parent guide</a>. Pick the format that’s easiest for you.</p>
 <h2>What if we aren’t ready to decide?</h2>
 <p>Bring a list of questions to a meeting with obstetrics and the newborn team. A written preference can change. Ask which decisions need medical orders and how your team will document them.</p>
@@ -53,7 +53,7 @@ def expand(pages,guide):
     guide('hospital','Our baby is here','Being with your baby in the NICU','Ask your nurse to introduce you to your baby’s day. Even with monitors and a busy room, there may be a familiar voice, a diaper change or a quiet moment that belongs to you.','''
 <h2>What can I do as a parent today?</h2>
 <blockquote>Can you show me what my baby likes and how I can tell when they need a break? Is there a care time I could be here for?</blockquote>
-<p>Ask about holding, speaking softly, reading a book or participating in care when safe. If you can’t be there, ask how to call for updates and when the team makes rounds. In Isabelle’s family, relatives gathered around an iPad to sing happy birthday.</p>
+<p>Ask about holding, speaking softly, reading a book or participating in care when safe. If you can’t be there, ask how to call for updates and when the team makes rounds. When Elizabeth was recovering from surgery, the nurses set up an iPad beside her bed and another by Isabelle. We sang happy birthday to her that way. Ask whether your unit can help you see or talk to your baby while you’re apart.</p>
 <h2>At rounds</h2>
 <ul><li>What went well overnight? What are we watching today?</li><li>What decisions are coming up? Which specialist knows this issue best?</li><li>How will we know if a treatment is helping? When will we review it together?</li><li>Could we have a family meeting if different teams have given us different answers?</li></ul>
 <h2>For the parent away from the bedside</h2>
@@ -75,12 +75,12 @@ def expand(pages,guide):
 <h2>For ongoing support during pregnancy</h2>
 <p><a href="https://abelspeaks.org/our-services/">Abel Speaks</a> offers mentorship and spiritual support for families continuing a pregnancy after a life-limiting diagnosis. Ask what they can offer in your area, including connections to other parents.</p>
 <h2>For community and practical help</h2>
-<p><a href="https://www.hopefortrisomy13and18.org/home">Hope for Trisomy</a> supports families and research. The book mentions care packages. Ask about current availability before sharing personal information.</p>
+<p><a href="https://www.hopefortrisomy13and18.org/home">Hope for Trisomy</a> supports families and research. If you’re hoping for a care package, ask about current availability before sharing personal information.</p>
 <p>For local help, ask a hospital social worker, your insurer’s case manager or a trusted church contact for one specific introduction. A parent can share experiences. Take decisions about treatment to your child’s clinicians.</p>
 ''','celebrating appointment home-care')
     guide('expecting-together','For dads and partners','How do we support each other while we wait?','You can be excited to become a parent and scared about the next call. A partner who wants to read every study and one who needs a quiet evening can still be on the same team.','''
 <h2>Decide together how to hear news</h2>
-<p>Elizabeth and Taylor didn’t always receive news together. Before a call, ask each other who wants to answer, whether to use speakerphone and what to do if one person is at work.</p>
+<p>We didn’t always get the news together. Before a call, ask each other who wants to answer, whether to use speakerphone and what to do if one person is at work.</p>
 <blockquote>Do you want me to tell you as soon as I hear, or should I ask the office to call us when we can be together?</blockquote>
 <h2>If you’re the one making all the calls</h2>
 <p>Choose someone who will ask about you, too. Ask them to walk with you or help with an errand. Talk about your baby if you’d like to. Your relationship with your child matters in its own right.</p>
@@ -98,7 +98,7 @@ def expand(pages,guide):
     guide('prayer','Christian encouragement','A prayer while waiting for news about your baby','When you don’t know what to ask for, you can begin with your baby’s name.','''
 <h2>Before the next appointment</h2>
 <blockquote>Lord, you know our child. Help us hear what we need to hear and ask what we need to ask. Give us someone to sit beside us today. Amen.</blockquote>
-<p>Read Psalm 139:13–16 slowly. For Elizabeth and Taylor, the belief that God knew Isabelle before they met her was central to the way they welcomed her.</p>
+<p>Read Psalm 139:13–16 slowly. We took comfort in knowing that God knew Isabelle long before we got to hold her.</p>
 <h2>When one of you has run out of words</h2>
 <blockquote>Jesus, give us patience with one another. Help us receive the joy in this day, even when we’re afraid of what tomorrow might bring. Amen.</blockquote>
 <p>If you’re praying with a friend, ask permission and use the name the parents give you. Leave room for silence afterward.</p>
@@ -130,11 +130,11 @@ def expand(pages,guide):
 <li><a href="https://www.themorning.com/podcast">The Joyful Mourning Podcast</a> offers conversations you can listen to privately when joining a group feels like too much.</li></ul>
 <h2>Clothing and keepsakes</h2>
 <p><a href="https://nicuhelpinghands.org/programs/angel-gown-program/urgent-angel-gown-requests/">NICU Helping Hands’ Angel Gown request</a> is for families seeking a burial garment. If timing is urgent, ask your nurse or social worker to help check availability.</p>
-<p><a href="https://thecomfortcub.org/product/comfort-cub-single/">The Comfort Cub</a> is a weighted bear sold as a comfort item for adults. The book also mentions The Cooper Project’s necklaces. We could not verify a current request page for that program.</p>
+<p><a href="https://thecomfortcub.org/product/comfort-cub-single/">The Comfort Cub</a> is a weighted bear sold as a comfort item for adults. We haven’t been able to confirm whether The Cooper Project is currently taking requests for remembrance necklaces.</p>
 ''','grief faith reading')
     extend('book','''
 <h2>Published reviews of Our Hope for Isabelle</h2>
-<p>These reviews discuss the family’s experience of infant loss. They reflect the reviewers’ opinions about the book.</p>
+<p>These reviews discuss our experience of infant loss. They reflect the reviewers’ opinions about the book.</p>
 <ul><li><a href="https://readersfavorite.com/book-review/our-hope-for-isabelle">Readers’ Favorite · Christine Nguyen</a> considers why both parents wanted to write, especially for fathers.</li>
 <li><a href="https://www.shelfreflection.com/blog/our-hope-for-isabelle">Shelf Reflection · Brittany Shields</a> describes reading the book while someone close to her faced a similar diagnosis.</li>
 <li><a href="https://christianshelves.blogspot.com/2023/08/review-our-hope-for-isabelle.html">Christian Shelves</a> discusses how the memoir weaves Scripture into both parents’ accounts.</li>
