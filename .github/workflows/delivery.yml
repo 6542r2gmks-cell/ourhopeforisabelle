@@ -1,0 +1,19 @@
+name: Public delivery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * 2'
+  push:
+    branches: [main]
+    paths: ['delivery.py', '.github/workflows/delivery.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 delivery.py

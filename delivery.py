@@ -1,0 +1,83 @@
+"""Read public website responses with normal certificate validation. No account access."""
+import os, subprocess, re, gzip, ssl, socket, time
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree as ET
+from pathlib import Path
+host = 'ourhopeforisabelle.com'
+root = 'https://' + host + '/'
+report = []
+errors = []
+def record(line):
+    report.append(line)
+    print(line,flush=True)
+
+def check(label, task):
+    for attempt in range(2):
+        try:
+            task()
+            return
+        except Exception as err:
+            if attempt:
+                errors.append(label)
+                record(f'Failed {label} · {err}')
+            else:
+                time.sleep(4)
+
+def certificate(domain):
+    with socket.create_connection((domain,443),timeout=10) as raw:
+        with ssl.create_default_context().wrap_socket(raw, server_hostname=domain) as conn:
+            cert=conn.getpeercert()
+            days=int((ssl.cert_time_to_seconds(cert['notAfter'])-time.time())/86400)
+            record(f'{domain} · {conn.version()} · {days} days left · {cert["issuer"][-1][0][1]}')
+            if days<14:
+                raise ValueError('Certificate renewal due')
+
+def read(url):
+    with urlopen(Request(url, headers={'Accept-Encoding':'gzip'}),timeout=12) as res:
+        if res.status!=200 or res.url != root+url.split('/',3)[3]:
+            raise ValueError(f'{res.status} {res.url}')
+        data=res.read()
+        h=res.headers
+        enc=h.get('Content-Encoding','identity')
+        record(f'{url} · {res.status} · {len(data)} bytes · {enc} · {h.get("Cache-Control","-")} · {h.get("CF-Cache-Status","no CF cache header")}')
+        if url==root:
+            record('Server '+h.get('Server','unknown')+' · CF-Ray '+str(bool(h.get('CF-Ray'))))
+            record('Response headers present — '+', '.join(k for k in ['Strict-Transport-Security','Content-Security-Policy','X-Content-Type-Options','Referrer-Policy','X-Frame-Options'] if k in h))
+        return gzip.decompress(data) if enc=='gzip' else data
+
+def page(url):
+    html=read(url).decode()
+    expected=0 if url.endswith('/worksheet.html') else 1
+    if html.count('static.cloudflareinsights.com/beacon.min.js')!=expected:
+        raise ValueError('Check analytics injection or challenge page')
+    if '<h1>' not in html:
+        raise ValueError('Missing heading')
+    if url==root:
+        for asset in re.findall(r'(?:src|href)="((?:style.css|tools.js)[^"]*)"',html):
+            read(root+asset)
+        for name in re.findall(r'(?:srcset|src)="(family\.(?:jpg|webp))"',html):
+            read(root+name)
+
+def discovery():
+    if 'Sitemap: '+root+'sitemap.xml' not in read(root+'robots.txt').decode():
+        raise ValueError('Missing sitemap reference')
+    urls=[n.text for n in ET.fromstring(read(root+'sitemap.xml')).findall('.//{*}loc')]
+    record(f'Sitemap · {len(urls)} URLs')
+    if root not in urls or not all(u.startswith(root) for u in urls):
+        raise ValueError('Unexpected sitemap host')
+
+record('## Public delivery and Cloudflare checks')
+for label,name,kind in [('DNS',host,'NS'),('Root',host,'A'),('www','www.'+host,'CNAME')]:
+    response=subprocess.run(['dig','+time=3','+tries=1','+short',name,kind],capture_output=True,text=True)
+    record(label+' · '+(' '.join(response.stdout.split()) or 'No public answer'))
+for domain in [host,'www.'+host]:
+    check(domain,lambda:certificate(domain))
+    for scheme in ['https','http']:
+        url=scheme+'://'+domain+'/'
+        check(url,lambda:page(url))
+check('Privacy',lambda:page(root+'worksheet.html'))
+check('Discovery',discovery)
+if 'GITHUB_STEP_SUMMARY' in os.environ:
+    Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('\n\n'.join(report))
+if errors:
+    raise SystemExit(', '.join(errors))
