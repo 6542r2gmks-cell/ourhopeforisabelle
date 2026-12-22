@@ -31,6 +31,12 @@ def collect():
 
 def classify(url, end, body):
     old, new = map(urlsplit, (url, end))
+    if old.hostname == 'docs.google.com' and old.path.startswith('/forms/d/e/'):
+        if new.hostname != old.hostname or b'Our Hope for Isabelle' not in body or b'Tu pregunta o mensaje' not in body or b'<form ' not in body:
+            return 'Failed', 'Check signed-out access to the bilingual contact form'
+        if re.search(rb'[a-z0-9._%+-]+@(?:gmail|outlook)\.com', body, re.I):
+            return 'Failed', 'Review contact form privacy'
+        print('Signed-out contact form verified')
     title = re.search(rb'<title[^>]*>(.*?)</title>', body, re.I | re.S)
     if title and re.search(rb'captcha|robot check|just a moment|access denied|page not found|404 error|are you human|sorry! something went wrong|amazon sign-in', title[1], re.I):
         return 'Review', 'Challenge or error page'
@@ -48,7 +54,7 @@ def check(url):
             req = Request(url, headers={'User-Agent':'OurHopeForIsabelle-LinkCheck/1.0 (+https://ourhopeforisabelle.com/about.html)'})
             with urlopen(req, timeout=12) as r:
                 end = r.geturl()
-                state, reason = classify(url, end, r.read(65536))
+                state, reason = classify(url, end, r.read(524288 if url.startswith('https://docs.google.com/forms/') else 65536))
                 return state, reason, end
         except HTTPError as e:
             code = e.code

@@ -62,6 +62,8 @@ def export(out,base,pages,groups):
         parser=Guide(url)
         parser.feed(main)
         md=parser.markdown()
+        if slug in ('contact','resources','book'):
+            md='\n'.join(line.rstrip() for line in md.splitlines())
         md=re.sub(r'\) \[',')\n\n[',md).replace('Words you could use ', 'Words you could use — ').replace('A prayer for today ', 'A prayer for today — ')
         entries.append(dict(id=slug,title=title,summary=desc,topic=topics.get(slug,'Start here'),url=url,markdown=base+'ai/guides/'+slug))
         (out/'guide-data'/(slug+'.txt')).write_text(md+'\n\n[Original guide]('+url+') · [About our family resources]('+base+'about.html)\n')

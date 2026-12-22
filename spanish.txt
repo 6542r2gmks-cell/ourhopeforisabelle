@@ -251,6 +251,7 @@ Escribimos este libro juntos. Cada uno cuenta cómo fue ser mamá o papá de Isa
 El libro está en inglés. Las guías de este sitio son gratuitas y puedes usarlas sin comprarlo. Podemos recibir regalías por las ventas.
 [Ver en Amazon](https://books2read.com/u/3R0DDR?store=amazon&format=EBOOK) · [Otras librerías](https://books2read.com/b/OurHopeForIsabelle)
 [Reseña de Readers’ Favorite (en inglés)](https://readersfavorite.com/book-review/our-hope-for-isabelle)
+[Preguntas y pedidos al por mayor](contact.html)
 @reading|Libros cristianos para acompañarte en el duelo
 Estos libros están en inglés. Puedes buscarlos en tu biblioteca o abrir los enlaces de Amazon. Escribimos el primero y podemos recibir regalías por sus ventas. Las guías son gratuitas.
 @resources|Guías y recursos para tu familia
@@ -263,3 +264,9 @@ Estas versiones en español resumen las guías en inglés. Los ejemplos de mensa
 #Privacidad
 Usamos Cloudflare Web Analytics para conocer las visitas y los tiempos de carga sin cookies de análisis. La hoja del parto no incluye estas estadísticas ni nos envía respuestas. El dispositivo, la impresora o el PDF pueden conservar una copia. El proveedor de alojamiento puede registrar visitas. Otros sitios tienen sus propias políticas.
 Todas las guías son gratuitas. Podemos recibir regalías por las ventas de nuestro libro.
+Si decides escribirnos, Google Forms guarda tu mensaje y tu correo electrónico para que podamos responderte.
+@contact|Preguntas y pedidos al por mayor
+Somos Elizabeth y Taylor, los papás de Isabelle. Si tienes alguna pregunta sobre el libro o las guías, nos dará gusto leerte.
+#Escríbenos
+Si quieres compartir Our Hope for Isabelle con familias de tu iglesia, hospital o grupo de apoyo, cuéntanos cuántos ejemplares necesitas y para cuándo. Basta con una cantidad aproximada.
+Por favor, omite la información médica, los nombres de pacientes y los datos de pago. Este formulario es solo para consultas. No atendemos urgencias por este medio.

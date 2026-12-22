@@ -23,10 +23,12 @@ def current_page(html,path):
         footer=footer.replace('<a href="reading.html">Recommended books</a>. ','').replace(' · <a href="reading.html">Libros</a>','')
     if 'href="about.html"' in top:
         footer=footer.replace(' <a href="about.html">About these guides &amp; their limits</a>.','')
+    if 'href="contact.html"' in top:
+        footer=footer.replace('<a href="contact.html">Contact us</a> · ','').replace(' · <a href="contact.html">Contacto</a>','')
     html=top+'<footer>'+footer
     return re.sub(r'<a ([^>]*?)href="([^"]+)"([^>]*)>(.*?)</a>',label,html,flags=re.S)
 
-def publish(out,base,pages,groups,clinical,versioned):
+def publish(out,base,pages,groups,clinical,versioned,form_url):
     es=out/'es'
     es.mkdir(exist_ok=True)
     content={}
@@ -67,6 +69,8 @@ def publish(out,base,pages,groups,clinical,versioned):
                     body+=f'<p><a href="{escape(dest)}" lang="en">{escape(title0)}</a> · {escape(author)}</p>'
             if key=='book':
                 body='<img class="cover" src="../cover.webp" alt="Portada original de Our Hope for Isabelle">'+body
+            if key=='contact':
+                body=f'<section class="sheet">{body}<p><a class="btn" href="{form_url}">Abrir el formulario de Google</a></p><p class="fine">Google Forms guarda tu mensaje y tu correo para que podamos responderte. Puedes escribirnos en español o en inglés.</p></section>'
             if key=='worksheet':
                 body+='<div class="sheet">'+''.join(f'<label>{f}<textarea rows="2" autocomplete="off" spellcheck="false"></textarea><span class="paper"></span></label>' for f in fields)+'</div>'
             if key in ('worksheet','appointment'):
@@ -84,7 +88,7 @@ def publish(out,base,pages,groups,clinical,versioned):
 <body><a class="skip" href="#main">Ir al contenido</a><header><a class="brand" href="./" lang="en"><img src="../mark.svg" alt="" width="40" height="40">Our Hope for Isabelle</a><nav><a href="./#guides">Inicio</a><a href="isabelle.html">Isabelle</a><a href="hope.html">Nuestra fe</a><a href="resources.html">Recursos</a><a href="book.html">El libro</a><a class="language" href="../{path}" hreflang="en" lang="en">English</a></nav></header>
 <main id="main">{main}</main>
 <footer><p id="immediate-help">Apoyo emocional en EE. UU. en español. Llama al <a href="tel:988">988</a> y marca 2, envía AYUDA al <a href="sms:988">988</a> o usa el <a href="https://988lifeline.org/es/servicios-de-traduccion/servicios-en-espanol/">chat en español</a>.</p>
-<p>Compartimos nuestra esperanza en Jesucristo como papás de Isabelle. <a href="about.html">Acerca de las guías y la privacidad</a> · <a href="reading.html">Libros</a></p><p>© Elizabeth y Taylor Bloomquist</p></footer>'''+analytics
+<p>Compartimos nuestra esperanza en Jesucristo como papás de Isabelle. <a href="about.html">Acerca de las guías y la privacidad</a> · <a href="reading.html">Libros</a></p><p>© Elizabeth y Taylor Bloomquist · <a href="contact.html">Contacto</a></p></footer>'''+analytics
         (es/file).write_text(current_page(translation,path))
     with (out/'llms.txt').open('a') as f:
         f.write('\n## Guías en español\n\n- [Inicio]('+base+'es/)\n- [Todas las guías]('+base+'es/resources.html)\n')

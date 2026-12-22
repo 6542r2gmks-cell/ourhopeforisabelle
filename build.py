@@ -145,13 +145,22 @@ from ministry import add_ministry, amazon, books
 add_ministry(pages,guide)
 label,h,d,b,r=pages['book']
 pages['book']=(label,h,d,b.replace('<h2>Find a copy</h2>', '<h2>Find a copy</h2>'+amazon(0)),r)
+form_url='https://docs.google.com/forms/d/e/1FAIpQLSfshl8fi3d23U0mYLz0Wu3d--pkXYowF1bSzNIZHntlelB9fg/viewform'
+guide('contact','Contact us','Questions and bulk orders','We’re Elizabeth and Taylor, Isabelle’s parents. If you have a question about the book or one of our guides, we’d love to hear from you.',f'''
+<section class="sheet">
+<h2>Write to us</h2>
+<p>If you’d like copies of <cite>Our Hope for Isabelle</cite> for your church, hospital or support group, let us know about how many you have in mind and when you’d like them. An estimate is fine.</p>
+<p>Please leave out medical details, names of patients and payment information. This form is for inquiries only. We don’t monitor it for urgent messages.</p>
+<p><a class="btn" href="{form_url}">Open our Google Form</a></p>
+<p class="fine">Google Forms stores your message and reply email so we can respond. You can write in English or Spanish.</p></section>
+''','')
 groups=[
 ('Hearing the news','trisomy-18 appointment research'),
 ('During pregnancy','carrying-to-term celebrating birth-plan worksheet'),
 ('With your child','hospital home-care parent-support'),
 ('Christian faith and community','hope prayer alongside expecting-together'),
 ('After a loss','grief first-days support mothers fathers couples remembering faith work what-to-say pregnancy-after-loss reading'),
-('Our family','isabelle book')]
+('Our family','isabelle book contact')]
 def cards(slugs):
     return '<div class="grid">'+''.join(f'<a class="tile" href="{s}.html"><span aria-hidden="true">→</span><b>{pages[s][0]}</b><small>{pages[s][1]}</small></a>' for s in slugs)+'</div>'
 aliases={'carrying-to-term':'pressure terminate termination continuing pregnancy carrying to term advocate second opinion specialists life limiting','mothers':'mother mom mum postpartum recovery birth losing baby Hope Mommies','expecting-together':'dad father husband during pregnancy partner ultrasound ultrasounds sonogram family time heartbeat','isabelle':'Elizabeth Taylor Bloomquist parents family birthday about us','hospital':'NICU neonatal intensive care nurse holding baby','fathers':'dad dads men father husband support skinmotion soundwave sound wave motion tattoo heartbeat recording','celebrating':'videos photos recordings heartbeat ultrasound keepsakes memories','remembering':'heartbeat tattoo video memories recording','couples':'marriage wife husband spouse partner','hope':'Christian faith Jesus Scripture gospel afraid God anger eternity Bible','pregnancy-after-loss':'trying again expectant rainbow baby pregnant fear','parent-support':'SOFT Abel Speaks Hope for Trisomy 13 and 18 mentor Texas family Spanish','birth-plan':'Carrying To Term SOFT workbook delivery PDF','support':'Share Hope Mommies MEND M.E.N.D. NICU Helping Hands Angel Gown GriefShare Cooper Project Comfort Cub Joyful Mourning The Morning Now I Lay Me Down to Sleep photography remembrance grief groups PSI Dads in Loss','research':'data studies AAP Pediatrics SOFT surgery registry full partial mosaic outcomes','trisomy-18':'Edwards syndrome chromosome screening NIPT genetic diagnosis prenatal','appointment':'ultrasound doctor consultation second opinion','home-care':'discharge children home school living caregiver','reading':'Holding On to Hope Nancy Guthrie Safe in the Arms of God John MacArthur Ours Eric Schumacher Bright Hope Erin Cushman Held Abbey Wedgeworth books Amazon miscarriage','book':'editorial reviews Elizabeth Taylor Bloomquist'}
@@ -185,7 +194,7 @@ guide('about','About this site','A note from Isabelle’s parents','We’re Eliz
 <h2 id="privacy">Our book and your privacy</h2>
 <p>We wrote <cite>Our Hope for Isabelle</cite> and may receive royalties from sales. All our guides are free.</p>
 <p>We use <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">Cloudflare Web Analytics</a> to see which guides people visit and how quickly pages load. It works without analytics cookies. We leave analytics off the birth worksheet.</p>
-<p>The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. Our host may log visits. Other sites have their own privacy practices.</p>
+<p>The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. If you choose to contact us, Google Forms stores your message and reply address so we can respond. Our host may log visits. Other sites have their own privacy practices.</p>
 ''','isabelle resources hope')
 printable={'appointment':'Print appointment questions','worksheet':'Print or save birth worksheet as PDF'}
 clinical={'carrying-to-term','appointment','trisomy-18','research','hospital','home-care','birth-plan'}
@@ -243,7 +252,7 @@ def render(slug,title,desc,main):
 <main id="main">{main}</main>
 <footer>{urgent}
 <p>A Christian resource for families, rooted in hope in Jesus Christ. <a href="reading.html">Recommended books</a>. We write as Isabelle’s parents. <a href="about.html">About these guides &amp; their limits</a>.</p>
-<p>© Elizabeth &amp; Taylor Bloomquist · <a href="about.html#privacy">Privacy &amp; analytics</a></p></footer>{analytics}</body></html>''')
+<p>© Elizabeth &amp; Taylor Bloomquist · <a href="contact.html">Contact us</a> · <a href="about.html#privacy">Privacy &amp; analytics</a></p></footer>{analytics}</body></html>''')
 render('', 'Christian support for families facing trisomy 18','Your child is loved. Find Christian encouragement, birth planning tools and another parent to talk to after a trisomy 18 result.',f'''
 <section class="welcome wrap"><div class="hello"><div><p class="tag">Christian support for families facing trisomy 18</p>
 <h1>Your child is loved.<br><em>You’re welcome here.</em></h1>
@@ -255,6 +264,7 @@ render('', 'Christian support for families facing trisomy 18','Your child is lov
 <div class="actions"><a href="celebrating.html">Celebrating your baby</a><a href="prayer.html">A prayer while you wait</a></div></div></section>
 <section class="note"><h2>For the people beside you</h2><p>If a friend is grieving and you’re looking for words, here are <a href="what-to-say.html">messages you can adapt after a loss</a>.</p><a href="book.html#reviews">Read the book reviews →</a><p><a href="reading.html">Christian books for parents</a> · <a href="pregnancy-after-loss.html">Pregnancy after loss</a></p></section>''')
 for slug,(label,h,desc,body,related) in pages.items():
+    if slug=='book': body+='<p><a href="contact.html">Questions or bulk orders</a></p>'
     if slug!='book':
         body=re.sub(r'<blockquote>(.*?)</blockquote>',lambda m: '<blockquote><span class="prompt">'+('A prayer for today' if m[1].endswith('Amen.') else 'Words you could use')+'</span>'+m[1]+'</blockquote>',body,flags=re.S)
     action=f'<div class="tools" data-print="{printable[slug]}"></div>' if slug in printable else ''
@@ -274,4 +284,4 @@ from discovery import export
 export(out,base,pages,groups)
 
 from spanish import publish
-publish(out,base,pages,groups,clinical,versioned)
+publish(out,base,pages,groups,clinical,versioned,form_url)

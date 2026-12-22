@@ -27,7 +27,7 @@ for f in root.glob('*.html'):
         if dest.is_dir():dest=dest/'index.html'
         assert dest.is_file(),dest
         if u.fragment:assert f'id="{u.fragment}"' in dest.read_text()
-assert len(titles)==31
+assert len(titles)==32
 for path in (root/'es').glob('*.html'):
     html=path.read_text()
     assert '](' not in html, path
@@ -51,12 +51,12 @@ for path in (root/'es').glob('*.html'):
     if path.stem=='worksheet':
         assert html.count('<textarea')==8 and 'cloudflareinsights' not in html and "connect-src 'none'" in html
 assert not urls
-print('62 unique pages, links, fragments, structured data and sitemap checked')
+print('64 unique pages, links, fragments, structured data and sitemap checked')
 js=(root/'tools.js').read_text()
 assert not re.search(r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage',js)
 assert '<form' not in (root/'worksheet.html').read_text()
 assert (root/'worksheet.html').read_text().count('<textarea')==8
-assert (root/'resources.html').read_text().count('class="entry"')==28
+assert (root/'resources.html').read_text().count('class="entry"')==29
 assert 'first-days.html' not in (root/'trisomy-18.html').read_text()
 assert (root/'cover.jpg').read_bytes()[:2]==bytes.fromhex("ffd8")
 assert (root/'CNAME').read_text().strip()=='ourhopeforisabelle.com'
@@ -170,3 +170,10 @@ with tempfile.TemporaryDirectory() as tmp:
     changed=[str(p) for p in sorted(expected&actual) if (generated/p).read_bytes()!=(root/p).read_bytes()]
     assert expected==actual and not changed, ('Source and published files differ. Run python3 build.py and review stale files.',sorted(expected^actual),changed)
 print('Clean rebuild matches',len(expected),'published files')
+
+for edition in (root,root/'es'):
+    card=(edition/'contact.html').read_text()
+    assert 'mailto:' not in card and '<iframe' not in card and '<form' not in card
+    assert len(re.findall(r'href="https://docs.google.com/forms/d/e/[A-Za-z0-9_-]{20,}/viewform"',card))==1, 'Set a verified public responder link before publishing'
+    for page in ('index','resources','book'):
+        assert (edition/(page+'.html')).read_text().count('href="contact.html"')==1

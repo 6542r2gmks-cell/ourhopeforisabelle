@@ -18,6 +18,6 @@ We wrote Our Hope for Isabelle and may receive royalties from sales. All our gui
 
 We use [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/)  to see which guides people visit and how quickly pages load. It works without analytics cookies. We leave analytics off the birth worksheet.
 
-The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. Our host may log visits. Other sites have their own privacy practices.
+The birth worksheet runs in your browser and sends us no answers. Your device, printer or saved PDF may retain a copy. If you choose to contact us, Google Forms stores your message and reply address so we can respond. Our host may log visits. Other sites have their own privacy practices.
 
 [Original guide](https://ourhopeforisabelle.com/about.html) · [About our family resources](https://ourhopeforisabelle.com/about.html)
