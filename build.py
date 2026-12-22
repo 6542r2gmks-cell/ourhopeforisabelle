@@ -8,7 +8,7 @@ name='Our Hope for Isabelle'
 pages={}
 def guide(slug,label,h,desc,body,related):
     pages[slug]=(label,h,desc,body,related.split())
-guide('first-days','We lost our baby','The first days after losing your baby','If you can only manage one thing today, ask someone you trust to stay with you or handle the next phone call.','''
+guide('first-days','Our baby passed away','The first days after losing your baby','If you can only manage one thing today, ask someone you trust to stay with you or handle the next phone call.','''
 <h2>If you’re still at the hospital</h2>
 <p>Ask your nurse who can sit down with you before you leave. A social worker, chaplain or bereavement coordinator may be able to walk through the decisions with you. You can ask them to write down what needs an answer today and what can wait.</p>
 <blockquote>Could you put the next steps on one sheet of paper, with the name and number of the person we can call tomorrow?</blockquote>
@@ -16,7 +16,7 @@ guide('first-days','We lost our baby','The first days after losing your baby','I
 <h2>Before going home</h2>
 <p>Ask the care team for written instructions about physical recovery, follow-up visits, warning signs and whom to call after hours. Ask about feeding or milk supply if that’s on your mind. Your own care still matters.</p>
 <h2>Let one person tell the others</h2>
-<blockquote>We’ve lost our baby. We’re heartbroken. Would you let the family know and ask them to give us some quiet tonight? Please don’t post anything online.</blockquote>
+<blockquote>Our baby passed away. We’re heartbroken. Would you let the family know and ask them to give us some quiet tonight? Please don’t post anything online.</blockquote>
 <p>If a friend is going to your home, tell them what to leave just as it is. You get to decide when to move the car seat, clothes or anything else.</p>
 ''','support remembering couples')
 guide('fathers','I’m a dad','Grieving as a father after losing a baby','People may ask how your partner is doing and forget to ask about you. You’re a parent who lost a baby, too.','''
@@ -44,7 +44,7 @@ guide('couples','We grieve differently','How can we grieve together when we grie
 ''','fathers faith remembering')
 guide('what-to-say','Someone I love is grieving','What to say when someone loses a baby','A short message is enough. Acknowledge the loss, use the baby’s name if the family welcomes it, and take away the pressure to reply.','''
 <h2>A text you can send today</h2>
-<blockquote>I’m so sorry you lost your baby. I love you. I’m here to listen whenever you want to talk. No need to answer this.</blockquote>
+<blockquote>I’m so sorry your baby passed away. I love you. I’m here to listen whenever you want to talk. No need to answer this.</blockquote>
 <h2>If you can offer practical help</h2>
 <blockquote>Could I leave dinner on your porch Tuesday around six? I’ll text when I leave so you don’t have to come to the door.</blockquote>
 <p>Wait for a yes before visiting. Check with the family before sharing their news, starting a meal calendar or posting a photo. Reach out to each parent separately, including the parent who seems to have everything under control.</p>
@@ -73,10 +73,10 @@ guide('work','I’m going back to work','Returning to work after pregnancy or in
 <p>Some of Taylor’s hardest moments came in the car between home and work. Sometimes he listened to the Bible. Sometimes he prayed out loud, angry. Other days there were tears or very loud rock music. Often he just wanted a coworker to understand where he was that day.</p>
 <p>If the drive home is when it all catches up with you, you might ask a friend to call once you’re home. It can help to have someone who already knows your baby’s name.</p>
 <h2>Before your first day back</h2>
-<blockquote>Would you let the team know we lost our baby? Please thank them for their kindness. Please keep the medical details private. I’d prefer people to say hello as usual and let me bring it up.</blockquote>
+<blockquote>Would you let the team know our baby passed away? Please thank them for their kindness. Please keep the medical details private. I’d prefer people to say hello as usual and let me bring it up.</blockquote>
 <p>If you’d prefer no announcement, say that instead. Ask your manager or HR contact about available leave, flexibility, private space or employee counseling. You can ask for a written summary and decide what to pursue later.</p>
 <h2>When someone asks about the baby</h2>
-<blockquote>Thank you for asking. We lost our baby. I can’t talk about it here, but I’m grateful you remembered.</blockquote>
+<blockquote>Thank you for asking. Our baby passed away. I can’t talk about it here, but I’m grateful you remembered.</blockquote>
 <p>If you want to talk, you could invite one coworker to lunch and bring a picture or a story. You’re allowed to want something different the next day.</p>
 <h2>Plan a check-in</h2>
 <p>Pick a person you can text if a conversation catches you off guard. Agree on a time to revisit your workload with your supervisor. If you feel unable to do a task safely, pause and ask for help or coverage.</p>
