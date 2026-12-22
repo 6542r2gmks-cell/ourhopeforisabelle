@@ -132,7 +132,7 @@ def expand(pages,guide):
 <h2>What about other families’ experiences?</h2>
 <p><a href="https://trisomy.org/medical-professionals/">SOFT’s parent-reported surgery registry</a> can help identify procedures to ask about. A list of reported cases cannot tell you the chances of success. Ask the specialist about recent local experience with children whose needs resemble your child’s.</p>
 ''','appointment parent-support home-care')
-    guide('grief','After a loss','When your baby has died','We’re so sorry. You can start with what needs attention today, talk with another parent or simply read a few words that fit how you feel.','''
+    guide('grief','After a loss','Grieving the loss of your baby','We’re so sorry. You can start with what needs attention today, talk with another parent or simply read a few words that fit how you feel.','''
 <p><a class="btn" href="first-days.html">Help for the first days</a></p>
 <h2>Which part feels hardest today?</h2>
 <ul><li><a href="mothers.html">I’m a mother recovering from birth and missing my baby.</a></li><li><a href="fathers.html">I’m a father and people keep asking how everyone else is.</a></li><li><a href="couples.html">My spouse and I are grieving differently.</a></li><li><a href="support.html">I want a group, counselor or remembrance service.</a></li><li><a href="work.html">I have to go back to work.</a></li><li><a href="remembering.html">A birthday or due date is coming.</a></li><li><a href="faith.html">I don’t know how to pray right now.</a></li><li><a href="what-to-say.html">I want to help a grieving friend.</a></li></ul>
@@ -181,7 +181,7 @@ def expand(pages,guide):
     guide('mothers','I’m a mom','Recovering from birth and missing your baby','You may still be healing from delivery while people around you have gone back to their routines. You deserve care, too.','''
 <h2>What Elizabeth remembers</h2>
 <p>While Elizabeth was recovering from surgery, Isabelle’s night nurse brought supplies and helped her learn to pump. That same nurse called us in for Isabelle’s first bath. Elizabeth was grateful for the chance to do ordinary things for her daughter.</p>
-<p>After Isabelle died, a childhood friend who had lost a baby came over with a Hope Box. Elizabeth remembers the comfort of a Bible, a handwritten note and a friend who understood how lonely it could be to come home without your baby.</p>
+<p>After we came home without Isabelle, a childhood friend who had lost a baby came over with a Hope Box. Elizabeth remembers the comfort of a Bible, a handwritten note and a friend who understood how lonely it could be to come home without your baby.</p>
 <h2>When someone asks what you need</h2>
 <p>It’s okay to ask for company, help making a call or time alone. You can change your mind when the day comes.</p>
 <blockquote>Would you come with me to my follow-up appointment? I’d like someone to sit with me while I wait and help me remember what I wanted to ask.</blockquote>

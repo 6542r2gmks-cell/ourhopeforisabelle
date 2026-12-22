@@ -8,7 +8,7 @@ books = [
     ('Ours','Eric Schumacher','1784989045','For a father grieving miscarriage','A father writes to other men about losing a baby and finding comfort in Scripture. A friend might offer to read it alongside you.'),
     ('Holding On to Hope','Nancy Guthrie','1414312962','When you have questions for God','Guthrie draws on the book of Job and her experience of loss. A place to begin if you want to bring hard questions to God.'),
     ('Bright Hope','Erin Cushman','B08GDKGHCR','When you can manage only a few minutes','Twenty-eight devotions for grief, drawing on the gospel, hymns and poetry. This was one of the books in the Hope Box a friend brought Elizabeth.'),
-    ('Safe in the Arms of God','John MacArthur','0785263438','When you wonder about eternity','A Christian pastor’s reading of Scripture about what happens when a child dies. Consider reading it with a pastor you trust.'),
+    ('Safe in the Arms of God','John MacArthur','0785263438','When you wonder about eternity','A Christian pastor’s reading of Scripture about the hope of heaven after the loss of a child. Consider reading it with a pastor you trust.'),
 ]
 
 def amazon(index):
@@ -49,7 +49,7 @@ def add_ministry(pages,guide):
 ''','prayer parent-support alongside')
     guide('pregnancy-after-loss','Another pregnancy','Thinking about pregnancy after losing a baby','You can miss one child and hope for another. You can also be unsure whether you want to try again. No one else gets to set that timetable for you.','''
 <h2>What if we feel ready at different times?</h2>
-<p>After Isabelle died, we had questions that were hard to say out loud. What if we couldn’t conceive again? What if we lost another baby? Elizabeth wanted to know how Taylor felt before making plans. We needed time to talk and pray together. Your answer can be different from ours.</p>
+<p>As we grieved for Isabelle, we had questions that were hard to say out loud. What if we couldn’t conceive again? What if we lost another baby? Elizabeth wanted to know how Taylor felt before making plans. We needed time to talk and pray together. Your answer can be different from ours.</p>
 <blockquote>What do you find yourself hoping for? What are you afraid might happen again? Could we pray about it and come back to this on Saturday?</blockquote>
 <h2>Before the next appointment</h2>
 <p>Ask your clinician about your recovery and whether it would help to review the previous diagnosis with a genetic counselor. If you’re pregnant again, ask how results will be shared, who can come with you and whom to call with concerns.</p>
@@ -84,7 +84,7 @@ def add_ministry(pages,guide):
 <p>There were evenings when Elizabeth could feel Isabelle kicking while our dachshund, Hank, curled up against her belly. We took her to the beach, played her music and brought her along to a family wedding.</p>
 <p>We got to help with her first bath. Isabelle did <em>not</em> enjoy being wet and cold. We remember her long, lean legs, her feet and those impossibly tiny fingernails.</p>
 <details><summary>Our goodbye to Isabelle and the days afterward</summary>
-<p>Isabelle had trisomy 18. She died on her fourth day. We held her in a soft white blanket embroidered with her name. We kissed her and sang “Jesus Loves Me,” changing the words to “Jesus loves you.”</p>
+<p>Isabelle had trisomy 18. On her fourth day with us, we said goodbye to our little girl. We held her in a soft white blanket embroidered with her name. We kissed her and sang “Jesus Loves Me,” changing the words to “Jesus loves you.”</p>
 <p>After we came home, a friend who had lost a baby brought Elizabeth a Hope Box. Later, with help from others, we raised enough for about sixty boxes for other mothers. We could do something together out of our love for Isabelle.</p>
 <p>If you’ve lost your baby, <a href="grief.html">we’ve set aside a place for you here</a>.</p></details>
 <h2>Why we’re here</h2>

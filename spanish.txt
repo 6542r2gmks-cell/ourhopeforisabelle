@@ -123,17 +123,17 @@ Isabelle estaba en cuidados intensivos neonatales y Elizabeth seguía en recuper
 #Detalles que nos encanta recordar
 Pudimos ayudar a darle su primer baño. A Isabelle no le gustó nada estar mojada y tener frío. Recordamos sus piernas largas y delgaditas, sus pies y esas uñas tan pequeñitas.
 #Nuestra despedida
-Isabelle tenía trisomía 18. Murió en su cuarto día de vida. La abrazamos envuelta en una cobijita blanca con su nombre bordado. La besamos y le cantamos «Cristo me ama», cambiando la letra para decirle «Cristo te ama».
+Isabelle tenía trisomía 18. En su cuarto día de vida nos despedimos de nuestra niña. La abrazamos envuelta en una cobijita blanca con su nombre bordado. La besamos y le cantamos «Cristo me ama», cambiando la letra para decirle «Cristo te ama».
 Al volver a casa, una amiga que también había perdido a su bebé le trajo a Elizabeth una cajita de esperanza, una Hope Box. Con el tiempo y la ayuda de otros, reunimos lo suficiente para unas sesenta cajas para otras mamás.
 #Por qué estamos aquí
 Queríamos que alguien aprendiera el nombre de nuestra hija, tomara en serio nuestras preguntas y se alegrara con nosotros de tenerla aquí. Creemos que Jesucristo conoce y ama a tu bebé. Cada familia vivirá su propia experiencia.
-@grief|Cuando muere tu bebé
-Sentimos mucho la muerte de tu bebé. Quizá hoy necesites ayuda con una decisión. Quizá solo quieras que alguien se siente contigo y diga el nombre de tu hijo.
+@grief|El duelo por la pérdida de tu bebé
+Sentimos mucho tu pérdida. Quizá hoy necesites ayuda con una decisión. Quizá solo quieras que alguien se siente contigo y diga el nombre de tu hijo.
 [Por dónde empezar estos primeros días](first-days.html) · [Hablar con alguien](support.html)
 #¿Qué se te hace más difícil hoy?
 [Recuperarme del parto](mothers.html) · [Vivir el duelo como papá](fathers.html) · [Acompañarnos en pareja](couples.html)
 [Volver al trabajo](work.html) · [Recordar a mi bebé](remembering.html) · [Orar cuando no tengo palabras](faith.html)
-@first-days|Los primeros días después de la muerte de tu bebé
+@first-days|Los primeros días después de perder a tu bebé
 Si hoy solo puedes hacer una cosa, pídele a alguien de confianza que se quede contigo o se encargue de la próxima llamada.
 #Si sigues en el hospital
 Pregunta quién puede sentarse contigo antes de que te vayas. Puede ser alguien de trabajo social, un capellán o la persona que acompaña a las familias en duelo.
@@ -151,7 +151,7 @@ Puedes empezar preguntando si hay alguien que hable español y si puedes escucha
 Quizá los demás ya hayan vuelto a su rutina y tú sigas recuperándote. Tú también necesitas que te cuiden.
 Mientras Elizabeth se recuperaba de la cirugía, la enfermera de noche de Isabelle le llevó lo necesario y le enseñó a extraerse leche. Esa misma enfermera nos llamó para el primer baño de Isabelle. Elizabeth agradeció poder hacer esas cosas cotidianas por su hija.
 #Pedir ayuda
->Mi bebé murió y sigo recuperándome del parto. Necesito hablar con alguien sobre la leche, el dolor y mi próxima consulta. ¿Me pueden ayudar hoy?
+>Perdí a mi bebé y sigo recuperándome del parto. Necesito hablar con alguien sobre la leche, el dolor y mi próxima consulta. ¿Me pueden ayudar hoy?
 Pídele al equipo que te explique qué síntomas requieren atención urgente. Si quieres, alguien de confianza puede acompañarte a la cita.
 @fathers|El duelo de un papá
 Tal vez todos te pregunten cómo está tu pareja y a nadie se le ocurra preguntarte cómo estás tú. Tú también perdiste a tu bebé.
@@ -187,12 +187,12 @@ Para Taylor, algunos de los momentos más difíciles llegaban en el auto, entre 
 Pregunta a tu supervisor o a recursos humanos con quién puedes hablar de horarios, citas y un espacio tranquilo durante el día.
 @what-to-say|Qué decirle a alguien que perdió a su bebé
 Un mensaje corto puede darle espacio a la familia para responder cuando pueda. Si los papás usan el nombre de su bebé, puedes usarlo tú también.
->Siento mucho que haya muerto tu bebé. Estoy pensando en ustedes. No hace falta que me contestes.
+>Siento mucho la pérdida de tu bebé. Estoy pensando en ustedes. No hace falta que me contestes.
 >Hoy me acordé de tu bebé. Si te apetece contarme algo de esos días, me encantaría escucharte.
 Evita explicar por qué pasó o decirles cómo deberían sentirse. Anota una fecha importante para la familia y vuelve a escribirles ese día.
 @pregnancy-after-loss|Pensar en otro embarazo después de una pérdida
 Puedes extrañar a un hijo y tener ilusión por otro. También puedes tener dudas. Nadie más puede decidir cuándo estarán listos.
-Después de la muerte de Isabelle nos costaba decir en voz alta algunas preguntas. ¿Y si no podíamos volver a concebir? ¿Y si perdíamos a otro bebé? Elizabeth quería saber cómo se sentía Taylor antes de hacer planes. Necesitábamos tiempo para conversar y orar juntos.
+Después de despedirnos de Isabelle, nos costaba decir en voz alta algunas preguntas. ¿Y si no podíamos volver a concebir? ¿Y si perdíamos a otro bebé? Elizabeth quería saber cómo se sentía Taylor antes de hacer planes. Necesitábamos tiempo para conversar y orar juntos.
 Si quieres entender qué significa el diagnóstico anterior para otro embarazo, puedes llevar el informe a una consulta de genética y preguntar qué se sabe en tu caso.
 @book|Our Hope for Isabelle
 Escribimos este libro juntos. Cada uno cuenta cómo fue ser mamá o papá de Isabelle, cómo vivimos el duelo y por qué tenemos esperanza en Jesucristo.
