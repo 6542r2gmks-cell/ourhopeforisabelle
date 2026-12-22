@@ -50,22 +50,26 @@ def add_ministry(pages,guide):
     guide('pregnancy-after-loss','Another pregnancy','Thinking about pregnancy after losing a baby','You can miss one child and hope for another. You can also be unsure whether you want to try again. No one else gets to set that timetable for you.','''
 <h2>What if we feel ready at different times?</h2>
 <p>As we grieved for Isabelle, we had questions that were hard to say out loud. What if we couldn’t conceive again? What if we lost another baby? Elizabeth wanted to know how Taylor felt before making plans. We needed time to talk and pray together. Your answer can be different from ours.</p>
-<blockquote>What do you find yourself hoping for? What are you afraid might happen again? Could we pray about it and come back to this on Saturday?</blockquote>
+<blockquote>What do you find yourself hoping for? What are you afraid might happen again? What would you like me to pray for?</blockquote>
 <h2>Before the next appointment</h2>
 <p>Ask your clinician about your recovery and whether it would help to review the previous diagnosis with a genetic counselor. If you’re pregnant again, ask how results will be shared, who can come with you and whom to call with concerns.</p>
 <h2>When a familiar waiting room brings everything back</h2>
 <p>Choose one person who knows why this appointment is hard. Ask them to sit with you or be ready for a call afterward. You can love this baby and still say the name of the child you miss.</p>
-<blockquote>Father, you know the child I miss and the hopes I’m afraid to say aloud. Please stay close as I wait. Amen.</blockquote>
+<h2>Praying together when you’re ready at different times</h2>
+<p>During another pregnancy, Taylor was trying to figure out how to reassure Elizabeth in the ultrasound room. She was the one who smiled at him and reminded him that the Lord was in control. Taylor had been so concerned with being strong for his family that he needed that reminder himself.</p>
+<blockquote class="from-us">Write a prayer for you as a couple and for each spouse to gain the wisdom, discernment, and peace you need to take the next step together.</blockquote>
+<p class="fine"><cite>Our Hope for Isabelle</cite>, “Walking in Faith,” p. 87. One way to begin that exercise is below.</p>
+<blockquote>Father, you know how much we miss our child. You know what each of us longs for and what we’re afraid to tell each other. Give me the patience to listen to my spouse without trying to convince them to feel the way I do. Give us discernment as we consider another pregnancy. Help us trust you with the things we can’t settle tonight. In Jesus’ name, Amen.</blockquote>
 ''','couples remembering prayer')
     add('support','''<h2>What helped Elizabeth when she came home</h2>
 <p>One of Elizabeth’s childhood friends had lost a baby, too. She came over with a Hope Box. The Bible, handwritten note and other small gifts reminded her that another mother understood. If you’re supporting a family, ask whether they would welcome a Christian gift before arranging one.</p>
 <p><a href="https://hopemommies.org/hope-boxes">Hope Mommies · Send a Hope Box</a> · <a href="reading.html">Find Bright Hope and the other books</a></p>''')
-    add('work','''<h2>When work feels small beside what happened</h2>
-<p>When Taylor went back to work, things that used to feel urgent suddenly seemed small. Twice, behind a closed door with a mentor, he found himself in tears. One thing that helped was praying on his drive to work. Romans 12:15 reminds us that we can weep with each other.</p>
-<blockquote>Could you meet me before my first shift? I’d like to pray together, and then I could use some help deciding what needs my attention first.</blockquote>''')
-    add('fathers','''<h2>When everyone asks about your wife</h2>
-<p>People at work would ask Taylor how Elizabeth was doing. He appreciated that they cared about her. He was missing his daughter, too, and it hurt when the conversation ended there. If that sounds familiar, you can answer for yourself as well.</p>
-<blockquote>Thank you for thinking of her. I’ve had a hard week, too. Could we take a walk after church? I’d like to tell you about our baby.</blockquote>''')
+    add('work','''<h2>What happened on the drive to work</h2>
+<p class="tag">From Taylor, Isabelle’s dad</p>
+<p>At home I was concerned about Elizabeth. At work I had a job to do. That left me with the drive to and from work to process a lot of my own grief. Sometimes I listened to the Bible. Other times I prayed out loud, occasionally angry. There were also days I cried or listened to very loud rock music.</p>
+<p>I didn’t walk into a meeting with a mentor expecting to end up in tears. I also happen to have one of those faces where everybody can tell I’ve been crying for the next ten or fifteen minutes. Lucky me.</p>
+<p>Romans 12:15 tells us to weep with those who weep. At some point you may be the one doing the weeping. I found that using my commute to give everything to the Lord helped me worry a little less about who noticed my eyes were red when I walked in.</p>''')
+
     add('couples','''<h2>When one of you can pray and the other can’t</h2>
 <p>Ask before praying aloud. One of you might read Psalm 13 while the other simply listens. If your spouse wants quiet, try holding hands or making breakfast together. You can ask a pastor to pray for you both without sharing details.</p>
 <p><a href="pregnancy-after-loss.html">Talking about another pregnancy after loss</a></p>''')

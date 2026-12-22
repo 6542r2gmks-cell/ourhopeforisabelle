@@ -29,12 +29,16 @@ guide('fathers','I’m a dad','Grieving as a father after losing a baby','People
 <h2>When everyone calls you for updates</h2>
 <p>You might be the one returning calls, talking to the hospital or making arrangements. Handing off one job can give you a little time to be with your family.</p>
 <blockquote>Can you take the calls tonight? I want to be with my wife, and I’m having a hard time getting through the story again.</blockquote>
-<h2>When the house gets quiet</h2>
-<p>When we started putting together Hope Boxes for other families, it gave us something we could do together for Isabelle. Taylor helped assemble boxes and met other parents along the way. If you’d rather go for a walk with a friend or sit quietly together, that counts, too.</p>
-<h2>Ask someone to remember you, too</h2>
-<blockquote>I’m back at work, but I miss my baby. Could we get breakfast Saturday? I’d like to tell you a little about what happened.</blockquote>
+<h2>When a coworker asks about your wife</h2>
+<p class="tag">From Taylor, Isabelle’s dad</p>
+<p>I appreciated people asking how Elizabeth was doing. I was worried about her, too. It was frustrating at times when that was the extent of the conversation. What I eventually realized was that I could answer their question and share a little of what I was working through as well.</p>
+<blockquote>I appreciate you asking about her. I’m back at work, but it’s still challenging to balance everything. I worry about her when I’m here.</blockquote>
+<p>If that’s all you want to say, you can leave it there. When you get home, tell your wife who asked about her. She may have spent the entire day at home without hearing from any of those people.</p>
+<p><a href="work.html#first-week">What helped me when I went back to work and Elizabeth was still at home</a></p>
+<h2>Something we could do together</h2>
+<p>Elizabeth got involved with Hope Mommies. I helped put together Hope Boxes, met other parents and got to watch my wife’s ministry grow. I thought I was supporting Elizabeth. I benefited from it as well.</p>
 <p><a href="https://postpartum.net/group/dads-in-loss-support-group/">Dads in Loss at Postpartum Support International</a> offers a free virtual peer group for fathers after pregnancy or infant loss. Check the group page for the next meeting and registration.</p>
-''','couples work support')
+''','couples support')
 guide('couples','We grieve differently','How can we grieve together when we grieve differently?','One of you may want to talk about your baby at bedtime. The other may have spent all day trying to get through that conversation. Start by asking what each of you can manage tonight.','''
 <h2>What helped us understand each other</h2>
 <p>When Elizabeth came home from volunteering at a pregnancy resource center, Taylor tried to listen first. Some days she wanted to tell him how she had seen God use Isabelle’s life. Other days the work had been hard and she needed comfort. The same question could open either conversation. “What was it like for you today?”</p>
@@ -74,16 +78,22 @@ guide('faith','I’m looking for words to pray','Christian prayers after the los
 <p>In Psalm 6, David asks how long and describes a bed soaked with tears. By the end of that same prayer he is sure the Lord has heard his weeping. If all you can say today is “How long?” you can start there.</p>
 <p>If you’re sitting with a grieving parent, ask before reading aloud. Use their baby’s name if they’d like you to. Stay with them when the prayer ends.</p>
 ''','couples what-to-say support')
-guide('work','I’m going back to work','Returning to work after pregnancy or infant loss','You can decide how much your coworkers hear and who tells them. A short note to your manager can spare you from telling the story over and over.','''
-<h2>The drive home</h2>
-<p>Some of Taylor’s hardest moments came in the car between home and work. Sometimes he listened to the Bible. Sometimes he prayed out loud, angry. Other days there were tears or very loud rock music. Often he just wanted a coworker to understand where he was that day.</p>
-<p>If the drive home is when it all catches up with you, you might ask a friend to call once you’re home. It can help to have someone who already knows your baby’s name.</p>
+guide('work','I’m going back to work','Returning to work after pregnancy or infant loss','That first week back can be the hardest. You may have made arrangements for everything at work and still wonder how things are going at home.','''
+<h2 id="first-week">When your wife is still at home</h2>
+<p class="tag">From Taylor, Isabelle’s dad</p>
+<p>I had been given several weeks off work after Isabelle passed away. I had spent so much of that time with Elizabeth that I hadn’t anticipated how much I would worry about her when I went back to work.</p>
+<p>There were days I’d come home for lunch and find Elizabeth crying on the couch. Thirty minutes later I had to turn around and go back to work. I felt guilty leaving her there.</p>
+<p>My suggestion is to have two conversations before you go back. First, ask your wife what she would like you to do. Would she like you to come home for lunch, call her or see if a friend could swing by the house? Ask her who she’d be comfortable having over.</p>
+<p>Then talk to your boss about what you can work out that first week.</p>
+<blockquote>My wife’s still at home, and I’m concerned about her. Can we work out a time for me to check in with her over lunch this week?</blockquote>
+<p>If you can’t get away and she’d like company, call that friend yourself and work out a time. Being able to call on family and friends didn’t take away the guilt I felt leaving. It helped to know Elizabeth had someone there with her.</p>
+<p class="fine">More of Taylor’s experience in <cite>Our Hope for Isabelle</cite>, pp. 63 and 73–74.</p>
 <h2>Before your first day back</h2>
 <blockquote>Would you let the team know our baby passed away? Please thank them for their kindness. Please keep the medical details private. I’d prefer people to say hello as usual and let me bring it up.</blockquote>
 <p>If you’d prefer no announcement, say that instead. Ask your manager or HR contact about available leave, flexibility, private space or employee counseling. You can ask for a written summary and decide what to pursue later.</p>
 <h2>When someone asks about the baby</h2>
 <blockquote>Thank you for asking. Our baby passed away. I can’t talk about it here, but I’m grateful you remembered.</blockquote>
-<p>If you want to talk, you could invite one coworker to lunch and bring a picture or a story. You’re allowed to want something different the next day.</p>
+<p>Some days a short answer was enough. On others, Taylor found it helpful to let a coworker know how he was doing and thank them for taking the time to ask.</p>
 <h2>Plan a check-in</h2>
 <p>Pick a person you can text if a conversation catches you off guard. Agree on a time to revisit your workload with your supervisor. If you feel unable to do a task safely, pause and ask for help or coverage.</p>
 ''','fathers couples support')
