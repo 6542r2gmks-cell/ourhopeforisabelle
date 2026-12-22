@@ -20,6 +20,7 @@ Lleva el informe y elige dos o tres preguntas. Si quieres, pídele a alguien que
 -¿Fue una prueba de detección o una prueba diagnóstica? ¿Qué aclararía otra prueba? ¿Cuándo se haría y qué riesgos tendría?
 -¿Qué nos dice el ultrasonido sobre el corazón, el crecimiento y los demás órganos de nuestro bebé? ¿Qué falta por saber?
 #Antes de salir
+-¿Podemos llevarnos una foto, un video corto o una grabación de los latidos de nuestro bebé?
 -¿Qué opciones tenemos ahora? ¿Qué puede esperar?
 -¿Podemos hablar con especialistas en genética, medicina materno-fetal o neonatología?
 -¿Quién coordinará la siguiente cita y enviará los informes?
@@ -84,12 +85,22 @@ Estos enlaces están en inglés. Pregunta por la disponibilidad de apoyo en espa
 @celebrating|La alegría de esperar a tu bebé
 Cuando recordamos el embarazo de Isabelle, muchas veces nos viene a la mente Hank, nuestro perrito salchicha. Se acurrucaba en el sofá junto a la barriga de Elizabeth y ella sentía las pataditas de Isabelle. Le leíamos, le poníamos música y la llevamos a la playa.
 Creemos que Dios ya conocía y amaba a nuestra hija mucho antes de que eligiéramos su nombre. Escuchar las palabras «trisomía 18» no cambió eso.
+#Unos segundos que puedes volver a escuchar
+El día que nació Isabelle, Elizabeth grabó un video de la familia cantándole «Cumpleaños feliz». En una foto puedes ver quién estaba allí. En el video también puedes escuchar sus voces.
+Si quieres guardar el sonido de los latidos de tu bebé, pregunta al equipo del ultrasonido qué pueden compartir contigo o qué te permiten grabar. En casa pueden grabar una nota de voz contando lo que vieron o un video de alguien leyéndole a su bebé.
+En el hospital puedes pedirle a alguien de confianza que tome una foto o un video para que tú también salgas. Pregunta primero al personal y a las personas que saldrán en la imagen. Guarda una copia privada del original. También está bien dejar el teléfono a un lado y disfrutar de tu bebé.
 #Una reunión llena de esperanza
 Nuestros amigos nos organizaron una fiesta para celebrar la llegada de Isabelle. La llamamos «Gathering of Hope». Pedimos donativos para las organizaciones que nos habían ayudado. Uno de los regalos de ese día fue tener tiempo para hablar de nuestra niña.
 Tal vez prefieras invitar a una sola persona a casa. También puedes dejar los planes para después.
 @expecting-together|¿Cómo nos acompañamos mientras esperamos?
 Cuando llamó la enfermera, Elizabeth estaba en el trabajo. Taylor todavía no entendía qué significaba la trisomía 18. Lo que sí sabía era que quería estar con Elizabeth. Salió del trabajo para ir a verla.
 Al llegar a casa, Taylor se puso a buscar todos los estudios que pudo encontrar sobre la prueba. Hoy les diría a otros papás que primero se den tiempo para estar con su pareja. Los estudios seguirán ahí en unas horas.
+#Cada ultrasonido era tiempo en familia
+De Taylor, papá de Isabelle
+Mi consejo para otro papá es que acompañes a tu esposa a cada ultrasonido que puedas. Para mí era muy importante cuando Elizabeth estaba embarazada de Isabelle y lo sigo sintiendo así.
+Quería estar al lado de Elizabeth y ayudarla a recordar lo que nos decía el médico. Hoy recuerdo la primera vez que vi a nuestra niña, ese pequeño movimiento en la pantalla y el sonido de los latidos de su corazón. Estábamos los tres juntos.
+Si alguna vez no puedes ir, cuando vuelvan a estar juntos, además de preguntarle qué dijo el médico, podrías preguntarle «¿Qué viste hacer hoy a nuestro bebé?».
+[Ideas para guardar los latidos de tu bebé en una grabación y otros recuerdos](celebrating.html)
 #Para el papá que quiere hacer algo
 Quizás quieras leer todos los estudios esta noche y tu pareja necesite un rato de silencio. Pueden decidir juntos quién contestará el teléfono y cómo compartirán las noticias.
 >Cuando llamen, ¿quieres que escuchemos juntos? Puedo anotar las preguntas o simplemente quedarme aquí contigo.
@@ -155,6 +166,12 @@ Mientras Elizabeth se recuperaba de la cirugía, la enfermera de noche de Isabel
 Pídele al equipo que te explique qué síntomas requieren atención urgente. Si quieres, alguien de confianza puede acompañarte a la cita.
 @fathers|El duelo de un papá
 Tal vez todos te pregunten cómo está tu pareja y a nadie se le ocurra preguntarte cómo estás tú. Tú también perdiste a tu bebé.
+#Mi tatuaje con los latidos de Isabelle
+De Taylor, papá de Isabelle
+Me tatué la onda de sonido de los latidos de Isabelle. Con el tatuaje puedo reproducir la grabación y volver a escuchar el corazón de mi hija.
+Recuerdo cuando acompañaba a Elizabeth a los ultrasonidos. Vi ese pequeño movimiento en la pantalla y escuché por primera vez el corazón de Isabelle. Estábamos los tres juntos.
+Si quieres hablar de tu bebé, puedes empezar con un sonido, una foto o un recuerdo. No hace falta tener una grabación para contar lo que significó ese día para ti.
+#Cuando todos te llaman para pedir noticias
 >¿Puedes contestar las llamadas esta noche? Quiero estar con mi esposa y me cuesta mucho volver a contar lo que pasó.
 Si te resulta más fácil hablar mientras haces algo, invita a un amigo a caminar contigo. También puedes buscar a otro papá en [Dads in Loss (en inglés)](https://postpartum.net/group/dads-in-loss-support-group/).
 [Para los papás que esperan noticias durante el embarazo](expecting-together.html)
@@ -165,6 +182,9 @@ Cuando Elizabeth volvía de su voluntariado en un centro de apoyo al embarazo, T
 Hablen de qué les gustaría hacer en una fecha especial y dense permiso de cambiar de idea. Si les cuesta escucharse, pueden pedir ayuda a un consejero profesional con experiencia en duelo.
 @remembering|Recordar a tu bebé en las fechas especiales y en los días comunes
 Un cumpleaños, la fecha en que esperabas dar a luz o una canción en el auto pueden traerte muchos recuerdos. Puedes hacer planes para ese día y cambiarlos cuando llegue.
+#¿Qué recuerdas de ese día?
+Elizabeth grabó a la familia cantándole «Cumpleaños feliz» a Isabelle. Taylor puede volver a escuchar [los latidos de Isabelle gracias a su tatuaje](fathers.html). Cada uno tiene su manera de recordar a nuestra hija.
+Si le preguntas a alguien que estuvo contigo qué recuerda de ese día, tal vez te cuente un detalle que no conocías. Si quieres, escríbelo con sus propias palabras.
 #Algo sencillo
 Decir su nombre al orar, escribir un recuerdo o compartir un pastelito pueden ser formas de recordarlo. Si quieres que alguien más se acuerde contigo, puedes pedírselo.
 >Esta semana es una fecha especial para nosotros. Me encantaría que me contaras algo que recuerdes de nuestro bebé.

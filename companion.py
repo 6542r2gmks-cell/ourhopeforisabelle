@@ -18,6 +18,11 @@ def expand(pages,guide):
     guide('celebrating','During pregnancy','Celebrating your baby','When we think about expecting Isabelle, we often picture our little dachshund, Hank, on the couch with us.','''
 <p>Hank would curl up against Elizabeth’s belly. She still remembers those kicks and cuddles. We read to her, played music for her and took her to the beach. We still love telling people about those evenings with Hank.</p>
 <p>We believe God knew and loved our daughter long before we knew her name. Hearing the words “trisomy 18” didn’t change that. If you’ve been wondering whether it’s okay to feel excited about your baby while you’re still waiting for answers, it is.</p>
+<h2 id="recordings">A few seconds you can play again</h2>
+<p>On Isabelle’s birthday, Elizabeth took a video of our family singing “Happy Birthday” to her. A photograph can show you who was there. In a video, you can hear their voices, too.</p>
+<p>If you’d like a recording of your baby’s heartbeat, ask the ultrasound team what they can share or let you record. At home, you could make a voice note of the two of you talking about what you saw, or take a short video of someone reading to your baby.</p>
+<p>At the hospital, you can ask someone you trust to take a few pictures or a video so you can be in it, too. Check with the staff and anyone in the picture first. Keep a private copy of the original somewhere you can find it again.</p>
+<p>It’s also okay to put the phone down and enjoy your baby.</p>
 <h2>Isabelle’s baby shower</h2>
 <p>Our friends gave us a shower we called a Gathering of Hope. We asked for donations to organizations that had helped us. One of the gifts our friends gave us that day was time to talk about our little girl.</p>
 <h2>What would you enjoy sharing?</h2>
@@ -28,7 +33,7 @@ def expand(pages,guide):
     guide('appointment','Preparing for a visit','Questions for a trisomy 18 appointment','If there’s time for only one question, try “What do we know about our baby specifically, and what will you help us decide next?”','''
 <h2>Before you go</h2>
 <p>Bring your report, a pen and, if you’d like, someone to take notes. Choose two or three questions. Ask whether a genetic counselor, maternal-fetal medicine specialist or newborn specialist can join you.</p>
-<ul><li>Was this a screening or a diagnostic test? What would another test tell us, and what are its risks and timing?</li><li>What does the ultrasound tell you about our child’s heart, growth and other organs? What can’t it tell you?</li><li>What options do we have now, and which decisions can wait?</li><li>Who will coordinate the next visit and send the records? What symptoms should prompt a call, and to whom?</li></ul>
+<ul><li>Was this a screening or a diagnostic test? What would another test tell us, and what are its risks and timing?</li><li>What does the ultrasound tell you about our child’s heart, growth and other organs? What can’t it tell you?</li><li>Could we take home a picture, a short video or a recording of our baby’s heartbeat?</li><li>What options do we have now, and which decisions can wait?</li><li>Who will coordinate the next visit and send the records? What symptoms should prompt a call, and to whom?</li></ul>
 <p>If you’re feeling pressured to revisit a decision, <a href="carrying-to-term.html#heard">here are words you can use</a>.</p>
 <h2>When a recommendation feels too broad</h2>
 <blockquote>Can you help us understand how our child’s findings, the risks of the procedure and this hospital’s experience each shaped your recommendation?</blockquote>
@@ -87,7 +92,15 @@ def expand(pages,guide):
 <p>For local help, ask a hospital social worker, your insurer’s case manager or a trusted church contact for one specific introduction. A parent can share experiences. Take decisions about treatment to your child’s clinicians.</p>
 ''','celebrating appointment home-care')
     guide('expecting-together','For dads and partners','How do we support each other while we wait?','You can be excited to become a parent and scared about the next call. A partner who wants to read every study and one who needs a quiet evening can still be on the same team.','''
-<h2>What Taylor remembers</h2>
+<h2 id="ultrasounds">Every ultrasound was family time</h2>
+<p class="tag">From Taylor, Isabelle’s dad</p>
+<p>My advice to another dad is simple. Go with your wife to every ultrasound you can. I felt strongly about that when Elizabeth was pregnant with Isabelle, and I still do.</p>
+<p>I wanted to be there for Elizabeth and help remember what the doctor said. What I hold on to now is that first glimpse of our little girl, the flutter on the screen and the sound of her heartbeat. The three of us were together.</p>
+<blockquote class="from-us">I hold onto these memories firmly as quality family time.</blockquote>
+<p class="fine"><cite>Our Hope for Isabelle</cite>, “New Lives,” p. 7</p>
+<p>If you can’t be there, ask your wife what she’d like to share when you’re together again. Along with “What did the doctor say?” try asking, “What did you see our baby doing today?”</p>
+<p><a href="celebrating.html#recordings">Saving a heartbeat recording, a video or a few words about your day</a></p>
+<h2>When the call came</h2>
 <p>Elizabeth was at work when the nurse called. Taylor didn’t understand what trisomy 18 meant yet. He knew he wanted to get to Elizabeth, so he left work to meet her.</p>
 <p>Later, on a page full of test results, Taylor kept looking at a tiny pink symbol in the corner. He had just learned he was going to be a little girl’s dad.</p>
 <p>Once we got home, Taylor’s engineering mind went straight to work. He wanted every study he could find about the test. His advice to another dad is to give yourself time to sit with your spouse first. The papers would still be there in a few hours.</p>
