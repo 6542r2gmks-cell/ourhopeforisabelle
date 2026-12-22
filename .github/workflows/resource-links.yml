@@ -3,9 +3,11 @@ on:
   schedule:
     - cron: '23 13 * * 1'
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
-    paths: ['docs/**/*.html', 'resource_links.py', 'layout_check.py', 'docs/style.css', '.github/workflows/resource-links.yml']
+    paths: ['docs/**', '*.py', 'spanish.txt', 'AGENTS.md', 'guide-worker.mjs', '.github/workflows/resource-links.yml']
 permissions:
   contents: read
 concurrency:
@@ -24,5 +26,5 @@ jobs:
       - name: Check phone and desktop layouts
         run: python3 layout_check.py
       - name: Check public resource destinations
-        if: success() || failure()
+        if: (success() || failure()) && github.event_name != 'pull_request'
         run: python3 resource_links.py

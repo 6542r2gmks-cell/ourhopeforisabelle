@@ -1,23 +1,21 @@
 # Our Hope for Isabelle
 
-A free companion to the book by Elizabeth and Taylor Bloomquist. Keep the manuscript, private correspondence, credentials and identifiable reader information out of this public repository.
+Elizabeth and Taylor Bloomquist’s free Christian [family resource site](https://ourhopeforisabelle.com/) supports families facing trisomy 18, pregnancy decisions, birth planning, parenting and grief. [Guías en español](https://ourhopeforisabelle.com/es/).
 
-## Publishing
+**Start with [AGENTS.md](AGENTS.md)** for maintenance instructions, privacy requirements, technical setup and release checklist. Update it when a long-term decision changes. Keep the manuscript and private information out of this public repository.
 
-GitHub Pages serves main, /docs. The primary address is https://ourhopeforisabelle.com/ with www pointing to 6542r2gmks-cell.github.io. Enable HTTPS when GitHub provisions the certificate. Check both hosts and the sitemap before submitting.
+## Quick check
 
-## Maintaining the guides
+From the repository root with Python 3 and SITE_URL unset, run
 
-Edit build.py, companion.py or ministry.py and run python3 build.py followed by python3 check.py. Commit the source and regenerated docs directory together. No package dependencies. The pages work without scripts. The optional script copies example messages and opens the print dialog.
+```sh
+python3 build.py
+python3 check.py
+python3 layout_check.py
+```
 
-Review external resources quarterly, especially group eligibility, contact routes and hospital services. Keep medical questions with the care team. Check any new direct quotes against the published book. Do not add behavioral advertising or visitor forms.
+The last command needs Chrome or Chromium. Run `python3 resource_links.py` with network access to check outside destinations. Review changes to both source and generated files before publishing.
 
-## Discovery
-
-Verify the domain by DNS in Google Search Console. Submit https://ourhopeforisabelle.com/sitemap.xml and inspect the homepage, fathers, couples and trisomy-18 pages. Import the property into Bing Webmaster Tools and check the sitemap. Confirm public HTTPS responses and crawler access after DNS or proxy changes. The plain-text guide list is optional. Search engines and AI services decide when to crawl and cite content.
+GitHub Pages publishes the `docs` directory on `main`. Follow [workflow results](https://github.com/6542r2gmks-cell/ourhopeforisabelle/actions) for layout, resource links, deployment, IndexNow and live delivery. Review resources quarterly for eligibility and contact changes. Automated access errors alone are insufficient reason to remove a link.
 
 Copyright Elizabeth and Taylor Bloomquist. All rights reserved.
-
-## Resource monitoring
-
-[Family resource links](https://github.com/6542r2gmks-cell/ourhopeforisabelle/actions/workflows/resource-links.yml) runs Mondays at 13:23 UTC, after changes to published HTML or the checker on main, and on manual dispatch. Open a run summary for the source pages and destinations. Persistent failures turn the run red. Review warnings include blocked requests, domain changes and possible soft errors. Verify the service and eligibility on the provider site before editing links in the generator. No automatic removals. For local checks run python3 check.py followed by python3 resource_links.py.

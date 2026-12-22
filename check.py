@@ -125,3 +125,48 @@ for f in root.rglob('*.html'):
         assert not duplicates,(f,duplicates)
     assert '<spanaria-' not in html and '<spanclass' not in html
 print('Both languages checked for self-links and repeated navigation or content destinations')
+
+# Check both editions against the same visitor-facing commitments.
+for edition in (root,root/'es'):
+    home=(edition/'index.html').read_text().split('<main')[1].split('</main>')[0]
+    assert 'family.webp' in home and 'cover.' not in home, edition
+    for topic in ('trisomy-18','birth-plan','hospital','home-care','alongside','grief'):
+        assert f'href="{topic}.html"' in home, (edition,topic)
+    for slug in ('trisomy-18','carrying-to-term','expecting-together','birth-plan','home-care'):
+        main=(edition/(slug+'.html')).read_text().split('<main')[1].split('</main>')[0]
+        assert not re.search(r'href="(?:grief|first-days)\.html|cover\.(?:jpg|webp)',main),slug
+    for path in edition.glob('*.html'):
+        if path.stem=='404':
+            continue
+        text=path.read_text()
+        visible=text.split('<template')[0]
+        assert ('data-print=' in visible)==(path.stem in {'appointment','worksheet'}),path
+        if path.stem=='worksheet':
+            assert '<form' not in text.lower() and "connect-src 'none'" in text,path
+            assert 'cloudflareinsights' not in text and 'data-cf-beacon' not in text,path
+            scripts=re.findall(r'<script\b[^>]*>',text,re.I)
+            active=[tag for tag in scripts if 'type="application/ld+json"' not in tag]
+            assert len(active)==1 and re.fullmatch(r'<script defer src="(?:\.\./)?tools\.js\?v=[a-f0-9]+">',active[0]),path
+        else:
+            assert text.count('data-cf-beacon=')==1,path
+print('Family entry points, privacy and print controls checked')
+
+# Check the submitted snapshot without overwriting any local files.
+import os, shutil, subprocess, sys, tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    clean=Path(tmp)
+    generated=clean/'docs'
+    generated.mkdir()
+    for source in ('build.py','spanish.py','spanish.txt','companion.py','discovery.py','ministry.py'):
+        shutil.copy(source,clean)
+    for asset in ('style.css','tools.js'):
+        shutil.copy(root/asset,generated)
+    env=os.environ.copy()
+    env.pop('SITE_URL',None)
+    subprocess.run([sys.executable,'build.py'],cwd=clean,env=env,check=True)
+    expected={p.relative_to(generated) for p in generated.rglob('*') if p.is_file()} - {Path('style.css'),Path('tools.js')}
+    actual={p.relative_to(root) for pattern in ('**/*.html','guide-data/*','sitemap.xml','robots.txt','llms.txt')
+            for p in root.glob(pattern) if p.is_file()}
+    changed=[str(p) for p in sorted(expected&actual) if (generated/p).read_bytes()!=(root/p).read_bytes()]
+    assert expected==actual and not changed, ('Source and published files differ. Run python3 build.py and review stale files.',sorted(expected^actual),changed)
+print('Clean rebuild matches',len(expected),'published files')
