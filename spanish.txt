@@ -248,8 +248,8 @@ Traducción de Our Hope for Isabelle, página 87. Aquí tienen un ejemplo para e
 >Padre, tú sabes cuánto extrañamos a nuestro bebé. Conoces lo que cada uno anhela y lo que nos da miedo decirnos. Dame paciencia para escuchar sin intentar convencer a mi pareja de que sienta lo mismo que yo. Danos discernimiento al considerar otro embarazo. Ayúdanos a confiarte lo que no podemos resolver esta noche. En el nombre de Jesús, amén.
 @book|Our Hope for Isabelle
 Escribimos este libro juntos. Cada uno cuenta cómo fue ser mamá o papá de Isabelle, cómo vivimos el duelo y por qué tenemos esperanza en Jesucristo.
-El libro está en inglés. Las guías de este sitio son gratuitas y puedes usarlas sin comprarlo. Podemos recibir regalías por las ventas.
-[Ver en Amazon](https://books2read.com/u/3R0DDR?store=amazon&format=EBOOK) · [Otras librerías](https://books2read.com/b/OurHopeForIsabelle)
+Las guías de este sitio son gratuitas y puedes usarlas sin comprar el libro.
+[Otras librerías](https://books2read.com/b/OurHopeForIsabelle)
 [Reseña de Readers’ Favorite (en inglés)](https://readersfavorite.com/book-review/our-hope-for-isabelle)
 [Preguntas y pedidos al por mayor](contact.html)
 @reading|Libros cristianos para acompañarte en el duelo
@@ -270,3 +270,7 @@ Somos Elizabeth y Taylor, los papás de Isabelle. Si tienes alguna pregunta sobr
 #Escríbenos
 Si quieres compartir Our Hope for Isabelle con familias de tu iglesia, hospital o grupo de apoyo, cuéntanos cuántos ejemplares necesitas y para cuándo. Basta con una cantidad aproximada.
 Por favor, omite la información médica, los nombres de pacientes y los datos de pago. Este formulario es solo para consultas. No atendemos urgencias por este medio.
+
+@share|Comparte una guía
+Elige la guía que le serviría hoy a la familia. Puedes compartir el enlace directamente.
+Toca una tarjeta para abrir la guía. Para repartir las tarjetas, imprime esta página en papel tamaño carta y recorta los bordes. Elige English para imprimirlas en inglés.

@@ -3,6 +3,7 @@ import json,re
 from html import escape
 from pathlib import Path
 from ministry import books
+from cards import retailer,cards
 
 groups_es=['Al recibir la noticia','Durante el embarazo','Con tu hijo','Fe y comunidad','Después de una pérdida','Nuestra familia']
 fields=['El nombre de nuestro bebé y lo que queremos que sepan','Lo que nos importa durante el trabajo de parto y el nacimiento','Si nuestro bebé está estable, qué deseamos para la primera hora','Si necesita más ayuda, preguntas para el equipo','Bienestar, alimentación, abrazos, fotos, visitas u oración','Si nos separan, ¿quién recibirá las noticias y cómo?','¿Qué falta por decidir? ¿Quién dará seguimiento y cuándo?','Fecha, contacto del equipo y dónde se guarda el plan actualizado']
@@ -52,7 +53,7 @@ def publish(out,base,pages,groups,clinical,versioned,form_url):
         (out/file).write_text(current_page(english,path))
         head=original.split('<title>')[0].replace('lang="en"','lang="es"')
         desc=lines[0]
-        label=escape(title+' | Our Hope for Isabelle')
+        label=escape(('El libro' if key=='book' else title)+' | Our Hope for Isabelle')
         schema={'@context':'https://schema.org','@type':'WebPage','url':url,'inLanguage':'es','name':title,'description':desc,'isBasedOn':en}
         tools=f'<script defer src="../{versioned("tools.js")}"></script>' if 'tools.js?v=' in original else ''
         analytics=original.split('</footer>')[1]
@@ -63,12 +64,17 @@ def publish(out,base,pages,groups,clinical,versioned,form_url):
         else:
             if key=='resources':
                 body+=''.join('<section class="group"><h2>'+t+'</h2><ul>'+''.join('<li>'+links([k])+'</li>' for k in keys.split())+'</ul></section>' for t,(_,keys) in zip(groups_es,groups))
+            if key=='share':
+                body+=cards(True)+'<section class="screen"><h2>Para el boletín de la iglesia</h2><p>Elizabeth y Taylor Bloomquist, los padres de Isabelle, ofrecen guías cristianas gratuitas en español e inglés sobre la trisomía 18, la preparación para el parto y el duelo por la pérdida de un bebé. Visita ourhopeforisabelle.com/es/.</p></section>'
             if key=='reading':
                 for title0,author,target,*_ in books:
+                    if title0==books[0][0]:
+                        body+='<h2>Our Hope for Isabelle</h2>'+retailer(True)
+                        continue
                     dest=target if target.startswith('https:') else 'https://www.amazon.com/dp/'+target
                     body+=f'<p><a href="{escape(dest)}" lang="en">{escape(title0)}</a> · {escape(author)}</p>'
             if key=='book':
-                body='<img class="cover" src="../cover.webp" alt="Portada original de Our Hope for Isabelle">'+body
+                body='<img class="cover" src="../cover.webp" alt="Portada original de Our Hope for Isabelle">'+retailer(True)+body
             if key=='contact':
                 body=f'<section class="sheet">{body}<p><a class="btn" href="{form_url}">Abrir el formulario de Google</a></p><p class="fine">Google Forms guarda tu mensaje y tu correo para que podamos responderte. Puedes escribirnos en español o en inglés.</p></section>'
             if key=='worksheet':

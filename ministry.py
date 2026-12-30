@@ -2,6 +2,8 @@
 from html import escape
 from urllib.parse import quote_plus
 
+paperback='https://www.amazon.com/dp/B0BWX67RC5?tag=fuelingcurios-20'
+
 books = [
     ('Our Hope for Isabelle','Elizabeth and Taylor Bloomquist','https://books2read.com/u/3R0DDR?store=amazon&format=EBOOK','For parents reading together','We each wrote about what it was like to be Isabelle’s parent. If the hospital chapters feel too close, begin with Chapter Five and ask each other what kind of support would help this week.'),
     ('Held','Abbey Wedgeworth','1784984779','After a miscarriage','Thirty-one short biblical reflections for someone grieving a miscarriage. Try one at a time. You can stay with the same reading for as long as you need.'),
@@ -12,12 +14,14 @@ books = [
 ]
 
 def amazon(index):
+    if index==0:
+        from cards import retailer
+        return retailer()
     title,author,identifier,*_=books[index]
     link=identifier if identifier.startswith('https://') else 'https://www.amazon.com/dp/'+identifier
-    search='https://www.amazon.com/s?k='+quote_plus(title+' '+('Bloomquist' if index==0 else author))
-    label='Amazon Kindle via Books2Read' if index==0 else 'View on Amazon'
-    disclosure='<p class="fine">We wrote this book and may receive royalties from purchases.</p>' if index==0 else ''
-    return disclosure+f'<div class="retail"><a class="btn" href="{escape(link)}" aria-label="{label} for {title}">{label}</a><a href="{search}" aria-label="Search Amazon for {title} by {author}">Search Amazon by title</a></div>'
+    search='https://www.amazon.com/s?k='+quote_plus(title+' '+author)
+    label='View on Amazon'
+    return f'<div class="retail"><a class="btn" href="{escape(link)}" aria-label="{label} for {title}">{label}</a><a href="{search}" aria-label="Search Amazon for {title} by {author}">Search Amazon by title</a></div>'
 
 def add_ministry(pages,guide):
     def add(key,body):
