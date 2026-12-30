@@ -2,7 +2,7 @@ name: IndexNow
 on:
   push:
     branches: [main]
-    paths: ['docs/**', '.github/workflows/indexnow.yml']
+    paths: ['docs/**', 'indexnow.py', '.github/workflows/indexnow.yml']
   workflow_dispatch:
     inputs:
       previous:
@@ -12,6 +12,9 @@ permissions:
   contents: read
 jobs:
   notify:
+    concurrency:
+      group: isabelle-indexnow-production
+      cancel-in-progress: false
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
