@@ -22,12 +22,23 @@ def changed(old, current, paths):
     return sorted((old.keys() ^ current.keys()) |
                   {url for url, name in current.items() if 'docs/' + name in paths})
 
+# Cloudflare Search for Agents inserts this exact block at the canonical link.
+# Accept at most one block, only in HTML. No other delivery differences pass.
+EDGE_SEARCH = b'<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://ourhopeforisabelle.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">'
+
+def matches_delivery(actual, expected):
+    if actual == expected:
+        return True
+    if not expected.startswith(b'<!doctype html>') or actual.count(EDGE_SEARCH) != 1:
+        return False
+    return actual.replace(EDGE_SEARCH, b'', 1) == expected
+
 def published(url, expected):
     try:
         with urlopen(Request(url, headers={'Cache-Control':'no-cache','User-Agent':'Isabelle-Publication-Check/1.0 (+https://ourhopeforisabelle.com/about.html)'}), timeout=12) as response:
             if expected is None:
                 return response.url != url
-            return response.url == url and response.status == 200 and response.read() == expected
+            return response.url == url and response.status == 200 and matches_delivery(response.read(), expected)
     except HTTPError as err:
         return expected is None and err.code in (404, 410)
     except (URLError, TimeoutError):
@@ -40,6 +51,12 @@ def main():
     old = urls(subprocess.check_output(['git','show',before+':docs/sitemap.xml']))
     current = urls((DOCS/'sitemap.xml').read_bytes())
     paths = subprocess.check_output(['git','diff','--name-only',before,'HEAD','--','docs']).decode().splitlines()
+    # Recheck the latest content release when only the publication checker changes.
+    if not paths and os.environ.get('GITHUB_EVENT_NAME') == 'push':
+        release = subprocess.check_output(['git','log','--first-parent','-1','--format=%H','--','docs']).decode().strip()
+        parent = release + '^'
+        old = urls(subprocess.check_output(['git','show',parent+':docs/sitemap.xml']))
+        paths = subprocess.check_output(['git','diff','--name-only',parent,release,'--','docs']).decode().splitlines()
     changes = changed(old,current,paths)
     if not changes:
         print('No changed pages')
