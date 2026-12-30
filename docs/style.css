@@ -84,3 +84,19 @@ header nav [aria-current="page"]{color:var(--ink);font-weight:700}
 header span.brand{display:flex}
 blockquote.from-us+blockquote.from-us,.faith blockquote+blockquote{margin-top:-1em;padding-top:0}
 .contact .sheet{background:#eff8fb;border:1px solid #c6dfe9;border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin:1.5rem 0}.contact .sheet h2{margin-top:0}.contact .sheet .btn{white-space:normal;max-width:100%;text-align:center}
+.referrals{display:grid;gap:1rem}
+.referral{display:flex;align-items:center;gap:1rem;border:1px dashed #7ea6b8;padding:1rem;text-decoration:none;color:var(--ink);break-inside:avoid}
+.referral img{width:clamp(84px,20vw,112px);height:auto;flex:none}
+.referral span{min-width:0;font-size:1rem;line-height:1.4}
+.referral small,.referral strong{display:block;overflow-wrap:anywhere}
+.referral strong{font: bold 1.25rem Georgia,serif;color:var(--link);margin:.3rem 0}
+.referral small{font-size:.78rem}
+@media screen and (max-width:480px){.referral{padding:.6rem;gap:.5rem}.referral small:last-child{display:none}}
+@media print{
+body:has(.share) :is(header,footer,.share> :not(.referrals)){display:none}
+article.share{width:100%;max-width:none}
+.referrals{gap:0;grid-template-columns:1fr 1fr}
+.referral{padding:.09in;display:block;text-align:center;height:2.92in;box-sizing:border-box}
+.referral span{font-size:10pt}.referral strong{font-size:13pt}.referral small{font-size:8pt}
+.referral img{width:1.12in;margin:0 auto}
+}

@@ -154,13 +154,17 @@ guide('contact','Contact us','Questions and bulk orders','We’re Elizabeth and 
 <p><a class="btn" href="{form_url}">Open our Google Form</a></p>
 <p class="fine">Google Forms stores your message and reply email so we can respond. You can write in English or Spanish.</p></section>
 ''','')
+from cards import cards as referral_cards
+guide('share','Share a guide','A guide to give a family','If you’re wondering what to send a friend, pick the guide that fits today. You can share just that link.', '''
+<p class="screen">Tap a card to open the guide. To hand out cards, print this page on letter paper and cut along the borders. Choose Español above for cards in Spanish.</p>
+'''+referral_cards()+'''<section class="screen"><h2>For a church bulletin or resource list</h2><p>Elizabeth and Taylor Bloomquist, Isabelle’s parents, share free Christian guides in English and Spanish for families facing a trisomy 18 diagnosis, planning for birth or grieving the loss of a baby. Visit ourhopeforisabelle.com.</p></section>''','contact')
 groups=[
 ('Hearing the news','trisomy-18 appointment research'),
 ('During pregnancy','carrying-to-term celebrating birth-plan worksheet'),
 ('With your child','hospital home-care parent-support'),
 ('Christian faith and community','hope prayer alongside expecting-together'),
 ('After a loss','grief first-days support mothers fathers couples remembering faith work what-to-say pregnancy-after-loss reading'),
-('Our family','isabelle book contact')]
+('Our family','isabelle book contact share')]
 def cards(slugs):
     return '<div class="grid">'+''.join(f'<a class="tile" href="{s}.html"><span aria-hidden="true">→</span><b>{pages[s][0]}</b><small>{pages[s][1]}</small></a>' for s in slugs)+'</div>'
 aliases={'carrying-to-term':'pressure terminate termination continuing pregnancy carrying to term advocate second opinion specialists life limiting','mothers':'mother mom mum postpartum recovery birth losing baby Hope Mommies','expecting-together':'dad father husband during pregnancy partner ultrasound ultrasounds sonogram family time heartbeat','isabelle':'Elizabeth Taylor Bloomquist parents family birthday about us','hospital':'NICU neonatal intensive care nurse holding baby','fathers':'dad dads men father husband support skinmotion soundwave sound wave motion tattoo heartbeat recording','celebrating':'videos photos recordings heartbeat ultrasound keepsakes memories','remembering':'heartbeat tattoo video memories recording','couples':'marriage wife husband spouse partner','hope':'Christian faith Jesus Scripture gospel afraid God anger eternity Bible','pregnancy-after-loss':'trying again expectant rainbow baby pregnant fear','parent-support':'SOFT Abel Speaks Hope for Trisomy 13 and 18 mentor Texas family Spanish','birth-plan':'Carrying To Term SOFT workbook delivery PDF','support':'Share Hope Mommies MEND M.E.N.D. NICU Helping Hands Angel Gown GriefShare Cooper Project Comfort Cub Joyful Mourning The Morning Now I Lay Me Down to Sleep photography remembrance grief groups PSI Dads in Loss','research':'data studies AAP Pediatrics SOFT surgery registry full partial mosaic outcomes','trisomy-18':'Edwards syndrome chromosome screening NIPT genetic diagnosis prenatal','appointment':'ultrasound doctor consultation second opinion','home-care':'discharge children home school living caregiver','reading':'Holding On to Hope Nancy Guthrie Safe in the Arms of God John MacArthur Ours Eric Schumacher Bright Hope Erin Cushman Held Abbey Wedgeworth books Amazon miscarriage','book':'editorial reviews Elizabeth Taylor Bloomquist'}
@@ -240,7 +244,7 @@ def render(slug,title,desc,main):
     title,desc=escape(title),escape(desc)
     (out/path).write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="{policy}">\n<title>{title}</title><meta name="description" content="{desc}">
+<meta http-equiv="Content-Security-Policy" content="{policy}">\n<meta name="twitter:card" content="summary_large_image"><title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="text/markdown" href="{base}ai/guides/{slug or 'index'}">
 <link rel="api-catalog" type="application/linkset+json" href="{base}.well-known/api-catalog">

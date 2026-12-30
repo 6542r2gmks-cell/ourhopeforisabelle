@@ -5,6 +5,12 @@ from urllib.parse import urlsplit
 root=Path('docs')
 urls=[el.text for el in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
 titles=set()
+for folder in (root, root/'es'):
+    for name in ('reading','book'):
+        page=(folder/(name+'.html')).read_text()
+        assert 'rel="sponsored" href="https://www.amazon.com/dp/B0BWX67RC5?tag=fuelingcurios-20"' in page
+        assert 'Our Hope for Isabelle | Our Hope for Isabelle' not in page
+    assert (folder/'share.html').read_text().count('class="referral"')==6
 for f in root.glob('*.html'):
     if f.name=='404.html':continue
     t=f.read_text().split('<template')[0]
@@ -27,7 +33,7 @@ for f in root.glob('*.html'):
         if dest.is_dir():dest=dest/'index.html'
         assert dest.is_file(),dest
         if u.fragment:assert f'id="{u.fragment}"' in dest.read_text()
-assert len(titles)==32
+assert len(titles)==33
 for path in (root/'es').glob('*.html'):
     html=path.read_text()
     assert '](' not in html, path
@@ -51,23 +57,23 @@ for path in (root/'es').glob('*.html'):
     if path.stem=='worksheet':
         assert html.count('<textarea')==8 and 'cloudflareinsights' not in html and "connect-src 'none'" in html
 assert not urls
-print('64 unique pages, links, fragments, structured data and sitemap checked')
+print('66 unique pages, links, fragments, structured data and sitemap checked')
 js=(root/'tools.js').read_text()
 assert not re.search(r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage',js)
 assert '<form' not in (root/'worksheet.html').read_text()
 assert (root/'worksheet.html').read_text().count('<textarea')==8
-assert (root/'resources.html').read_text().count('class="entry"')==29
+assert (root/'resources.html').read_text().count('class="entry"')==30
 assert 'first-days.html' not in (root/'trisomy-18.html').read_text()
 assert (root/'cover.jpg').read_bytes()[:2]==bytes.fromhex("ffd8")
 assert (root/'CNAME').read_text().strip()=='ourhopeforisabelle.com'
 shelf=(root/'reading.html').read_text()
-assert shelf.count('class="volume"')==6 and shelf.count('www.amazon.com/s?k=')==6
-assert shelf.count('href="https://www.amazon.com/dp/')==5 and 'store=amazon&amp;format=EBOOK' in shelf
+assert shelf.count('class="volume"')==6 and shelf.count('www.amazon.com/s?k=')==5
+assert shelf.count('href="https://www.amazon.com/dp/')==6 and 'store=amazon&amp;format=EBOOK' in shelf
 assert 'store=amazon&amp;format=EBOOK' in (root/'book.html').read_text()
 for page in root.glob('*.html'):
     if page.name!='404.html':
         assert page.stem=='hope' or 'href="hope.html"' in page.read_text()
-print('Six book destinations, six fallback searches and Christian navigation checked')
+print('Six book destinations, five fallback searches and Christian navigation checked')
 for page in root.glob('*.html'):
     if page.name not in ('404.html','book.html'):
         assert not re.search(r'In Chapter|On pages? [0-9]|class="passage"|In the book,|A moment from the book',page.read_text()), page
@@ -157,7 +163,7 @@ with tempfile.TemporaryDirectory() as tmp:
     clean=Path(tmp)
     generated=clean/'docs'
     generated.mkdir()
-    for source in ('build.py','spanish.py','spanish.txt','companion.py','discovery.py','ministry.py'):
+    for source in ('build.py','cards.py','spanish.py','spanish.txt','companion.py','discovery.py','ministry.py'):
         shutil.copy(source,clean)
     for asset in ('style.css','tools.js'):
         shutil.copy(root/asset,generated)
