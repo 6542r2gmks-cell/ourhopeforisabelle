@@ -44,16 +44,16 @@ def expand(pages,guide):
     guide('birth-plan','Planning for birth','How do we write a birth plan for a baby with trisomy 18?','Start with what you want the team to know about your baby. Then ask your clinicians to help describe what might happen during labor, after delivery and if the plan changes.','''
 <h2>Two places to start</h2>
 <p><a href="https://carryingtoterm.org/your-birth-plan/">Carrying To Term’s online birth plan</a> is the tool we used when we were expecting Isabelle. Fill it out at your pace, then save, download or print it. Some sections discuss difficult possibilities. You can leave questions for your team.</p>
-<p>Prefer paper? <a href="https://trisomy.org/wp-content/uploads/2024/11/Soft-Birth-Plan.pdf">Download SOFT’s birth plan (PDF)</a> or use its <a href="https://trisomy.org/expectant-parent/">English or Spanish parent guide</a>. Pick the format that’s easiest for you.</p>
+<p>Prefer paper? <a href="https://trisomy.org/wp-content/uploads/2024/11/Soft-Birth-Plan.pdf">Download SOFT’s birth plan (PDF)</a> or use its <a href="https://trisomy.org/expectant-parent/">English or Spanish parent guide</a>. SOFT also has <a href="https://trisomy.org/wp-content/uploads/2025/05/Updated_Soft-Birth-Plan_Spanish.pdf" lang="es">un plan de parto en español (PDF)</a>. Pick the format that’s easiest for you.</p>
 <h2>What if we aren’t ready to decide?</h2>
 <p>Bring a list of questions to a meeting with obstetrics and the newborn team. A written preference can change. Ask which decisions need medical orders and how your team will document them.</p>
 <blockquote>Please call our baby by name. We want to be part of decisions as you learn more. If we’re in separate rooms, please tell us who will keep each of us updated.</blockquote>
-<p><a class="btn" href="worksheet.html">Open a printable conversation sheet</a></p>
+<p><a class="btn" href="worksheet.html">Open the birth plan worksheet to print or save as a PDF</a></p>
 <h2>Walk through more than one possibility</h2>
 <ul><li>If our baby is stable, when could we hold them, take photos or try feeding with help?</li><li>If our baby needs help breathing, what options are available here? What benefits, burdens or uncertainties come with each?</li><li>If transfer is a possibility, where would our baby go? Who could go along?</li><li>How will you support comfort and time together during treatment? Can we meet the palliative care team to discuss our goals?</li><li>If delivery happens sooner than expected, what might change for the person giving birth and for our baby?</li></ul>
 <h2>Who gets a copy?</h2><p>Ask your clinician to put the dated plan in the chart and share it with labor and delivery and the neonatal team. Pack a paper copy. When you arrive, ask the nurse which version they have.</p>
 ''','worksheet hospital expecting-together')
-    guide('worksheet','Print or save privately','Our birth conversation sheet','Bring this page to your care team. This is a space for questions and preferences. It cannot replace medical orders or consent.','''
+    guide('worksheet','Print or save privately','Printable birth plan worksheet for trisomy 18','Bring this page to your care team. This is a space for questions and preferences. It cannot replace medical orders or consent.','''
 <p class="screen">Write here or print a blank copy. This page sends no answers to us and has no save feature. Print or save as a PDF before leaving. Your browser or printer may retain copies.</p>
 <div class="sheet">'''+''.join(f'<label>{q}<textarea rows="2" autocomplete="off" spellcheck="false"></textarea><span class="paper"></span></label>' for q in [
 'Our baby’s name and what we’d like you to know','What matters to us during labor and delivery','If our baby is stable, our hopes for the first hour','If our baby needs extra help, questions for the team','Comfort, feeding, holding, photos, visitors or prayer','If we are separated, who gets updates and how?','What is undecided? Who will follow up, and when?','Date, care team contact and where the current plan is kept'])+'</div>','birth-plan appointment hospital')
@@ -85,6 +85,8 @@ def expand(pages,guide):
 <h2>For a parent who’s been there</h2>
 <p><a href="https://trisomy.org/expectant-parent/">SOFT</a> offers connections with other parents and information for expecting families. If your child is already here, try <a href="https://trisomy.org/resources/parenting-a-child/">SOFT’s parenting resources</a>.</p>
 <blockquote>We’d like to hear about everyday life with a child who has trisomy 18. Could we speak with a family who has brought their baby home?</blockquote>
+<h2>Finding support in Spanish</h2>
+<p>SOFT offers <a href="https://trisomy.org/publicaciones-y-documentos-en-espanol/">family resources in Spanish</a>. Look under “Español” in <a href="https://trisomy.org/international-trisomy-support-groups-and-organizations/">SOFT’s international directory</a> for a Spanish-speaking Facebook group for families facing trisomy 13 or 18. Check who can see your posts before sharing family details.</p>
 <h2>For ongoing support during pregnancy</h2>
 <p><a href="https://abelspeaks.org/our-services/">Abel Speaks</a> offers mentorship and spiritual support for families continuing a pregnancy after a life-limiting diagnosis. Ask what they can offer in your area, including connections to other parents.</p>
 <h2>For community and practical help</h2>

@@ -46,17 +46,18 @@ Llamamos a todos los especialistas que nos recomendaron. Un cardiólogo pediátr
 #Una llamada por donde empezar
 Pide una cita con medicina materno-fetal y el equipo que atenderá a tu bebé al nacer. Si quieres otra opinión, pregunta quién puede enviar los estudios. Pregunta también si hay algo urgente para tu salud o la de tu bebé.
 [Entender el resultado](trisomy-18.html) · [Qué dicen los estudios](research.html) · [Preparar el plan de parto](birth-plan.html) · [SOFT y Abel Speaks](parent-support.html)
-@birth-plan|Un plan de parto para tu bebé
+@birth-plan|Plan de parto para un bebé con trisomía 18
 Empieza con lo que quieres que el equipo sepa de tu bebé. Pueden ir completando el plan juntos a medida que sepan más.
 #Dos maneras de empezar
-Cuando esperábamos a Isabelle usamos el [plan de Carrying To Term (en inglés)](https://carryingtoterm.org/your-birth-plan/). También puedes empezar con [nuestra hoja en español](worksheet.html) o consultar el [plan de SOFT (PDF en inglés)](https://trisomy.org/wp-content/uploads/2024/11/Soft-Birth-Plan.pdf).
+Cuando esperábamos a Isabelle usamos el [plan de Carrying To Term (en inglés)](https://carryingtoterm.org/your-birth-plan/). Si prefieres empezar en español, puedes [abrir nuestra hoja para imprimirla o guardarla en PDF](worksheet.html).
+SOFT también ofrece un plan de parto de ocho páginas. Puedes descargarlo [en español (PDF)](https://trisomy.org/wp-content/uploads/2025/05/Updated_Soft-Birth-Plan_Spanish.pdf) o [en inglés (PDF)](https://trisomy.org/wp-content/uploads/2024/11/Soft-Birth-Plan.pdf).
 #Preguntas para el equipo
 -¿Quién nos atenderá durante el parto? ¿Cómo cambiaría el plan si mi salud o la del bebé cambia?
 -Si nuestro bebé está estable, ¿podremos tenerlo en brazos? ¿Cómo podemos ayudar con la alimentación?
 -Si necesita ayuda para respirar, ¿qué opciones hay? ¿Cómo cuidarán de su comodidad? ¿Quién nos explicará las decisiones urgentes?
 -Si tenemos que estar separados, ¿quién puede acompañarlo y cómo nos mantendrán al tanto?
 Anota lo que te importa, como las fotos, las visitas o un momento para orar. Pregunta dónde quedará la versión más reciente y quién la revisará al cambiar el turno.
-@worksheet|Nuestra hoja para hablar del parto
+@worksheet|Hoja para imprimir y preparar el plan de parto en caso de trisomía 18
 Trae tus preguntas y preferencias a la consulta. Esta hoja no sustituye las indicaciones médicas ni el consentimiento.
 Puedes escribir aquí o imprimir la hoja en blanco. No recibimos tus respuestas. Imprime o guarda un PDF antes de salir. El navegador o la impresora podrían conservar una copia.
 @hospital|Con tu bebé en cuidados intensivos neonatales
@@ -78,10 +79,13 @@ Cuéntales a quienes te ayuden qué tranquiliza a tu hijo, qué canciones le gus
 @parent-support|Hablar con otra familia
 A veces uno quiere hablar con alguien que recuerde lo que se siente al esperar la siguiente llamada. Puedes pedir una conversación breve y en español.
 >Estamos esperando un bebé con un posible diagnóstico de trisomía 18. ¿Conocen a una familia que hable español y quiera conversar con nosotros?
-#Por dónde empezar
+#Apoyo en español para familias con trisomía 18
+En el [directorio internacional de SOFT](https://trisomy.org/international-trisomy-support-groups-and-organizations/), busca «Español». Ahí encontrarás un grupo de Facebook de habla hispana para familias de niños con trisomía 13 o 18. Antes de publicar, revisa quién puede leer tus mensajes.
+También puedes consultar las [guías de SOFT en español](https://trisomy.org/publicaciones-y-documentos-en-espanol/).
+#Otros recursos en inglés
 [SOFT](https://trisomy.org/expectant-parent/) ofrece recursos para familias que esperan un bebé. Si tu hijo ya está en casa, visita su [sección para padres](https://trisomy.org/resources/parenting-a-child/).
 [Abel Speaks](https://abelspeaks.org/our-services/) ofrece acompañamiento cristiano. [Carrying To Term](https://carryingtoterm.org/womens-resources/) nos ayudó a encontrar especialistas.
-Estos enlaces están en inglés. Pregunta por la disponibilidad de apoyo en español antes de compartir información personal.
+Pregunta por la disponibilidad de apoyo en español antes de compartir información personal.
 @celebrating|La alegría de esperar a tu bebé
 Cuando recordamos el embarazo de Isabelle, muchas veces nos viene a la mente Hank, nuestro perrito salchicha. Se acurrucaba en el sofá junto a la barriga de Elizabeth y ella sentía las pataditas de Isabelle. Le leíamos, le poníamos música y la llevamos a la playa.
 Creemos que Dios ya conocía y amaba a nuestra hija mucho antes de que eligiéramos su nombre. Escuchar las palabras «trisomía 18» no cambió eso.
@@ -190,6 +194,9 @@ Cuando llegues a casa, cuéntale a tu esposa quién preguntó por ella. Quizá h
 Elizabeth se involucró en Hope Mommies. Yo ayudé a preparar las Hope Boxes, conocí a otros papás y vi crecer el ministerio de mi esposa. Pensaba que estaba apoyando a Elizabeth y a mí también me hizo bien.
 Puedes buscar a otro papá en [Dads in Loss (en inglés)](https://postpartum.net/group/dads-in-loss-support-group/).
 [Para los papás que esperan noticias durante el embarazo](expecting-together.html)
+#Si eres su amigo o compañero de trabajo
+Después de preguntarle cómo está su familia, pregúntale también cómo está él. Dale tiempo para responder. Si aprovecha la hora de comer para llamar a casa, puedes ofrecerle algo concreto.
+>Hoy voy a comprar el almuerzo. ¿Te traigo algo para que tengas más tiempo para llamar a casa?
 @couples|Cuando vivimos el duelo de maneras distintas
 Puede que uno necesite hablar de su bebé justo cuando al otro le cuesta encontrar palabras. Pueden empezar con una pregunta pequeña.
 Cuando Elizabeth volvía de su voluntariado en un centro de apoyo al embarazo, Taylor procuraba escucharla primero. A veces quería contarle cómo había visto a Dios obrar a través de la vida de Isabelle. Otros días, necesitaba consuelo.
@@ -224,6 +231,11 @@ Antes de regresar, habla con tu esposa. Pregúntale si le gustaría que fueras a
 >Mi esposa sigue en casa y me preocupa cómo está. ¿Podemos acordar un momento para que pueda llamarla a la hora de comer esta semana?
 Si no puedes salir y a ella le gustaría tener compañía, llama tú a la persona que ella elija y acuerden una hora. Saber que Elizabeth tenía a alguien a su lado me ayudaba, aunque todavía me sintiera culpable al irme.
 Taylor cuenta más en Our Hope for Isabelle, páginas 63 y 73–74.
+#Un correo para tus compañeros de trabajo
+Si prefieres contarles tú lo que pasó, puedes escribirles antes de volver.
+>Hola a todos, el lunes vuelvo al trabajo. Nuestro bebé falleció. Muchas gracias por las llamadas y los mensajes que nos han enviado. Quizá me cueste hablar de lo que pasó. Me dará gusto que me saluden. Cuando pueda hablar del tema, yo se lo diré.
+Si prefieres mantenerlo en privado, puedes escribirle solo a tu jefe.
+>Vuelvo el lunes. Te pido que lo que te conté quede entre nosotros. ¿Podemos reunirnos unos minutos esa mañana para organizar la semana?
 #Cuando alguien te pregunta por tu bebé
 >Gracias por pensar en nosotros. Hoy prefiero concentrarme en el trabajo. Si necesito salir un momento, te lo haré saber.
 >Me hace bien escuchar el nombre de mi bebé. Si quieres hablar conmigo, prefiero que sea en privado.
@@ -236,6 +248,11 @@ Romanos 12:15 nos dice que lloremos con los que lloran. Algún día tal vez seas
 Un mensaje corto puede darle espacio a la familia para responder cuando pueda. Si los papás usan el nombre de su bebé, puedes usarlo tú también.
 >Siento mucho la pérdida de tu bebé. Estoy pensando en ustedes. No hace falta que me contestes.
 >Hoy me acordé de tu bebé. Si te apetece contarme algo de esos días, me encantaría escucharte.
+#Qué escribir en una tarjeta de pésame
+Si recuerdas algún detalle de su bebé, puedes compartirlo. Tal vez los papás nunca supieron que te fijaste en eso.
+>Todavía me acuerdo de tu sonrisa cuando me contaste que ya habían elegido el nombre. Gracias por hablarme de tu bebé. Los quiero mucho.
+Si no llegaste a conocer a su bebé, también puedes decirlo.
+>Me hubiera gustado tener a su bebé en brazos. Siento mucho su pérdida. Seguiré pensando en ustedes en las próximas semanas.
 Evita explicar por qué pasó o decirles cómo deberían sentirse. Anota una fecha importante para la familia y vuelve a escribirles ese día.
 @pregnancy-after-loss|Pensar en otro embarazo después de una pérdida
 Puedes extrañar a un hijo y tener ilusión por otro. También puedes tener dudas. Nadie más puede decidir cuándo estarán listos.
